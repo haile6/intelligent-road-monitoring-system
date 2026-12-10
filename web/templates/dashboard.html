@@ -261,19 +261,23 @@
                 </div>
             </div>
 
-            <div class="table-container-responsive border-0">
+            <div class="table-responsive border-0" style="overflow-x: auto;">
                 <table class="enterprise-table" id="dashboardIncidentsTable">
                     <thead>
                         <tr>
                             <th style="width: 80px;">Hazard ID</th>
                             <th>Defect Class</th>
                             <th>Confidence</th>
-                            <th>Dual-Layer Risk (Physical + TTC)</th>
-                            <th>3D Depth (Dmax)</th>
-                            <th>Surface Area & Vol</th>
-                            <th>Kinematics & Path</th>
+                            <th>Risk Level</th>
+                            <th>Structural</th>
+                            <th>Depth (cm)</th>
+                            <th>Area (m²)</th>
+                            <th>Volume (L)</th>
+                            <th>TTC / Dist</th>
+                            <th>Path</th>
                             <th>Speed</th>
-                            <th>Coordinates</th>
+                            <th>Latitude</th>
+                            <th>Longitude</th>
                             <th style="width: 90px; text-align: right;">Action</th>
                         </tr>
                     </thead>
@@ -298,44 +302,40 @@
                                 {% if 'IMMEDIATE' in risk_upper or 'DANGER' in risk_upper %}
                                 <span class="badge-status badge-status-danger">Immediate Danger</span>
                                 {% elif 'WARNING' in risk_upper %}
-                                <span class="badge-status badge-status-warning" style="background:rgba(245,158,11,0.15); color:#F59E0B; border:1px solid rgba(245,158,11,0.3);">Warning (Asset Risk)</span>
+                                <span class="badge-status badge-status-warning" style="background:rgba(245,158,11,0.15); color:#F59E0B; border:1px solid rgba(245,158,11,0.3);">Warning</span>
                                 {% elif 'CAUTION' in risk_upper %}
                                 <span class="badge-status" style="background:rgba(234,179,8,0.15); color:#EAB308; border:1px solid rgba(234,179,8,0.3);">Caution</span>
                                 {% else %}
-                                <span class="badge-status badge-status-success">Safe / Monitored</span>
+                                <span class="badge-status badge-status-success">Safe</span>
                                 {% endif %}
-                                <div class="d-flex flex-wrap gap-1 mt-1 font-mono" style="font-size:9.5px;">
-                                    <span class="badge bg-white text-dark border px-1.5 py-0.5" title="Physical Defect Severity"><span class="text-secondary fw-normal">Structural:</span> <b>{{ inc.severity or 'Severe' }}</b></span>
-                                    <span class="badge bg-white text-dark border px-1.5 py-0.5" title="Maximum Measured Depth"><span class="text-secondary fw-normal">Dmax:</span> <b>{{ "%.1f"|format(inc.depth_max_cm or 6.5) }}cm</b></span>
-                                    {% if inc.ever_in_path or (inc.ttc_seconds and inc.ttc_seconds > 0) %}
-                                    <span class="badge bg-white text-danger border border-danger-subtle px-1.5 py-0.5" title="Direct Vehicle Collision Trajectory"><span class="text-secondary fw-normal">Path:</span> <b>In-Path ({{ "%.2f"|format(inc.ttc_seconds or 1.5) }}s)</b></span>
-                                    {% else %}
-                                    <span class="badge bg-white text-secondary border px-1.5 py-0.5" title="Roadside Asset Risk"><span class="text-secondary fw-normal">Path:</span> <b>Off-Path</b></span>
-                                    {% endif %}
-                                </div>
                             </td>
-                            <td>
+                            <td class="font-mono" style="font-size: 11.5px;">
+                                <span class="badge bg-white text-dark border px-2 py-0.5">{{ inc.severity or 'Severe' }}</span>
+                            </td>
+                            <td class="font-mono">
                                 <span class="badge" style="background:rgba(56,189,248,0.12); color:#38bdf8; border:1px solid rgba(56,189,248,0.3); font-family:monospace; font-size:11px;">
-                                    ⬇ {{ "%.1f"|format(inc.depth_max_cm or 6.5) }} cm
+                                    {{ "%.1f"|format(inc.depth_max_cm or 6.5) }} cm
                                 </span>
                             </td>
-                            <td class="font-mono" style="font-size: 11.5px;">
-                                <span class="text-white">{{ "%.2f"|format(inc.surface_area_m2 or 0.35) }} m²</span>
-                                <span class="text-secondary small">({{ "%.1f"|format(inc.cavity_volume_liters or 8.5) }}L)</span>
-                            </td>
+                            <td class="font-mono" style="font-size: 11.5px;">{{ "%.2f"|format(inc.surface_area_m2 or 0.35) }} m²</td>
+                            <td class="font-mono text-secondary" style="font-size: 11.5px;">{{ "%.1f"|format(inc.cavity_volume_liters or 8.5) }} L</td>
                             <td class="font-mono" style="font-size: 11.5px;">
                                 {% if inc.ever_in_path %}
-                                <span class="text-white fw-bold">{{ "%.2f"|format(inc.ttc_seconds or 0) }}s</span>
-                                <span class="badge bg-danger text-white py-0 px-1" style="font-size:9px;">In-Path</span>
+                                <span class="fw-bold">{{ "%.2f"|format(inc.ttc_seconds or 0) }} s</span>
                                 {% else %}
-                                <span class="text-secondary">{{ "%.1f"|format(inc.distance_m or 0) }}m</span>
-                                <span class="badge bg-secondary text-white py-0 px-1" style="font-size:9px;">Off-Path</span>
+                                <span class="text-secondary">{{ "%.1f"|format(inc.distance_m or 0) }} m</span>
+                                {% endif %}
+                            </td>
+                            <td>
+                                {% if inc.ever_in_path %}
+                                <span class="badge bg-danger text-white py-0.5 px-1.5 font-mono" style="font-size:10px;">In-Path</span>
+                                {% else %}
+                                <span class="badge bg-secondary text-white py-0.5 px-1.5 font-mono" style="font-size:10px;">Off-Path</span>
                                 {% endif %}
                             </td>
                             <td class="font-mono text-secondary" style="font-size: 11px;">{{ "%.1f"|format(inc.speed_kmh or 45.0) }} km/h</td>
-                            <td class="font-mono text-muted" style="font-size: 10.5px;">
-                                {{ "%.4f"|format(inc.damage_latitude or 9.6800) }}° N, {{ "%.4f"|format(inc.damage_longitude or 39.5300) }}° E
-                            </td>
+                            <td class="font-mono text-muted" style="font-size: 10.5px;">{{ "%.4f"|format(inc.damage_latitude or 9.6800) }}° N</td>
+                            <td class="font-mono text-muted" style="font-size: 10.5px;">{{ "%.4f"|format(inc.damage_longitude or 39.5300) }}° E</td>
                             <td style="text-align: right;">
                                 <button class="btn btn-sm btn-outline-secondary row-hover-action py-0.5 px-2"
                                         onclick="inspectIncident({{ inc.id or inc.track_id }}, '{{ inc.damage_type }}', {{ inc.confidence or 0.85 }}, '{{ inc.max_risk_level }}', {{ inc.distance_m or 0 }}, {{ inc.ttc_seconds or 0 }}, {{ inc.speed_kmh or 45.0 }}, {{ inc.damage_latitude or 9.68 }}, {{ inc.damage_longitude or 39.53 }}, '{{ inc.video_name or 'data/test_video.mp4' }}', {{ inc.video_time_s or 0 }}, {{ inc.depth_max_cm or 6.5 }}, {{ inc.surface_area_m2 or 0.35 }}, {{ inc.cavity_volume_liters or 8.5 }}, '{{ inc.dual_risk_factors or '' }}')"
@@ -346,7 +346,7 @@
                         </tr>
                         {% else %}
                         <tr>
-                            <td colspan="10" class="text-center py-4 text-muted">
+                            <td colspan="14" class="text-center py-4 text-muted">
                                 No incident records found in current database session.
                             </td>
                         </tr>
