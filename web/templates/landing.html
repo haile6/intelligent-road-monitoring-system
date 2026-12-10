@@ -158,9 +158,9 @@
             </a>
 
             <nav class="d-none d-md-flex align-items-center gap-4" style="font-size: 13.5px; font-weight: 500;">
-                <a href="#capabilities" class="text-secondary text-decoration-none">Capabilities</a>
-                <a href="#workflow" class="text-secondary text-decoration-none">Pipeline</a>
-                <a href="/studio" class="text-secondary text-decoration-none">AI Studio</a>
+                <a href="#capabilities" class="text-secondary text-decoration-none">Features</a>
+                <a href="#workflow" class="text-secondary text-decoration-none">Get Started</a>
+                <a href="/studio" class="text-secondary text-decoration-none">Live Detection</a>
             </nav>
 
             <div class="d-flex align-items-center gap-2">
@@ -178,13 +178,13 @@
             <div class="row align-items-center justify-content-center">
                 <div class="col-12 col-lg-9 text-center">
                     <span class="badge bg-white text-dark border font-mono px-2.5 py-1.5 mb-3" style="font-size: 11px;">
-                        Route A2 &bull; Addis Ababa – Debre Berhan Corridor
+                        Addis Ababa – Debre Berhan Highway
                     </span>
                     <h1 class="fw-bold mb-3" style="font-size: clamp(28px, 4vw, 44px); line-height: 1.15; letter-spacing: -0.02em; color: var(--text-main);">
-                        Intelligent Road Surface Monitoring &amp; Predictive Pavement Maintenance
+                        Safer Roads Through Smart Dashcam Monitoring
                     </h1>
                     <p class="text-secondary mb-4 mx-auto" style="font-size: 15.5px; line-height: 1.6; max-width: 650px;">
-                        RoadEye™ transforms vehicle dashcams into an end-to-end engineering pipeline—combining <strong>YOLOv8 defect detection</strong>, <strong>monocular 3D depth</strong>, <strong>spatial fleet de-duplication</strong>, <strong>ERA 2026 BoQ costing</strong>, and <strong>Machine Learning</strong> deterioration forecasting.
+                        RoadEye™ turns ordinary vehicle cameras into an automated road care system—spotting potholes early, warning drivers in Amharic and English, estimating repair budgets, and showing how rain and delays increase costs.
                     </p>
                     <div class="d-flex flex-wrap align-items-center justify-content-center gap-2.5">
                         <a href="{{ url_for('dashboard') }}" class="btn-enter-dashboard">
@@ -193,7 +193,7 @@
                         </a>
                         <a href="/studio" class="btn-outline-clean">
                             <i data-lucide="play-circle" style="width: 16px; height: 16px; color: var(--accent);"></i>
-                            <span>Open AI Telemetry Studio</span>
+                            <span>Watch Live Detection</span>
                         </a>
                     </div>
                 </div>
@@ -205,51 +205,51 @@
     <section id="capabilities" class="py-5">
         <div class="container">
             <div class="mb-4">
-                <h2 class="fw-bold mb-1" style="font-size: 22px; color: var(--text-main);">Platform Capabilities</h2>
-                <p class="text-secondary mb-0" style="font-size: 14px;">Built for drivers, highway engineers, and road asset authorities.</p>
+                <h2 class="fw-bold mb-1" style="font-size: 22px; color: var(--text-main);">What RoadEye™ Does</h2>
+                <p class="text-secondary mb-0" style="font-size: 14px;">Simple, clear tools for drivers, road managers, and maintenance teams.</p>
             </div>
 
             <div class="row g-3">
                 <div class="col-12 col-md-6 col-lg-4">
                     <div class="clean-card">
                         <div class="icon-box"><i data-lucide="scan"></i></div>
-                        <h6 class="fw-bold mb-2">YOLOv8 &amp; 3D Depth Perception</h6>
-                        <p class="text-secondary small mb-0">Detects potholes and alligator cracks in real time, estimating maximum depth (Dmax), surface footprint, and cavity volume.</p>
+                        <h6 class="fw-bold mb-2">Automatic Pothole Detection</h6>
+                        <p class="text-secondary small mb-0">Finds potholes and road cracks automatically from dashcam video and measures how wide and deep each one is.</p>
                     </div>
                 </div>
                 <div class="col-12 col-md-6 col-lg-4">
                     <div class="clean-card">
                         <div class="icon-box"><i data-lucide="shield-alert"></i></div>
-                        <h6 class="fw-bold mb-2">Bilingual ADAS &amp; ANPR</h6>
-                        <p class="text-secondary small mb-0">Issues Amharic &amp; English Time-to-Collision (TTC) warnings and automatically extracts heavy freight % from Ethiopian license plates.</p>
+                        <h6 class="fw-bold mb-2">Driver Safety Warnings</h6>
+                        <p class="text-secondary small mb-0">Alerts drivers in Amharic and English before they reach a dangerous pothole, and tracks heavy truck traffic from license plates.</p>
                     </div>
                 </div>
                 <div class="col-12 col-md-6 col-lg-4">
                     <div class="clean-card">
                         <div class="icon-box"><i data-lucide="radio"></i></div>
-                        <h6 class="fw-bold mb-2">Fleet Spatial De-Duplication</h6>
-                        <p class="text-secondary small mb-0">Merges repeated patrol sightings within 8.0 m using Haversine clustering and Bayesian confidence fusion.</p>
+                        <h6 class="fw-bold mb-2">No Duplicate Reports</h6>
+                        <p class="text-secondary small mb-0">Combines sightings from multiple vehicles passing the same spot so each road problem is counted only once.</p>
                     </div>
                 </div>
                 <div class="col-12 col-md-6 col-lg-4">
                     <div class="clean-card">
                         <div class="icon-box"><i data-lucide="layers"></i></div>
-                        <h6 class="fw-bold mb-2">Pavement PCI/IRI &amp; ERA BoQ</h6>
-                        <p class="text-secondary small mb-0">Computes ASTM D6433 PCI and IRI scores per block and generates itemized ERA 2026 Bills of Quantities.</p>
+                        <h6 class="fw-bold mb-2">Clear Repair Budgets</h6>
+                        <p class="text-secondary small mb-0">Scores the condition of every road section and calculates the exact materials and cost in Birr (ETB) needed to fix it.</p>
                     </div>
                 </div>
                 <div class="col-12 col-md-6 col-lg-4">
                     <div class="clean-card">
-                        <div class="icon-box"><i data-lucide="cpu"></i></div>
-                        <h6 class="fw-bold mb-2">ML Deterioration Simulator</h6>
-                        <p class="text-secondary small mb-0">Uses Scikit-Learn (HistGradientBoosting, Ridge, RF) across 23 features to project future PCI and repair cost escalation.</p>
+                        <div class="icon-box"><i data-lucide="cloud-rain"></i></div>
+                        <h6 class="fw-bold mb-2">Rainy Season Cost Forecast</h6>
+                        <p class="text-secondary small mb-0">Predicts how rain and repair delays will worsen the road and shows how much money can be saved by acting early.</p>
                     </div>
                 </div>
                 <div class="col-12 col-md-6 col-lg-4">
                     <div class="clean-card">
                         <div class="icon-box"><i data-lucide="file-check-2"></i></div>
-                        <h6 class="fw-bold mb-2">Work Orders &amp; FIDIC DLP</h6>
-                        <p class="text-secondary small mb-0">Tracks repairs in a 5-stage Kanban workflow and generates printable FIDIC Clause 11 contractor warranty claim notices.</p>
+                        <h6 class="fw-bold mb-2">Repair Tracking &amp; Warranties</h6>
+                        <p class="text-secondary small mb-0">Follows every repair from report to completion and prepares official warranty claim notices when contractors are responsible.</p>
                     </div>
                 </div>
             </div>
@@ -260,8 +260,8 @@
     <section id="workflow" class="py-4 border-top" style="background: var(--bg-subtle); border-color: var(--border-clean) !important;">
         <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
             <div>
-                <div class="fw-bold" style="font-size: 15px;">Ready to explore the live road intelligence workspace?</div>
-                <div class="text-secondary small">Inspect de-duplicated hazards, run ML rainy-season simulations, and view ERA BoQ schedules.</div>
+                <div class="fw-bold" style="font-size: 15px;">Ready to explore the road monitoring dashboard?</div>
+                <div class="text-secondary small">View live road conditions, repair budgets, and rainy-season forecasts in one place.</div>
             </div>
             <div class="d-flex gap-2">
                 <a href="{{ url_for('dashboard') }}" class="btn-enter-dashboard">
