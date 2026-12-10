@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoadEye™ — Intelligent Road Surface Monitoring &amp; Predictive Maintenance</title>
+
+    <!-- Bootstrap 5 & Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        :root {
+            --bg-page: #FFFFFF;
+            --bg-subtle: #F8FAFC;
+            --border-clean: #E2E8F0;
+            --border-hover: #CBD5E1;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --accent: #0284C7;
+            --accent-hover: #0369A1;
+        }
+
+        body {
+            background: var(--bg-page);
+            color: var(--text-main);
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            margin: 0;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        .font-mono {
+            font-family: 'JetBrains Mono', 'SF Mono', Consolas, monospace;
+        }
+
+        /* Clean White Navbar */
+        .landing-nav {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-clean);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .brand-pill {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-main);
+        }
+
+        .brand-logo-wrap {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 1px solid var(--border-clean);
+            flex-shrink: 0;
+        }
+
+        .btn-enter-dashboard {
+            background: var(--accent);
+            color: #FFFFFF;
+            border: 1px solid var(--accent);
+            font-weight: 600;
+            padding: 9px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.15s ease, transform 0.15s ease;
+        }
+        .btn-enter-dashboard:hover {
+            background: var(--accent-hover);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        .btn-outline-clean {
+            background: #FFFFFF;
+            color: var(--text-main);
+            border: 1px solid var(--border-hover);
+            font-weight: 600;
+            padding: 9px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            transition: border-color 0.15s ease, background 0.15s ease;
+        }
+        .btn-outline-clean:hover {
+            background: var(--bg-subtle);
+            border-color: #94A3B8;
+            color: var(--text-main);
+        }
+
+        /* Clean White Cards (Zero decorative colored top borders) */
+        .clean-card {
+            background: #FFFFFF;
+            border: 1px solid var(--border-clean);
+            border-radius: 12px;
+            padding: 22px;
+            height: 100%;
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.03);
+            transition: border-color 0.15s ease, box-shadow 0.15s ease, transform 0.15s ease;
+        }
+        .clean-card:hover {
+            border-color: var(--border-hover);
+            box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+            transform: translateY(-2px);
+        }
+
+        .icon-box {
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-clean);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            margin-bottom: 14px;
+        }
+
+        .hero-stat-tile {
+            background: var(--bg-subtle);
+            border: 1px solid var(--border-clean);
+            border-radius: 10px;
+            padding: 14px 16px;
+        }
+
+        .hero-section {
+            padding: 64px 0 48px 0;
+            border-bottom: 1px solid var(--border-clean);
+            background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Top Navigation -->
+    <header class="landing-nav">
+        <div class="container py-2.5 d-flex justify-content-between align-items-center">
+            <a href="/" class="brand-pill">
+                <div class="brand-logo-wrap">
+                    <img src="{{ url_for('static', filename='icons/roadeye_logo_circular.png') }}" alt="RoadEye Logo" style="width: 100%; height: 100%; object-fit: cover;">
+                </div>
+                <div>
+                    <div class="fw-bold" style="font-size: 16px; line-height: 1.1;">RoadEye™</div>
+                    <div class="text-secondary" style="font-size: 11px;">Road Intelligence Platform</div>
+                </div>
+            </a>
+
+            <nav class="d-none d-md-flex align-items-center gap-4" style="font-size: 13.5px; font-weight: 500;">
+                <a href="#capabilities" class="text-secondary text-decoration-none">Capabilities</a>
+                <a href="#workflow" class="text-secondary text-decoration-none">Pipeline</a>
+                <a href="/studio" class="text-secondary text-decoration-none">AI Studio</a>
+            </nav>
+
+            <div class="d-flex align-items-center gap-2">
+                <a href="{{ url_for('dashboard') }}" class="btn-enter-dashboard" style="font-size: 13px;">
+                    <span>Enter Dashboard</span>
+                    <i data-lucide="arrow-right" style="width: 15px; height: 15px;"></i>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero-section">
+        <div class="container">
+            <div class="row align-items-center g-4">
+                <div class="col-12 col-lg-7">
+                    <span class="badge bg-white text-dark border font-mono px-2.5 py-1.5 mb-3" style="font-size: 11px;">
+                        Route A2 &bull; Addis Ababa – Debre Berhan Corridor
+                    </span>
+                    <h1 class="fw-bold mb-3" style="font-size: clamp(28px, 4vw, 42px); line-height: 1.15; letter-spacing: -0.02em; color: var(--text-main);">
+                        Intelligent Road Surface Monitoring &amp; Predictive Pavement Maintenance
+                    </h1>
+                    <p class="text-secondary mb-4" style="font-size: 15.5px; line-height: 1.6; max-width: 610px;">
+                        RoadEye™ transforms vehicle dashcams into an end-to-end engineering pipeline—combining <strong>YOLOv8 defect detection</strong>, <strong>monocular 3D depth</strong>, <strong>spatial fleet de-duplication</strong>, <strong>ERA 2026 BoQ costing</strong>, and <strong>Machine Learning</strong> deterioration forecasting.
+                    </p>
+                    <div class="d-flex flex-wrap align-items-center gap-2.5">
+                        <a href="{{ url_for('dashboard') }}" class="btn-enter-dashboard">
+                            <span>Enter Dashboard</span>
+                            <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
+                        </a>
+                        <a href="/studio" class="btn-outline-clean">
+                            <i data-lucide="play-circle" style="width: 16px; height: 16px; color: var(--accent);"></i>
+                            <span>Open AI Telemetry Studio</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Live System Snapshot Card -->
+                <div class="col-12 col-lg-5">
+                    <div class="clean-card p-4">
+                        <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom" style="border-color: var(--border-clean) !important;">
+                            <span class="fw-bold font-mono" style="font-size: 12px; color: var(--text-main);">LIVE CORRIDOR SNAPSHOT</span>
+                            <span class="badge bg-white text-success border font-mono" style="font-size: 10.5px;">SYSTEM ONLINE</span>
+                        </div>
+                        <div class="row g-2.5">
+                            <div class="col-6">
+                                <div class="hero-stat-tile">
+                                    <div class="text-secondary font-mono" style="font-size: 10.5px; text-transform: uppercase;">Canonical Hazards</div>
+                                    <div class="fw-bold font-mono mt-1" style="font-size: 24px; color: var(--text-main);">{{ live_summary.canonical_hazards }}</div>
+                                    <div class="text-secondary" style="font-size: 11px;">Spatially de-duplicated</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="hero-stat-tile">
+                                    <div class="text-secondary font-mono" style="font-size: 10.5px; text-transform: uppercase;">ANPR Plate Reads</div>
+                                    <div class="fw-bold font-mono mt-1" style="font-size: 24px; color: var(--text-main);">{{ "{:,}".format(live_summary.plate_reads) }}</div>
+                                    <div class="text-secondary" style="font-size: 11px;">{{ live_summary.truck_pct }}% heavy freight</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="hero-stat-tile">
+                                    <div class="text-secondary font-mono" style="font-size: 10.5px; text-transform: uppercase;">Corridor Coverage</div>
+                                    <div class="fw-bold font-mono mt-1" style="font-size: 24px; color: var(--text-main);">8.40 <small class="fs-6 fw-normal text-secondary">km</small></div>
+                                    <div class="text-secondary" style="font-size: 11px;">GPS synchronized</div>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="hero-stat-tile">
+                                    <div class="text-secondary font-mono" style="font-size: 10.5px; text-transform: uppercase;">Costing Standard</div>
+                                    <div class="fw-bold font-mono mt-1" style="font-size: 22px; color: var(--accent);">ERA 2026</div>
+                                    <div class="text-secondary" style="font-size: 11px;">ASTM D6433 &amp; FIDIC</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Core Capabilities -->
+    <section id="capabilities" class="py-5">
+        <div class="container">
+            <div class="mb-4">
+                <h2 class="fw-bold mb-1" style="font-size: 22px; color: var(--text-main);">Platform Capabilities</h2>
+                <p class="text-secondary mb-0" style="font-size: 14px;">Built for drivers, highway engineers, and road asset authorities.</p>
+            </div>
+
+            <div class="row g-3">
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="clean-card">
+                        <div class="icon-box"><i data-lucide="scan"></i></div>
+                        <h6 class="fw-bold mb-2">YOLOv8 &amp; 3D Depth Perception</h6>
+                        <p class="text-secondary small mb-0">Detects potholes and alligator cracks in real time, estimating maximum depth (Dmax), surface footprint, and cavity volume.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="clean-card">
+                        <div class="icon-box"><i data-lucide="shield-alert"></i></div>
+                        <h6 class="fw-bold mb-2">Bilingual ADAS &amp; ANPR</h6>
+                        <p class="text-secondary small mb-0">Issues Amharic &amp; English Time-to-Collision (TTC) warnings and automatically extracts heavy freight % from Ethiopian license plates.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="clean-card">
+                        <div class="icon-box"><i data-lucide="radio"></i></div>
+                        <h6 class="fw-bold mb-2">Fleet Spatial De-Duplication</h6>
+                        <p class="text-secondary small mb-0">Merges repeated patrol sightings within 8.0 m using Haversine clustering and Bayesian confidence fusion.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="clean-card">
+                        <div class="icon-box"><i data-lucide="layers"></i></div>
+                        <h6 class="fw-bold mb-2">Pavement PCI/IRI &amp; ERA BoQ</h6>
+                        <p class="text-secondary small mb-0">Computes ASTM D6433 PCI and IRI scores per block and generates itemized ERA 2026 Bills of Quantities.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="clean-card">
+                        <div class="icon-box"><i data-lucide="cpu"></i></div>
+                        <h6 class="fw-bold mb-2">ML Deterioration Simulator</h6>
+                        <p class="text-secondary small mb-0">Uses Scikit-Learn (HistGradientBoosting, Ridge, RF) across 23 features to project future PCI and repair cost escalation.</p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="clean-card">
+                        <div class="icon-box"><i data-lucide="file-check-2"></i></div>
+                        <h6 class="fw-bold mb-2">Work Orders &amp; FIDIC DLP</h6>
+                        <p class="text-secondary small mb-0">Tracks repairs in a 5-stage Kanban workflow and generates printable FIDIC Clause 11 contractor warranty claim notices.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Clean Workflow Strip -->
+    <section id="workflow" class="py-4 border-top" style="background: var(--bg-subtle); border-color: var(--border-clean) !important;">
+        <div class="container d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-3">
+            <div>
+                <div class="fw-bold" style="font-size: 15px;">Ready to explore the live road intelligence workspace?</div>
+                <div class="text-secondary small">Inspect de-duplicated hazards, run ML rainy-season simulations, and view ERA BoQ schedules.</div>
+            </div>
+            <div class="d-flex gap-2">
+                <a href="{{ url_for('dashboard') }}" class="btn-enter-dashboard">
+                    <span>Enter Dashboard</span>
+                    <i data-lucide="arrow-right" style="width: 15px; height: 15px;"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="py-3 border-top bg-white" style="border-color: var(--border-clean) !important;">
+        <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2 text-secondary font-mono" style="font-size: 11.5px;">
+            <span>RoadEye™ Enterprise &bull; Route A2 Debre Berhan Corridor</span>
+            <span>Standards: ASTM D6433 &bull; ERA 2026 &bull; FIDIC Clause 11</span>
+        </div>
+    </footer>
+
+    <script>
+        if (window.lucide) lucide.createIcons();
+    </script>
+</body>
+</html>

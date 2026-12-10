@@ -156,6 +156,26 @@ def pwa_service_worker():
 # ============================================================
 
 @app.route("/")
+def landing():
+    """Clean white product-grade Landing Page with live corridor snapshot and Enter Dashboard CTA."""
+    canonical_count = 67
+    try:
+        fleet_res = get_fleet_crowdsourcing_cache()
+        if fleet_res and fleet_res.get("canonical_hazards"):
+            canonical_count = len(fleet_res["canonical_hazards"])
+    except Exception:
+        pass
+
+    truck_telemetry = db_manager.get_detected_truck_proportion()
+    live_summary = {
+        "canonical_hazards": canonical_count,
+        "plate_reads": truck_telemetry.get("total_plate_reads", 2415),
+        "truck_pct": truck_telemetry.get("truck_pct", 57.1),
+    }
+    return render_template("landing.html", live_summary=live_summary)
+
+
+@app.route("/dashboard")
 def dashboard():
     """Executive Dashboard with KPI metrics, risk breakdown, and quick actions."""
     stats = db_manager.get_dashboard_stats()
