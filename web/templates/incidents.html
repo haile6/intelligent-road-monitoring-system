@@ -108,7 +108,7 @@
             </div>
         </div>
 
-        <div class="table-container-responsive border-0">
+        <div class="table-responsive border-0" style="overflow-x: auto;">
             <table class="enterprise-table" id="incidentsMasterTable">
                 <thead>
                     <tr>
@@ -119,18 +119,22 @@
                         <th style="cursor: pointer;" onclick="sortTable(2)">
                             Confidence <i data-lucide="arrow-up-down" style="width:10px; height:10px;"></i>
                         </th>
-                        <th>Risk Severity</th>
-                        <th>3D Depth (Dmax)</th>
-                        <th>Area & Vol</th>
-                        <th style="cursor: pointer;" onclick="sortTable(6)">
+                        <th>Risk Level</th>
+                        <th>Structural</th>
+                        <th>Depth (cm)</th>
+                        <th>Area (m²)</th>
+                        <th>Volume (L)</th>
+                        <th style="cursor: pointer;" onclick="sortTable(8)">
                             Distance <i data-lucide="arrow-up-down" style="width:10px; height:10px;"></i>
                         </th>
-                        <th style="cursor: pointer;" onclick="sortTable(7)">
+                        <th style="cursor: pointer;" onclick="sortTable(9)">
                             TTC <i data-lucide="arrow-up-down" style="width:10px; height:10px;"></i>
                         </th>
                         <th>Speed</th>
-                        <th>GPS Latitude / Longitude</th>
+                        <th>Latitude</th>
+                        <th>Longitude</th>
                         <th>Video Time</th>
+                        <th>Frame</th>
                         <th>Workflow Status</th>
                         <th style="text-align: right; width: 130px;">Actions</th>
                     </tr>
@@ -155,7 +159,7 @@
                         <!-- Detection Confidence -->
                         <td class="font-mono">{{ "%.1f"|format((inc.confidence or 0.85) * 100) }}%</td>
 
-                        <!-- Severity & Dual Risk Evaluation -->
+                        <!-- Risk Level -->
                         <td>
                             {% if 'IMMEDIATE' in risk_upper or 'DANGER' in risk_upper %}
                             <span class="badge-status badge-status-danger">Immediate Danger</span>
@@ -164,53 +168,50 @@
                             {% elif 'CAUTION' in risk_upper %}
                             <span class="badge-status badge-status-caution">Caution</span>
                             {% else %}
-                            <span class="badge-status badge-status-success">Safe / Monitor</span>
+                            <span class="badge-status badge-status-success">Safe</span>
                             {% endif %}
-                            <div class="d-flex flex-wrap gap-1 mt-1 font-mono" style="font-size:9.5px;">
-                                <span class="badge bg-white text-dark border px-1.5 py-0.5" title="Physical Defect Severity"><span class="text-secondary fw-normal">Structural:</span> <b>{{ inc.severity or 'Severe' }}</b></span>
-                                <span class="badge bg-white text-dark border px-1.5 py-0.5" title="Maximum Measured Depth"><span class="text-secondary fw-normal">Dmax:</span> <b>{{ "%.1f"|format(inc.depth_max_cm or 6.5) }}cm</b></span>
-                                {% if inc.ever_in_path or (inc.ttc_seconds and inc.ttc_seconds > 0) %}
-                                <span class="badge bg-white text-danger border border-danger-subtle px-1.5 py-0.5" title="Direct Vehicle Collision Trajectory"><span class="text-secondary fw-normal">Path:</span> <b>In-Path ({{ "%.2f"|format(inc.ttc_seconds or 1.5) }}s)</b></span>
-                                {% else %}
-                                <span class="badge bg-white text-secondary border px-1.5 py-0.5" title="Roadside Asset Risk"><span class="text-secondary fw-normal">Path:</span> <b>Off-Path</b></span>
-                                {% endif %}
-                            </div>
+                        </td>
+
+                        <!-- Structural Severity -->
+                        <td class="font-mono" style="font-size: 11.5px;">
+                            <span class="badge bg-white text-dark border px-2 py-0.5">{{ inc.severity or 'Severe' }}</span>
                         </td>
 
                         <!-- 3D Depth (Dmax) -->
                         <td>
                             <span class="badge" style="background:rgba(56,189,248,0.12); color:#38bdf8; border:1px solid rgba(56,189,248,0.3); font-family:monospace; font-size:11px;">
-                                ⬇ {{ "%.1f"|format(inc.depth_max_cm or 6.5) }} cm
+                                {{ "%.1f"|format(inc.depth_max_cm or 6.5) }} cm
                             </span>
                         </td>
 
-                        <!-- Area & Volume -->
-                        <td class="font-mono" style="font-size: 11.5px;">
-                            <span class="text-white">{{ "%.2f"|format(inc.surface_area_m2 or 0.35) }} m²</span>
-                            <span class="text-secondary small">({{ "%.1f"|format(inc.cavity_volume_liters or 8.5) }}L)</span>
-                        </td>
+                        <!-- Area -->
+                        <td class="font-mono" style="font-size: 11.5px;">{{ "%.2f"|format(inc.surface_area_m2 or 0.35) }} m²</td>
+
+                        <!-- Volume -->
+                        <td class="font-mono text-secondary" style="font-size: 11.5px;">{{ "%.1f"|format(inc.cavity_volume_liters or 8.5) }} L</td>
 
                         <!-- Estimated Distance -->
                         <td class="font-mono">{{ "%.1f"|format(inc.distance_m or 0) }} m</td>
 
                         <!-- TTC -->
-                        <td class="font-mono fw-bold {% if inc.ttc_seconds and inc.ttc_seconds <= 1.8 %}text-danger{% elif inc.ttc_seconds and inc.ttc_seconds <= 3.5 %}text-warning{% else %}text-white{% endif %}">
+                        <td class="font-mono fw-bold {% if inc.ttc_seconds and inc.ttc_seconds <= 1.8 %}text-danger{% elif inc.ttc_seconds and inc.ttc_seconds <= 3.5 %}text-warning{% else %}text-dark{% endif %}">
                             {{ "%.2f"|format(inc.ttc_seconds or 0) }}s
                         </td>
 
                         <!-- Vehicle Speed -->
                         <td class="font-mono">{{ "%.1f"|format(inc.speed_kmh or 45.0) }} km/h</td>
 
-                        <!-- GPS Coordinates -->
-                        <td class="font-mono text-muted" style="font-size: 11px;">
-                            {{ "%.5f"|format(inc.damage_latitude or 9.6800) }}° N, {{ "%.5f"|format(inc.damage_longitude or 39.5300) }}° E
-                        </td>
+                        <!-- Latitude -->
+                        <td class="font-mono text-muted" style="font-size: 11px;">{{ "%.5f"|format(inc.damage_latitude or 9.6800) }}° N</td>
+
+                        <!-- Longitude -->
+                        <td class="font-mono text-muted" style="font-size: 11px;">{{ "%.5f"|format(inc.damage_longitude or 39.5300) }}° E</td>
 
                         <!-- Video Timestamp -->
-                        <td class="font-mono text-secondary" style="font-size: 11.5px;">
-                            {{ "%.1f"|format(inc.video_time_s or 0) }}s
-                            <small class="text-muted d-block font-mono">(f:{{ inc.frame_number or 0 }})</small>
-                        </td>
+                        <td class="font-mono text-secondary" style="font-size: 11.5px;">{{ "%.1f"|format(inc.video_time_s or 0) }}s</td>
+
+                        <!-- Frame Number -->
+                        <td class="font-mono text-muted" style="font-size: 11px;">{{ inc.frame_number or 0 }}</td>
 
                         <!-- Review Status -->
                         <td>

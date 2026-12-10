@@ -365,7 +365,7 @@
             </div>
         </div>
 
-        <div class="table-responsive border-0">
+        <div class="table-responsive border-0" style="overflow-x: auto;">
             <table class="table table-hover align-middle mb-0" id="fleetHazardsTable" style="background:#ffffff;">
                 <thead style="background:#f8fafc; border-bottom: 1px solid var(--fleet-border);">
                     <tr>
@@ -373,9 +373,11 @@
                         <th style="color: #475569; font-size: 11.5px; font-weight: 700; text-transform: uppercase;">Defect Class</th>
                         <th style="color: #475569; font-size: 11.5px; font-weight: 700; text-transform: uppercase;">Fleet Sightings</th>
                         <th style="color: #475569; font-size: 11.5px; font-weight: 700; text-transform: uppercase;">Bayesian Certainty</th>
+                        <th style="color: #475569; font-size: 11.5px; font-weight: 700; text-transform: uppercase;">Confidence Gain</th>
                         <th style="color: #475569; font-size: 11.5px; font-weight: 700; text-transform: uppercase;">Verification Status</th>
                         <th style="color: #475569; font-size: 11.5px; font-weight: 700; text-transform: uppercase;">Spread Radius</th>
-                        <th style="color: #475569; font-size: 11.5px; font-weight: 700; text-transform: uppercase;">Geodesic Centroid</th>
+                        <th style="color: #475569; font-size: 11.5px; font-weight: 700; text-transform: uppercase;">Latitude</th>
+                        <th style="color: #475569; font-size: 11.5px; font-weight: 700; text-transform: uppercase;">Longitude</th>
                         <th style="color: #475569; font-size: 11.5px; font-weight: 700; text-transform: uppercase;">Risk Severity</th>
                         <th style="width: 100px; text-align: right; color: #475569; font-size: 11.5px; font-weight: 700; text-transform: uppercase;">Action</th>
                     </tr>
@@ -410,8 +412,12 @@
                             <span class="fw-bold {% if h.bayesian_fusion.fused_confidence >= 0.95 %}text-success{% elif h.bayesian_fusion.fused_confidence >= 0.80 %}text-primary{% else %}text-warning{% endif %}">
                                 {{ h.bayesian_fusion.confidence_percentage }}%
                             </span>
+                        </td>
+                        <td class="font-mono">
                             {% if h.bayesian_fusion.confidence_gain > 0 %}
-                            <small class="text-success fw-bold ms-1">(+{{ h.bayesian_fusion.confidence_gain_percentage }}%)</small>
+                            <span class="text-success fw-bold">+{{ h.bayesian_fusion.confidence_gain_percentage }}%</span>
+                            {% else %}
+                            <span class="text-muted">0.0%</span>
                             {% endif %}
                         </td>
                         <td>
@@ -423,7 +429,10 @@
                             &plusmn;{{ h.spatial_spread_radius_m }} m
                         </td>
                         <td class="font-mono text-secondary" style="font-size: 11.5px;">
-                            {{ "%.5f"|format(h.damage_latitude) }}° N, {{ "%.5f"|format(h.damage_longitude) }}° E
+                            {{ "%.5f"|format(h.damage_latitude) }}° N
+                        </td>
+                        <td class="font-mono text-secondary" style="font-size: 11.5px;">
+                            {{ "%.5f"|format(h.damage_longitude) }}° E
                         </td>
                         <td>
                             {% if 'IMMEDIATE' in h.max_risk_level.upper() or 'DANGER' in h.max_risk_level.upper() %}

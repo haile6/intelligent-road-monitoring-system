@@ -307,14 +307,16 @@
             </div>
             <span class="text-secondary font-mono" style="font-size:11px;">{{ incidents|length }} Dispatched Records</span>
         </div>
-        <div class="table-container-responsive border-0">
+        <div class="table-responsive border-0" style="overflow-x: auto;">
             <table class="enterprise-table">
                 <thead>
                     <tr>
                         <th style="width: 130px;">Work Order Ref</th>
-                        <th>Corridor Segment</th>
+                        <th>Corridor</th>
+                        <th>Lane</th>
                         <th>Defect Class</th>
-                        <th>GPS Geodesics</th>
+                        <th>Latitude</th>
+                        <th>Longitude</th>
                         <th>Priority</th>
                         <th>Recommended Action</th>
                         <th>Assigned Unit</th>
@@ -327,19 +329,15 @@
                     {% set is_danger = 'IMMEDIATE' in (inc.max_risk_level or '') or 'DANGER' in (inc.max_risk_level or '') %}
                     <tr>
                         <td class="font-mono fw-bold text-accent">WO-2026-{{ "%04d"|format(inc.track_id or inc.id) }}</td>
-                        <td>
-                            <div class="text-white fw-semibold">Route A2 &bull; Debre Berhan</div>
-                            <small class="text-secondary font-mono">Lane 1</small>
-                        </td>
+                        <td class="fw-semibold">Route A2 &bull; Debre Berhan</td>
+                        <td class="text-secondary font-mono">Lane 1</td>
                         <td>
                             <span class="badge-status {% if 'POTHOLE' in (inc.damage_type or '')|upper %}badge-defect-pothole{% else %}badge-defect-crack{% endif %}">
                                 {{ inc.damage_type or 'Pothole' }}
                             </span>
                         </td>
-                        <td class="font-mono text-muted" style="font-size: 11px;">
-                            {{ "%.5f"|format(inc.damage_latitude or 9.6800) }}° N<br/>
-                            {{ "%.5f"|format(inc.damage_longitude or 39.5300) }}° E
-                        </td>
+                        <td class="font-mono text-muted" style="font-size: 11px;">{{ "%.5f"|format(inc.damage_latitude or 9.6800) }}° N</td>
+                        <td class="font-mono text-muted" style="font-size: 11px;">{{ "%.5f"|format(inc.damage_longitude or 39.5300) }}° E</td>
                         <td>
                             {% if is_danger %}
                             <span class="badge-status badge-status-danger">P1 - Urgent</span>
