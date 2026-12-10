@@ -175,18 +175,18 @@
     <!-- Hero Section -->
     <section class="hero-section">
         <div class="container">
-            <div class="row align-items-center g-4">
-                <div class="col-12 col-lg-7">
+            <div class="row align-items-center justify-content-center">
+                <div class="col-12 col-lg-9 text-center">
                     <span class="badge bg-white text-dark border font-mono px-2.5 py-1.5 mb-3" style="font-size: 11px;">
                         Route A2 &bull; Addis Ababa – Debre Berhan Corridor
                     </span>
-                    <h1 class="fw-bold mb-3" style="font-size: clamp(28px, 4vw, 42px); line-height: 1.15; letter-spacing: -0.02em; color: var(--text-main);">
+                    <h1 class="fw-bold mb-3" style="font-size: clamp(28px, 4vw, 44px); line-height: 1.15; letter-spacing: -0.02em; color: var(--text-main);">
                         Intelligent Road Surface Monitoring &amp; Predictive Pavement Maintenance
                     </h1>
-                    <p class="text-secondary mb-4" style="font-size: 15.5px; line-height: 1.6; max-width: 610px;">
+                    <p class="text-secondary mb-4 mx-auto" style="font-size: 15.5px; line-height: 1.6; max-width: 650px;">
                         RoadEye™ transforms vehicle dashcams into an end-to-end engineering pipeline—combining <strong>YOLOv8 defect detection</strong>, <strong>monocular 3D depth</strong>, <strong>spatial fleet de-duplication</strong>, <strong>ERA 2026 BoQ costing</strong>, and <strong>Machine Learning</strong> deterioration forecasting.
                     </p>
-                    <div class="d-flex flex-wrap align-items-center gap-2.5">
+                    <div class="d-flex flex-wrap align-items-center justify-content-center gap-2.5">
                         <a href="{{ url_for('dashboard') }}" class="btn-enter-dashboard">
                             <span>Enter Dashboard</span>
                             <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
@@ -195,46 +195,6 @@
                             <i data-lucide="play-circle" style="width: 16px; height: 16px; color: var(--accent);"></i>
                             <span>Open AI Telemetry Studio</span>
                         </a>
-                    </div>
-                </div>
-
-                <!-- Right Live System Snapshot Card -->
-                <div class="col-12 col-lg-5">
-                    <div class="clean-card p-4">
-                        <div class="d-flex align-items-center justify-content-between mb-3 pb-2 border-bottom" style="border-color: var(--border-clean) !important;">
-                            <span class="fw-bold font-mono" style="font-size: 12px; color: var(--text-main);">LIVE CORRIDOR SNAPSHOT</span>
-                            <span class="badge bg-white text-success border font-mono" style="font-size: 10.5px;">SYSTEM ONLINE</span>
-                        </div>
-                        <div class="row g-2.5">
-                            <div class="col-6">
-                                <div class="hero-stat-tile">
-                                    <div class="text-secondary font-mono" style="font-size: 10.5px; text-transform: uppercase;">Canonical Hazards</div>
-                                    <div class="fw-bold font-mono mt-1" style="font-size: 24px; color: var(--text-main);">{{ live_summary.canonical_hazards }}</div>
-                                    <div class="text-secondary" style="font-size: 11px;">Spatially de-duplicated</div>
-                                </div>
-                            </div>
-                            <div class="col-6">
-                                <div class="hero-stat-tile">
-                                    <div class="text-secondary font-mono" style="font-size: 10.5px; text-transform: uppercase;">ANPR Plate Reads</div>
-                                    <div class="fw-bold font-mono mt-1" style="font-size: 24px; color: var(--text-main);">{{ "{:,}".format(live_summary.plate_reads) }}</div>
-                                    <div class="text-secondary" style="font-size: 11px;">{{ live_summary.truck_pct }}% heavy freight</div>
-                                </div>
-                            </div>
-                            <div class="col-6">
-                                <div class="hero-stat-tile">
-                                    <div class="text-secondary font-mono" style="font-size: 10.5px; text-transform: uppercase;">Corridor Coverage</div>
-                                    <div class="fw-bold font-mono mt-1" style="font-size: 24px; color: var(--text-main);">8.40 <small class="fs-6 fw-normal text-secondary">km</small></div>
-                                    <div class="text-secondary" style="font-size: 11px;">GPS synchronized</div>
-                                </div>
-                            </div>
-                            <div class="col-6">
-                                <div class="hero-stat-tile">
-                                    <div class="text-secondary font-mono" style="font-size: 10.5px; text-transform: uppercase;">Costing Standard</div>
-                                    <div class="fw-bold font-mono mt-1" style="font-size: 22px; color: var(--accent);">ERA 2026</div>
-                                    <div class="text-secondary" style="font-size: 11px;">ASTM D6433 &amp; FIDIC</div>
-                                </div>
-                            </div>
-                        </div>
                     </div>
                 </div>
             </div>
