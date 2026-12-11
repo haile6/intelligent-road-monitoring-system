@@ -46,8 +46,8 @@ Table~\ref{tab:feature_dict_app} lists all 23 physical mechanism features constr
     4 & \texttt{moisture\_rain\_60d\_cum\_mm} & mm & \texttt{WEATHER\_REANALYSIS} & Sum over available days \\
     5 & \texttt{moisture\_rainy\_days\_30d} & Days & \texttt{WEATHER\_REANALYSIS} & Count $\ge 1.0\,\mathrm{mm}$ \\
     6 & \texttt{moisture\_consecutive\_wet\_days} & Days & \texttt{WEATHER\_REANALYSIS} & Reset on dry day \\
-    7 & \texttt{traffic\_total\_vpd} & veh/day & \texttt{TRAFFIC\_PROXY} & Corridor baseline 8,500 \\
-    8 & \texttt{traffic\_truck\_vpd} & trucks/day & \texttt{TRAFFIC\_PROXY} & Baseline ratio $24\%$ \\
+    7 & \texttt{traffic\_total\_vpd} & veh/day & \texttt{TRAFFIC\_PROXY} & Configurable fallback prior (8,500) \\
+    8 & \texttt{traffic\_truck\_vpd} & trucks/day & \texttt{TRAFFIC\_PROXY} & Configurable fallback prior ($24\%$) \\
     9 & \texttt{traffic\_truck\_ratio\_pct} & \% & \texttt{TRAFFIC\_PROXY} & Default $24.0\%$ \\
     10 & \texttt{fatigue\_crack\_count} & Count & \texttt{CAMERA\_DETECTED} & $0$ if unobserved \\
     11 & \texttt{fatigue\_crack\_density\_m\_m2} & $\mathrm{m/m}^2$ & \texttt{DERIVED\_FORMULA} & $0.0$ if unobserved \\

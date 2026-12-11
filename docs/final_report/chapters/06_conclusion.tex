@@ -1,7 +1,7 @@
 \chapter{Conclusion and Recommendations}
 
 \section{Summary of Objectives Achieved vs.\ Pending Field Validation}
-This project designed, implemented, and verified **RoadEye™**, an integrated intelligent road monitoring and predictive pavement maintenance system grounded in Ethiopia's Route A2 corridor. Table~\ref{tab:objectives_status} summarizes the achievement status of every project objective, maintaining a strict boundary between verified software/benchmark capabilities and pending empirical field validation.
+This project designed, implemented, and verified \textbf{RoadEye™}, a generalizable intelligent road monitoring and predictive pavement maintenance platform for Ethiopian highways and municipal road networks, evaluated using pilot field telemetry from the Debre Berhan corridor (Route A2). Table~\ref{tab:objectives_status} summarizes the achievement status of every project objective, maintaining a strict boundary between verified software/benchmark capabilities and pending empirical field validation.
 
 \begin{table}[htbp]
     \centering
@@ -43,7 +43,7 @@ In compliance with Section~13 of the institutional project guidelines:
 \section{Limitations and Realistic Future Work}
 To transition RoadEye™ from \texttt{DATA\_PENDING} software verification to full empirical field deployment, the following four-stage roadmap is recommended:
 \begin{enumerate}
-    \item \textbf{Multi-Season Longitudinal Field Campaign:} Execute bi-weekly dashcam passes along Route A2 across consecutive \textit{Bega}, \textit{Belg}, and \textit{Kiremt} seasons ($\ge 4$ distinct survey epochs) using $< 3\,\mathrm{m}$ GNSS receivers and fixed 100\,m stationing markers, then trigger \texttt{POST /api/predictions/retrain}.
+    \item \textbf{Multi-Season Longitudinal Field Campaign:} Execute bi-weekly dashcam passes across Debre Berhan and additional Ethiopian highway corridors throughout consecutive \textit{Bega}, \textit{Belg}, and \textit{Kiremt} seasons ($\ge 4$ distinct survey epochs) using $< 3\,\mathrm{m}$ GNSS receivers and fixed 100\,m stationing markers, then trigger \texttt{POST /api/predictions/retrain}.
     \item \textbf{Optical Depth Calibration:} Validate monocular $D_{\max}$ and $V_{\text{Liters}}$ estimates against physical depth-gauge ruler measurements across 50+ highland potholes to refine $k_d$ and $\kappa_{\text{risk}}$.
     \item \textbf{Weigh-in-Motion (WIM) & Profilometry Fusion:} Fuse roadside WIM axle-load spectra (ESALs) and laser rutting profiles where available to eliminate proxy uncertainty.
     \item \textbf{Edge NPU Deployment:} Quantize YOLOv8 weights (INT8/ONNX via \texttt{mlops/edge\_optimizer.py}) for real-time in-cabin inference on embedded ARM/Jetson dashcam hardware.

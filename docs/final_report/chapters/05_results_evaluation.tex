@@ -12,7 +12,7 @@ Before evaluating predictive models, \texttt{MLDatasetBuilder.audit\_genuine\_da
         \toprule
         \textbf{Dataset / Audit Dimension} & \textbf{Measured Value} & \textbf{Provenance \& Engineering Note} \\
         \midrule
-        Raw \texttt{incidents} records & 101 detections & Dashcam Route A2 detections (potholes & cracks) \\
+        Raw \texttt{incidents} records & 101 detections & Pilot dashcam detections from Debre Berhan corridor (Route A2) \\
         Canonical de-duplicated hazards & 67 hazards & Output of Haversine ($\epsilon = 8.0\,\mathrm{m}$) + Bayesian fusion \\
         \texttt{plate\_readings} (ANPR) & 2,415 reads & Automatic commercial freight classification ($57.1\%$ heavy) \\
         \texttt{weather\_observations} & 140 daily rows & Open-Meteo ERA5 reanalysis for Debre Berhan ($9.68^\circ\text{N}, 39.53^\circ\text{E}$) \\
@@ -104,7 +104,7 @@ Split Conformal Prediction calibrated on $\mathcal{D}_{\text{val}}$ yields $\hat
 
 \section{Fleet De-Duplication and End-to-End Verification}
 \begin{itemize}
-    \item \textbf{Spatial De-Duplication:} Clustering the 101 raw Route A2 detections within $\epsilon = 8.0\,\mathrm{m}$ reduced redundant alerts by $33.7\%$, producing \textbf{67 canonical hazards} (17 Immediate Danger, 26 Warning, 24 Safe).
+    \item \textbf{Spatial De-Duplication:} Clustering the 101 raw Debre Berhan pilot detections within $\epsilon = 8.0\,\mathrm{m}$ reduced redundant alerts by $33.7\%$, producing \textbf{67 canonical hazards} (17 Immediate Danger, 26 Warning, 24 Safe).
     \item \textbf{Automated Verification Suite:} Running the complete unit and integration test suite (\texttt{python -m unittest discover -s tests}) at commit \texttt{5f36e25} verified \textbf{183/183 tests passing} in $41.566\,\mathrm{s}$ (Appendix~D), including 23 ML pipeline audit tests, 20 end-to-end web/API tests, and 100\% single-variable-per-column UI verification across \texttt{/dashboard}, \texttt{/incidents}, \texttt{/reports}, and \texttt{/fleet}.
 \end{itemize}
 

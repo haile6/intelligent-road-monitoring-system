@@ -132,7 +132,7 @@
     \par}
     \vspace{0.3cm}
     {\fontsize{12}{15}\selectfont\itshape
-        Case Study: Route A2 Trunk Highway Corridor (Addis Ababa -- Debre Berhan Highland Zone)
+        Pilot Data-Collection & Evaluation Corridor: Debre Berhan Highway Segment (Route A2)
     \par}
     \vspace{0.5cm}
     \rule{\linewidth}{1.2pt}
@@ -192,7 +192,7 @@ All reported software verification benchmarks, unit test counts, database audits
 % --- ABSTRACT ---
 \chapter*{Abstract}
 \addcontentsline{toc}{chapter}{Abstract}
-Highway infrastructure in developing highland corridors such as Ethiopia's Route A2 (Addis Ababa--Debre Berhan--Dessie) faces severe structural degradation driven by heavy commercial freight traffic, seasonal monsoonal rainfall (\textit{Kiremt}), and delayed preventative maintenance. Traditional manual visual road inspections are slow, subjective, hazardous for surveyors, and disconnected from standardized engineering costing and predictive asset management.
+Highway infrastructure across Ethiopia's national trunk and municipal road networks faces severe structural degradation driven by heavy commercial freight traffic, pronounced seasonal rainfall (\textit{Kiremt} and \textit{Belg}), and delayed preventative maintenance. Traditional manual visual road inspections are slow, subjective, hazardous for surveyors, and disconnected from standardized engineering costing and predictive asset management.
 
 This project presents \textbf{RoadEye™}, an end-to-end intelligent road surface monitoring, spatial fleet de-duplication, and predictive pavement maintenance platform built using standard vehicle-mounted dashcam video and GPS telemetry. The perception layer integrates custom-trained YOLOv8 road-distress detection (potholes and alligator cracking), ByteTrack multi-frame tracking, and Automated Number Plate Recognition (ANPR) for automated commercial freight profiling. A geometric perspective projection module estimates longitudinal distance ($d$) and Time-to-Collision ($\TTC$), issuing real-time bilingual (Amharic and English) Advanced Driver Assistance System (ADAS) audio-visual alerts. A monocular Shape-from-Shading (SfS) and elliptical cavity integration engine (\texttt{Pothole3DDepthEstimator}) estimates surface area ($m^2$), maximum cavity depth ($D_{\max}$ in cm), cavity volume (Liters), and required hot/cold-mix asphalt mass (Tonnes and 25\,kg/50\,kg bags).
 
@@ -270,14 +270,14 @@ We/I express sincere gratitude to our project advisor, [INSERT ADVISOR NAME], fo
 \chapter{Introduction}
 
 \section{Background and Ethiopian Infrastructure Context}
-Road transportation serves as the primary logistical backbone of Ethiopia's economy, carrying over $90\%$ of domestic freight and inter-city passenger movement. Strategic highland trunk corridors—most notably **Route A2** connecting the capital Addis Ababa through Debre Berhan (highland elevation $\approx 2,840\,\text{m}$) toward Dessie and northern commercial hubs—sustain intense operational loads. Traffic counts along the Debre Berhan corridor range between $8,500$ and $10,500$ Annual Average Daily Traffic (AADT), with commercial heavy freight vehicles (dual- and tri-axle SinoTruck dumpers, cement tankers, and multi-axle trailers) accounting for $24\%$ to $28\%$ of baseline volume (and reaching $57.1\%$ in localized ANPR patrol samples).
-
-In addition to heavy axle loading, Ethiopia's highland pavements endure sharp seasonal hydro-climatic cycles:
+Road transportation serves as the primary logistical backbone of Ethiopia's economy, carrying the vast majority of domestic freight and inter-city passenger movement across federal trunk highways and municipal road networks. Across Ethiopia's highway corridors, pavement structures endure intense operational demands from commercial heavy freight vehicles—such as dual- and tri-axle dump trucks, cement tankers, and multi-axle trailers—alongside pronounced seasonal hydro-climatic cycles:
 \begin{itemize}
-    \item \textbf{Kiremt (June--September):} Heavy monsoonal rainfall averaging $280\,\text{mm/month}$, inducing lateral ditch overflow, subgrade pore-water saturation, and rapid hydraulic stripping of asphalt binder from mineral aggregates.
-    \item \textbf{Belg (March--May):} Moderate intermittent rainfall averaging $95\,\text{mm/month}$, triggering repeated wet--dry thermal contraction and micro-crack propagation.
-    \item \textbf{Bega (October--February):} Dry season averaging $15\,\text{mm/month}$, where surface fatigue cracking dominates deterioration.
+    \item \textbf{Kiremt (June--September):} Heavy monsoonal rainfall season (modeled in the system's highland scenario presets at $280\,\text{mm/month}$, and queried dynamically per GPS coordinate via Open-Meteo ERA5), inducing lateral ditch overflow, subgrade pore-water saturation, and rapid hydraulic stripping of asphalt binder from mineral aggregates.
+    \item \textbf{Belg (March--May):} Moderate intermittent rainfall season (scenario preset $95\,\text{mm/month}$), triggering repeated wet--dry thermal contraction and micro-crack propagation.
+    \item \textbf{Bega (October--February):} Dry season (scenario preset $15\,\text{mm/month}$), where surface fatigue cracking dominates deterioration.
 \end{itemize}
+
+To ground and evaluate the platform on real Ethiopian road conditions, initial dashcam video and GPS pilot data were collected along the Debre Berhan highland corridor (\textbf{Route A2}, elevation $\approx 2,840\,\text{m}$, GPS center $\approx 9.68^\circ\,\text{N}, 39.53^\circ\,\text{E}$). Rather than relying on assumed external traffic-count figures, RoadEye™ directly profiles corridor freight composition from dashcam Automated Number Plate Recognition (ANPR): across $2,415$ plate readings captured in the pilot dataset, $57.1\%$ corresponded to Ethiopian commercial and heavy-transport plate codes (\texttt{3-}, \texttt{4-}, \texttt{TRUCK}). (When live roadside census or ANPR counts are unavailable for an unmonitored corridor, the feature pipeline falls back transparently to configurable default priors—$8,500\,\text{vpd}$ and $24.0\%$ heavy ratio—tagged with explicit \texttt{TRAFFIC\_PROXY} provenance.)
 
 When minor surface cracks remain unsealed prior to \textit{Kiremt}, water infiltrates the granular base course. Under repetitive heavy truck axle loads, dynamic hydraulic pumping excavates base fines, transforming hairline fatigue cracks into deep structural potholes ($D_{\max} > 4.5\,\text{cm}$) and eventually sub-base collapse. In pavement asset management, intervening early with localized patching or routine preservation costs a fraction of full-depth asphalt concrete reconstruction. However, highway authorities often lack timely, objective, spatially indexed condition data to schedule preventative interventions before seasonal escalation occurs.
 
@@ -309,7 +309,7 @@ To achieve the general objective, the following specific technical objectives we
 
 \section{Scope and Delimitations}
 \begin{itemize}
-    \item \textbf{Geographic and Environmental Scope:} The corridor configuration, climate regimes (\textit{Kiremt}, \textit{Belg}, \textit{Bega}), plate syntax, and unit rates are calibrated for Ethiopia's Route A2 (Addis Ababa--Debre Berhan highway, highland elevation $2,840\,\text{m}$, GPS center $\approx 9.68^\circ\,\text{N}, 39.53^\circ\,\text{E}$).
+    \item \textbf{Geographic and Environmental Scope:} RoadEye™ is architected as a generalizable national platform applicable across any Ethiopian highway or municipal road network (supporting arbitrary GPS/GPX tracks, configurable ERA unit rates, and Open-Meteo ERA5 weather queries for any latitude/longitude). The \textbf{Debre Berhan corridor (Route A2, elevation $\approx 2,840\,\text{m}$, GPS center $\approx 9.68^\circ\,\text{N}, 39.53^\circ\,\text{E}$)} serves as the initial pilot data-collection and evaluation site.
     \item \textbf{Sensing Modality Delimitation:} The platform operates on monocular RGB dashcam video and GPS/NMEA or GPX telemetry. Direct in-pavement Weigh-in-Motion (WIM) axle loads, laser transverse rutting profilometers, and in-situ Time-Domain Reflectometry (TDR) soil moisture probes are outside hardware scope and are explicitly flagged as \texttt{UNAVAILABLE} rather than fabricated.
     \item \textbf{Empirical Longitudinal Validation Delimitation:} Because genuine field observations currently present in \texttt{database/road\_monitoring.db} span two dry-season \textit{Bega} survey dates (\texttt{2026-10-20} and \texttt{2026-11-16}), empirical multi-season ML validation awaits future \textit{Kiremt} and \textit{Belg} surveys. All ML metrics reported in Chapter~5 are explicitly labeled as isolated synthetic benchmark evaluations (\texttt{SYNTHETIC\_BENCHMARK\_TEST\_DATA}), while production persistence remains locked in \texttt{DATA\_PENDING} mode.
 \end{itemize}
@@ -439,7 +439,7 @@ In civil infrastructure engineering, relying on fabricated or synthetic data for
 
 \begin{enumerate}
     \item \textbf{Genuine Database Audit:} Before training or inference, the pipeline queries \texttt{database/road\_monitoring.db} to count unique calendar survey dates, evaluate longitudinal overlap across $7$-day, $30$-day, and $60$-day horizons, and check seasonal coverage (\textit{Kiremt} wet vs.\ \textit{Bega} dry).
-    \item \textbf{Current Empirical Inventory (Route A2):} Auditing \texttt{database/road\_monitoring.db} reveals \textbf{101} raw defect records in \texttt{incidents}, \textbf{2,415} vehicle plate detections in \texttt{plate\_readings}, \textbf{36} contractor warranty records in \texttt{road\_contractors}, \textbf{140} Open-Meteo weather observations in \texttt{weather\_observations}, \textbf{378} unified observations in \texttt{unified\_road\_observations}, and \textbf{6} logged \texttt{pipeline\_runs}. However, genuine field surveys currently span exactly \textbf{2 dry-season (\textit{Bega}) dates} (\texttt{2026-10-20} and \texttt{2026-11-16}), with \textbf{0 wet-season (\textit{Kiremt}) observations} and \textbf{0} matched longitudinal $7$-day, $30$-day, or $60$-day pairs.
+    \item \textbf{Current Empirical Inventory (Debre Berhan Pilot Dataset):} Auditing \texttt{database/road\_monitoring.db} reveals \textbf{101} raw defect records in \texttt{incidents}, \textbf{2,415} vehicle plate detections in \texttt{plate\_readings}, \textbf{36} contractor warranty records in \texttt{road\_contractors}, \textbf{140} Open-Meteo weather observations in \texttt{weather\_observations}, \textbf{378} unified observations in \texttt{unified\_road\_observations}, and \textbf{6} logged \texttt{pipeline\_runs}. However, genuine field surveys currently span exactly \textbf{2 dry-season (\textit{Bega}) dates} (\texttt{2026-10-20} and \texttt{2026-11-16}), with \textbf{0 wet-season (\textit{Kiremt}) observations} and \textbf{0} matched longitudinal $7$-day, $30$-day, or $60$-day pairs.
     \item \textbf{\texttt{DATA\_PENDING} Safeguard:} Because genuine longitudinal training requires $\ge 3$ multi-season survey epochs, production mode defaults to \texttt{mode="genuine"}, returns \texttt{INSUFFICIENT\_TRAINING\_DATA}, and locks \texttt{models/ml/model\_metadata.json} to \texttt{DATA\_PENDING}.
     \item \textbf{Synthetic Benchmark Isolation:} Synthetic corridor fixtures are explicitly tagged \texttt{SYNTHETIC\_BENCHMARK\_TEST\_DATA}, restricted to in-memory software verification via \texttt{prepare\_benchmark\_matrices()}, and strictly blocked from overwriting production \texttt{.joblib} files on disk.
 \end{enumerate}
@@ -686,7 +686,7 @@ Algorithm~\ref{alg:volumetric_3d} details the complete 3D volumetric quantificat
 \end{algorithm}
 
 \section{Fleet Spatial De-Duplication and Bayesian Confidence Fusion}
-Multiple patrol passes over Route A2 generate redundant sightings of the same physical distress. \texttt{SpatialDeDuplicationEngine} (\texttt{risk/fleet\_crowdsourcing.py}) clusters sightings using great-circle Haversine distance on Earth radius $R_{\oplus} = 6,371,000\,\mathrm{m}$:
+Multiple patrol passes over a monitored corridor generate redundant sightings of the same physical distress. \texttt{SpatialDeDuplicationEngine} (\texttt{risk/fleet\_crowdsourcing.py}) clusters sightings using great-circle Haversine distance on Earth radius $R_{\oplus} = 6,371,000\,\mathrm{m}$:
 \begin{equation}
     d_{\text{Hav}}(\mathbf{p}_1, \mathbf{p}_2) = 2 R_{\oplus} \operatorname{atan2}\!\left(\sqrt{a},\, \sqrt{1-a}\right), \quad a = \sin^2\!\left(\frac{\Delta\phi}{2}\right) + \cos\phi_1 \cos\phi_2 \sin^2\!\left(\frac{\Delta\lambda}{2}\right)
     \label{eq:haversine}
@@ -830,8 +830,8 @@ while concept drift monitors rolling mean detector confidence $\bar{c}_W < 0.45$
 
 The web tier (\texttt{web/app.py}) exposes 30+ Flask REST endpoints and clean white operational views (\texttt{/}, \texttt{/studio}, \texttt{/dashboard}, \texttt{/map}, \texttt{/pavement}, \texttt{/forecast}, \texttt{/incidents}, \texttt{/reports}, \texttt{/fleet}, \texttt{/warranty}, \texttt{/settings}). In accordance with UI clarity requirements, every operational table (\texttt{dashboard.html}, \texttt{incidents.html}, \texttt{reports.html}, \texttt{fleet.html}) enforces \textbf{strictly one variable per column} with horizontal scrolling and zero duplicate sub-badges.
 
-\section{Worked Engineering Derivations (Route A2 Case Study)}
-To verify numerical consistency across subsystems, the following worked derivations trace observed Route A2 telemetry:
+\section{Worked Engineering Derivations (Pilot Telemetry Case Study)}
+To verify numerical consistency across subsystems, the following worked derivations trace observed Debre Berhan pilot telemetry:
 \begin{enumerate}
     \item \textbf{Kinematics & TTC (Hazard \#92):} Observed at $d = 6.1\,\mathrm{m}$ and ego speed $v_{\text{ego}} = 39.2\,\mathrm{km/h} = 10.89\,\mathrm{m/s}$. With $L_{\text{bumper}} = 0.0\,\mathrm{m}$ (camera-referenced), $\TTC = 6.1 / 10.89 = 0.56\,\mathrm{s} < 1.0\,\mathrm{s}$, triggering \texttt{IMMEDIATE\_DANGER}.
     \item \textbf{3D Cavity Volumetrics (Hazard \#92):} Footprint area $A = 0.70\,\mathrm{m}^2$, estimated maximum depth $D_{\max} = 9.4\,\mathrm{cm}$, yielding paraboloid/ellipsoid cavity volume $V_{\text{Liters}} = 0.5 \times 0.70 \times 0.094 \times 1000 = 32.9\,\mathrm{L}$.
@@ -856,7 +856,7 @@ Before evaluating predictive models, \texttt{MLDatasetBuilder.audit\_genuine\_da
         \toprule
         \textbf{Dataset / Audit Dimension} & \textbf{Measured Value} & \textbf{Provenance \& Engineering Note} \\
         \midrule
-        Raw \texttt{incidents} records & 101 detections & Dashcam Route A2 detections (potholes & cracks) \\
+        Raw \texttt{incidents} records & 101 detections & Pilot dashcam detections from Debre Berhan corridor (Route A2) \\
         Canonical de-duplicated hazards & 67 hazards & Output of Haversine ($\epsilon = 8.0\,\mathrm{m}$) + Bayesian fusion \\
         \texttt{plate\_readings} (ANPR) & 2,415 reads & Automatic commercial freight classification ($57.1\%$ heavy) \\
         \texttt{weather\_observations} & 140 daily rows & Open-Meteo ERA5 reanalysis for Debre Berhan ($9.68^\circ\text{N}, 39.53^\circ\text{E}$) \\
@@ -948,7 +948,7 @@ Split Conformal Prediction calibrated on $\mathcal{D}_{\text{val}}$ yields $\hat
 
 \section{Fleet De-Duplication and End-to-End Verification}
 \begin{itemize}
-    \item \textbf{Spatial De-Duplication:} Clustering the 101 raw Route A2 detections within $\epsilon = 8.0\,\mathrm{m}$ reduced redundant alerts by $33.7\%$, producing \textbf{67 canonical hazards} (17 Immediate Danger, 26 Warning, 24 Safe).
+    \item \textbf{Spatial De-Duplication:} Clustering the 101 raw Debre Berhan pilot detections within $\epsilon = 8.0\,\mathrm{m}$ reduced redundant alerts by $33.7\%$, producing \textbf{67 canonical hazards} (17 Immediate Danger, 26 Warning, 24 Safe).
     \item \textbf{Automated Verification Suite:} Running the complete unit and integration test suite (\texttt{python -m unittest discover -s tests}) at commit \texttt{5f36e25} verified \textbf{183/183 tests passing} in $41.566\,\mathrm{s}$ (Appendix~D), including 23 ML pipeline audit tests, 20 end-to-end web/API tests, and 100\% single-variable-per-column UI verification across \texttt{/dashboard}, \texttt{/incidents}, \texttt{/reports}, and \texttt{/fleet}.
 \end{itemize}
 
@@ -968,7 +968,7 @@ While the software architecture and benchmark pipeline are fully verified, four 
 \chapter{Conclusion and Recommendations}
 
 \section{Summary of Objectives Achieved vs.\ Pending Field Validation}
-This project designed, implemented, and verified **RoadEye™**, an integrated intelligent road monitoring and predictive pavement maintenance system grounded in Ethiopia's Route A2 corridor. Table~\ref{tab:objectives_status} summarizes the achievement status of every project objective, maintaining a strict boundary between verified software/benchmark capabilities and pending empirical field validation.
+This project designed, implemented, and verified \textbf{RoadEye™}, a generalizable intelligent road monitoring and predictive pavement maintenance platform for Ethiopian highways and municipal road networks, evaluated using pilot field telemetry from the Debre Berhan corridor (Route A2). Table~\ref{tab:objectives_status} summarizes the achievement status of every project objective, maintaining a strict boundary between verified software/benchmark capabilities and pending empirical field validation.
 
 \begin{table}[htbp]
     \centering
@@ -1010,7 +1010,7 @@ In compliance with Section~13 of the institutional project guidelines:
 \section{Limitations and Realistic Future Work}
 To transition RoadEye™ from \texttt{DATA\_PENDING} software verification to full empirical field deployment, the following four-stage roadmap is recommended:
 \begin{enumerate}
-    \item \textbf{Multi-Season Longitudinal Field Campaign:} Execute bi-weekly dashcam passes along Route A2 across consecutive \textit{Bega}, \textit{Belg}, and \textit{Kiremt} seasons ($\ge 4$ distinct survey epochs) using $< 3\,\mathrm{m}$ GNSS receivers and fixed 100\,m stationing markers, then trigger \texttt{POST /api/predictions/retrain}.
+    \item \textbf{Multi-Season Longitudinal Field Campaign:} Execute bi-weekly dashcam passes across Debre Berhan and additional Ethiopian highway corridors throughout consecutive \textit{Bega}, \textit{Belg}, and \textit{Kiremt} seasons ($\ge 4$ distinct survey epochs) using $< 3\,\mathrm{m}$ GNSS receivers and fixed 100\,m stationing markers, then trigger \texttt{POST /api/predictions/retrain}.
     \item \textbf{Optical Depth Calibration:} Validate monocular $D_{\max}$ and $V_{\text{Liters}}$ estimates against physical depth-gauge ruler measurements across 50+ highland potholes to refine $k_d$ and $\kappa_{\text{risk}}$.
     \item \textbf{Weigh-in-Motion (WIM) & Profilometry Fusion:} Fuse roadside WIM axle-load spectra (ESALs) and laser rutting profiles where available to eliminate proxy uncertainty.
     \item \textbf{Edge NPU Deployment:} Quantize YOLOv8 weights (INT8/ONNX via \texttt{mlops/edge\_optimizer.py}) for real-time in-cabin inference on embedded ARM/Jetson dashcam hardware.
@@ -1131,8 +1131,8 @@ Table~\ref{tab:feature_dict_app} lists all 23 physical mechanism features constr
     4 & \texttt{moisture\_rain\_60d\_cum\_mm} & mm & \texttt{WEATHER\_REANALYSIS} & Sum over available days \\
     5 & \texttt{moisture\_rainy\_days\_30d} & Days & \texttt{WEATHER\_REANALYSIS} & Count $\ge 1.0\,\mathrm{mm}$ \\
     6 & \texttt{moisture\_consecutive\_wet\_days} & Days & \texttt{WEATHER\_REANALYSIS} & Reset on dry day \\
-    7 & \texttt{traffic\_total\_vpd} & veh/day & \texttt{TRAFFIC\_PROXY} & Corridor baseline 8,500 \\
-    8 & \texttt{traffic\_truck\_vpd} & trucks/day & \texttt{TRAFFIC\_PROXY} & Baseline ratio $24\%$ \\
+    7 & \texttt{traffic\_total\_vpd} & veh/day & \texttt{TRAFFIC\_PROXY} & Configurable fallback prior (8,500) \\
+    8 & \texttt{traffic\_truck\_vpd} & trucks/day & \texttt{TRAFFIC\_PROXY} & Configurable fallback prior ($24\%$) \\
     9 & \texttt{traffic\_truck\_ratio\_pct} & \% & \texttt{TRAFFIC\_PROXY} & Default $24.0\%$ \\
     10 & \texttt{fatigue\_crack\_count} & Count & \texttt{CAMERA\_DETECTED} & $0$ if unobserved \\
     11 & \texttt{fatigue\_crack\_density\_m\_m2} & $\mathrm{m/m}^2$ & \texttt{DERIVED\_FORMULA} & $0.0$ if unobserved \\

@@ -139,7 +139,7 @@ Algorithm~\ref{alg:volumetric_3d} details the complete 3D volumetric quantificat
 \end{algorithm}
 
 \section{Fleet Spatial De-Duplication and Bayesian Confidence Fusion}
-Multiple patrol passes over Route A2 generate redundant sightings of the same physical distress. \texttt{SpatialDeDuplicationEngine} (\texttt{risk/fleet\_crowdsourcing.py}) clusters sightings using great-circle Haversine distance on Earth radius $R_{\oplus} = 6,371,000\,\mathrm{m}$:
+Multiple patrol passes over a monitored corridor generate redundant sightings of the same physical distress. \texttt{SpatialDeDuplicationEngine} (\texttt{risk/fleet\_crowdsourcing.py}) clusters sightings using great-circle Haversine distance on Earth radius $R_{\oplus} = 6,371,000\,\mathrm{m}$:
 \begin{equation}
     d_{\text{Hav}}(\mathbf{p}_1, \mathbf{p}_2) = 2 R_{\oplus} \operatorname{atan2}\!\left(\sqrt{a},\, \sqrt{1-a}\right), \quad a = \sin^2\!\left(\frac{\Delta\phi}{2}\right) + \cos\phi_1 \cos\phi_2 \sin^2\!\left(\frac{\Delta\lambda}{2}\right)
     \label{eq:haversine}
@@ -283,8 +283,8 @@ while concept drift monitors rolling mean detector confidence $\bar{c}_W < 0.45$
 
 The web tier (\texttt{web/app.py}) exposes 30+ Flask REST endpoints and clean white operational views (\texttt{/}, \texttt{/studio}, \texttt{/dashboard}, \texttt{/map}, \texttt{/pavement}, \texttt{/forecast}, \texttt{/incidents}, \texttt{/reports}, \texttt{/fleet}, \texttt{/warranty}, \texttt{/settings}). In accordance with UI clarity requirements, every operational table (\texttt{dashboard.html}, \texttt{incidents.html}, \texttt{reports.html}, \texttt{fleet.html}) enforces \textbf{strictly one variable per column} with horizontal scrolling and zero duplicate sub-badges.
 
-\section{Worked Engineering Derivations (Route A2 Case Study)}
-To verify numerical consistency across subsystems, the following worked derivations trace observed Route A2 telemetry:
+\section{Worked Engineering Derivations (Pilot Telemetry Case Study)}
+To verify numerical consistency across subsystems, the following worked derivations trace observed Debre Berhan pilot telemetry:
 \begin{enumerate}
     \item \textbf{Kinematics & TTC (Hazard \#92):} Observed at $d = 6.1\,\mathrm{m}$ and ego speed $v_{\text{ego}} = 39.2\,\mathrm{km/h} = 10.89\,\mathrm{m/s}$. With $L_{\text{bumper}} = 0.0\,\mathrm{m}$ (camera-referenced), $\TTC = 6.1 / 10.89 = 0.56\,\mathrm{s} < 1.0\,\mathrm{s}$, triggering \texttt{IMMEDIATE\_DANGER}.
     \item \textbf{3D Cavity Volumetrics (Hazard \#92):} Footprint area $A = 0.70\,\mathrm{m}^2$, estimated maximum depth $D_{\max} = 9.4\,\mathrm{cm}$, yielding paraboloid/ellipsoid cavity volume $V_{\text{Liters}} = 0.5 \times 0.70 \times 0.094 \times 1000 = 32.9\,\mathrm{L}$.
