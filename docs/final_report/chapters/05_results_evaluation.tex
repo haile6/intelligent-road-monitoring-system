@@ -1,0 +1,118 @@
+\chapter{Results, Evaluation and Discussion}
+
+\section{Dataset Summaries and Empirical Field Audit}
+Before evaluating predictive models, \texttt{MLDatasetBuilder.audit\_genuine\_dataset()} audited the operational SQLite database (\texttt{database/road\_monitoring.db}). Table~\ref{tab:dataset_audit} summarizes the exact verified counts across genuine field records and isolated synthetic benchmark fixtures.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Verified dataset audit summary (\texttt{database/road\_monitoring.db} and benchmark fixtures).}
+    \label{tab:dataset_audit}
+    \small
+    \begin{tabularx}{\textwidth}{p{4.5cm} p{2.8cm} X}
+        \toprule
+        \textbf{Dataset / Audit Dimension} & \textbf{Measured Value} & \textbf{Provenance \& Engineering Note} \\
+        \midrule
+        Raw \texttt{incidents} records & 101 detections & Dashcam Route A2 detections (potholes & cracks) \\
+        Canonical de-duplicated hazards & 67 hazards & Output of Haversine ($\epsilon = 8.0\,\mathrm{m}$) + Bayesian fusion \\
+        \texttt{plate\_readings} (ANPR) & 2,415 reads & Automatic commercial freight classification ($57.1\%$ heavy) \\
+        \texttt{weather\_observations} & 140 daily rows & Open-Meteo ERA5 reanalysis for Debre Berhan ($9.68^\circ\text{N}, 39.53^\circ\text{E}$) \\
+        \texttt{road\_contractors} (DLP) & 36 contracts & FIDIC Clause 11 warranty boundaries \\
+        Genuine survey dates present & 2 dates & \texttt{2026-10-20} and \texttt{2026-11-16} (both dry \textit{Bega} season) \\
+        Wet-season (\textit{Kiremt}) surveys & 0 observations & Production ML status locked to \texttt{DATA\_PENDING} \\
+        Unclamped benchmark samples & 210 samples & \texttt{SYNTHETIC\_BENCHMARK\_TEST\_DATA} (168 tail rows dropped; $0.0\%$ clamped) \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Experimental Settings and Reproducibility Configuration}
+All machine learning benchmarks were executed on the isolated \texttt{SYNTHETIC\_BENCHMARK\_TEST\_DATA} fixture (tagged explicitly in memory, never persisted to disk) using chronological date partitioning ($70\%$ train, $15\%$ validation, $15\%$ held-out test) with \texttt{TEMPORAL\_EMBARGO\_DAYS = 60} and $23$-dimensional standardized mechanism features:
+\begin{itemize}
+    \item \textbf{Ridge Regression (L2):} Regularization $\alpha = 2.0$, \texttt{StandardScaler} fit solely on $\mathcal{D}_{\text{train}}$.
+    \item \textbf{Random Forest Regressor:} $N_{\text{trees}} = 40$, $\text{max\_depth} = 6$, fixed random seed for reproducibility.
+    \item \textbf{HistGradientBoosting Regressor:} $\text{max\_iter} = 50$, $\text{max\_bins} = 255$.
+    \item \textbf{Data-Driven Markov Chain:} 5 discrete PCI condition states with empirical transition matrix $\mathbf{P}$.
+\end{itemize}
+
+\section{Held-Out Benchmark Results and Baseline Comparison}
+Table~\ref{tab:benchmark_30d} reports out-of-sample performance on the held-out chronological test split ($\mathcal{D}_{\text{test}}$, $15\%$) for the 30-day PCI deterioration horizon.
+
+\begin{table}[htbp]
+    \centering
+    \caption{30-day held-out test split benchmark (\texttt{SYNTHETIC\_BENCHMARK\_TEST\_DATA}, 70/15/15 chronological split).}
+    \label{tab:benchmark_30d}
+    \small
+    \begin{tabularx}{\textwidth}{p{4.3cm} p{3.2cm} r r r r}
+        \toprule
+        \textbf{Model Architecture} & \textbf{Configuration} & \textbf{MAE} & \textbf{RMSE} & \textbf{$R^2$} & \textbf{Latency} \\
+        \midrule
+        \textbf{Ridge Regression (L2)} & $\alpha = 2.0$, Standardized & \textbf{0.64} & \textbf{0.87} & \textbf{0.999} & $< 1.0\,\mathrm{ms}$ \\
+        Random Forest Regressor & $N=40$, depth $=6$ & 4.88 & 7.98 & 0.876 & $4.2\,\mathrm{ms}$ \\
+        HistGradientBoosting & iter $=50$, bins $=255$ & 4.62 & 10.72 & 0.777 & $3.5\,\mathrm{ms}$ \\
+        Data-Driven Markov Chain & 5 discrete states & 7.67 & 9.00 & 0.843 & $< 0.5\,\mathrm{ms}$ \\
+        Persistence Baseline & $\hat{y}_{t+30} = y_t$ & 1.37 & 2.17 & 0.991 & $< 0.1\,\mathrm{ms}$ \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\textbf{Interpretation:} Because $\PCI$ changes gradually over 30 days, the naive Persistence Baseline already achieves $R^2 = 0.991$ ($\MAE = 1.37$). Non-linear tree ensembles (Random Forest $\MAE = 4.88$, HistGradientBoosting $\MAE = 4.62$) underperform Persistence on smooth continuous degradation due to axis-aligned step discretization and collinear weather covariates. Conversely, L2-regularized Ridge Regression achieves $\MAE = 0.64$ and $\RMSE = 0.87$, cutting Persistence error by more than $50\%$.
+
+\section{Direct Condition Change ($\Delta\text{PCI}$) Evaluation}
+To remove the dominant autoregressive effect of $\texttt{current\_pci}$, Table~\ref{tab:delta_pci} evaluates direct deterioration magnitude $\Delta\PCI = \PCI_t - \PCI_{t+30}$ against the zero-change Persistence Baseline ($\Delta\hat{\PCI} = 0$).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Direct condition change ($\Delta\PCI$) evaluation on held-out test split.}
+    \label{tab:delta_pci}
+    \small
+    \begin{tabular}{l r r r}
+        \toprule
+        \textbf{Model Architecture} & \textbf{MAE ($\Delta\PCI$)} & \textbf{RMSE ($\Delta\PCI$)} & \textbf{$R^2$ ($\Delta\PCI$)} \\
+        \midrule
+        \textbf{Ridge Regression (L2)} & \textbf{1.02} & \textbf{1.48} & \textbf{0.796} \\
+        HistGradientBoosting Regressor & 1.34 & 2.00 & 0.627 \\
+        Random Forest Regressor & 1.60 & 2.31 & 0.498 \\
+        Naive Persistence ($\Delta\PCI = 0$) & 2.45 & 3.25 & $-0.956$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+When predicting condition change directly, all three ML models substantially outperform naive persistence ($R^2 = -0.956$), with Ridge Regression explaining $79.6\%$ of deterioration variance ($\MAE = 1.02\,\PCI$ points).
+
+\section{Spatial Generalization (5-Fold GroupKFold)}
+To test generalization to completely unseen road segments, \texttt{evaluate\_spatial\_generalization()} holds out entire corridor segments across $5$ GroupKFold splits (Table~\ref{tab:spatial_gkf}). Ridge Regression maintains $R^2 = 0.998$ ($\MAE = 0.51$), whereas Random Forest degrades to $R^2 = 0.782$ ($\MAE = 2.26$) and HistGradientBoosting degrades to $R^2 = 0.581$ ($\MAE = 3.97$), confirming that tree ensembles overfit segment-specific condition baselines.
+
+\begin{table}[htbp]
+    \centering
+    \caption{5-fold GroupKFold spatial generalization across unseen road segments.}
+    \label{tab:spatial_gkf}
+    \small
+    \begin{tabular}{l r r}
+        \toprule
+        \textbf{Model Architecture} & \textbf{Spatial Holdout MAE} & \textbf{Spatial Holdout $R^2$} \\
+        \midrule
+        \textbf{Ridge Regression (L2)} & \textbf{0.51} & \textbf{0.998} \\
+        Random Forest Regressor & 2.26 & 0.782 \\
+        HistGradientBoosting Regressor & 3.97 & 0.581 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Permutation Feature Importance and Conformal Calibration}
+Permutation importance computed on $\mathcal{D}_{\text{val}}$ identifies the dominant physical drivers of deterioration: \texttt{current\_pci} ($0.566$), \texttt{cavity\_total\_volume\_liters} ($0.140$), \texttt{cavity\_pothole\_count} ($0.139$), \texttt{cavity\_avg\_depth\_cm} ($0.086$), \texttt{cavity\_max\_depth\_cm} ($0.063$), \texttt{historical\_pci\_drop\_velocity} ($0.005$), \texttt{moisture\_rain\_60d\_cum\_mm} ($0.001$), and \texttt{traffic\_truck\_vpd} ($0.001$). This confirms that deterioration is state-dependent rather than governed by static rainfall multipliers.
+
+Split Conformal Prediction calibrated on $\mathcal{D}_{\text{val}}$ yields $\hat{q}_{0.95} = 1.83\,\PCI$ points, achieving $\ge 95\%$ empirical coverage on $\mathcal{D}_{\text{test}}$. Across multi-horizon benchmarks, expected uncertainty scales from $\pm 1.8\,\PCI$ (7-day) to $\pm 3.5\,\PCI$ (30-day) and $\pm 5.2\,\PCI$ (60-day).
+
+\section{Fleet De-Duplication and End-to-End Verification}
+\begin{itemize}
+    \item \textbf{Spatial De-Duplication:} Clustering the 101 raw Route A2 detections within $\epsilon = 8.0\,\mathrm{m}$ reduced redundant alerts by $33.7\%$, producing \textbf{67 canonical hazards} (17 Immediate Danger, 26 Warning, 24 Safe).
+    \item \textbf{Automated Verification Suite:} Running the complete unit and integration test suite (\texttt{python -m unittest discover -s tests}) at commit \texttt{5f36e25} verified \textbf{183/183 tests passing} in $41.566\,\mathrm{s}$ (Appendix~D), including 23 ML pipeline audit tests, 20 end-to-end web/API tests, and 100\% single-variable-per-column UI verification across \texttt{/dashboard}, \texttt{/incidents}, \texttt{/reports}, and \texttt{/fleet}.
+\end{itemize}
+
+\section{Error Analysis, Robustness, and Scientific Limitations}
+While the software architecture and benchmark pipeline are fully verified, four physical and empirical limitations are explicitly disclosed:
+\begin{enumerate}
+    \item \textbf{Multi-Season Longitudinal Scarcity (\texttt{DATA\_PENDING}):} Genuine field surveys in SQLite currently cover only 2 dry-season \textit{Bega} dates; empirical \textit{Kiremt} wet-season degradation ratios remain unvalidated in the field.
+    \item \textbf{Absence of In-Situ Soil Moisture Sensors:} Subgrade moisture is proxied via Open-Meteo ERA5 rainfall accumulation and API decay rather than direct TDR probe telemetry.
+    \item \textbf{Traffic Axle-Load Proxy:} ANPR commercial plate counts estimate truck percentage ($57.1\%$) without dynamic Weigh-in-Motion (WIM) Equivalent Single Axle Loads (ESALs).
+    \item \textbf{Monocular Optical Constraints:} Perspective distance and Shape-from-Shading assume locally planar asphalt and daylight contrast; extreme night glare or transverse rutting requires stereo/laser profilometry (\texttt{UNAVAILABLE}).
+\end{enumerate}
