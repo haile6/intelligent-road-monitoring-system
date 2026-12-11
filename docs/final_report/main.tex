@@ -1,0 +1,131 @@
+\documentclass[12pt,a4paper,openany]{report}
+
+% ==============================================================================
+% 1. PAGE GEOMETRY, TYPOGRAPHY & LINE SPACING (Section 9 Compliance)
+%    - A4 Paper, Times New Roman 12pt body, 1.5 line spacing, justified text
+%    - Heading 1: 16pt bold, Heading 2: 14pt bold, Heading 3: 13pt bold
+% ==============================================================================
+\usepackage[a4paper, top=25mm, bottom=25mm, left=25mm, right=25mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}          % Times New Roman equivalent for text & math
+\usepackage{setspace}
+\onehalfspacing                % 1.5 line spacing
+
+% Heading Sizes: H1=16pt bold, H2=14pt bold, H3=13pt bold
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]
+  {\normalfont\fontsize{16}{20}\selectfont\bfseries}
+  {Chapter \thechapter:}{0.6em}{}
+\titlespacing*{\chapter}{0pt}{-10pt}{14pt}
+
+\titleformat{\section}
+  {\normalfont\fontsize{14}{17}\selectfont\bfseries}
+  {\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\titleformat{\subsection}
+  {\normalfont\fontsize{13}{16}\selectfont\bfseries}
+  {\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{12}{15}\selectfont\bfseries\itshape}
+  {\thesubsubsection}{0.8em}{}
+
+% ==============================================================================
+% 2. MATHEMATICS, ALGORITHMS, TABLES, FIGURES & CODE PACKAGES
+% ==============================================================================
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!55!black,
+    citecolor=blue!55!black,
+    urlcolor=blue!65!black,
+    pdftitle={RoadEye: Intelligent Road Surface Monitoring and Predictive Pavement Maintenance System},
+    pdfauthor={RoadEye Project Team}
+}
+
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    justification=centering
+}
+
+% Header & Footer Configuration
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{RoadEye™: Intelligent Road Monitoring \& Predictive Maintenance}}
+\fancyhead[R]{\small\textit{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Code / JSON Listing Style
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    backgroundcolor=\color{gray!5},
+    keywordstyle=\color{blue!70!black}\bfseries,
+    commentstyle=\color{green!45!black}\itshape,
+    stringstyle=\color{orange!60!black},
+    tabsize=2
+}
+
+% Custom Equation & Terminology Macros
+\newcommand{\PCI}{\mathrm{PCI}}
+\newcommand{\IRI}{\mathrm{IRI}}
+\newcommand{\TTC}{\mathrm{TTC}}
+\newcommand{\API}{\mathrm{API}}
+\newcommand{\CDV}{\mathrm{CDV}}
+\newcommand{\TDV}{\mathrm{TDV}}
+\newcommand{\MAE}{\mathrm{MAE}}
+\newcommand{\RMSE}{\mathrm{RMSE}}
+
+\begin{document}
+
+% ==============================================================================
+% FRONT MATTER
+% ==============================================================================
+\pagenumbering{roman}
+\input{chapters/00_frontmatter}
+
+% ==============================================================================
+% MAIN BODY CHAPTERS
+% ==============================================================================
+\clearpage
+\pagenumbering{arabic}
+\input{chapters/01_introduction}
+\input{chapters/02_literature}
+\input{chapters/03_methodology}
+\input{chapters/04_design_implementation}
+\input{chapters/05_results_evaluation}
+\input{chapters/06_conclusion}
+
+% ==============================================================================
+% REFERENCES & APPENDICES
+% ==============================================================================
+\input{chapters/07_references}
+\input{chapters/08_appendices}
+
+\end{document}

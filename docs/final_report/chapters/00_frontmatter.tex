@@ -1,0 +1,146 @@
+% ==============================================================================
+% FRONT MATTER: Title Page, Approval, Originality, Abstract, Lists & Acronyms
+% ==============================================================================
+
+% --- TITLE PAGE ---
+\begin{titlepage}
+    \centering
+    \vspace*{0.8cm}
+    {\fontsize{14}{17}\selectfont\bfseries [INSERT INSTITUTION / UNIVERSITY NAME] \\}
+    \vspace{0.2cm}
+    {\fontsize{13}{16}\selectfont [INSERT COLLEGE / SCHOOL / FACULTY NAME] \\}
+    \vspace{0.2cm}
+    {\fontsize{13}{16}\selectfont [INSERT DEPARTMENT NAME] \\}
+
+    \vspace{1.8cm}
+    \rule{\linewidth}{1.2pt}
+    \vspace{0.5cm}
+    {\fontsize{18}{23}\selectfont\bfseries
+        RoadEye™: Intelligent Road Surface Monitoring, 3D Volumetric Distress Quantification, and Mechanism-Based Predictive Pavement Maintenance System
+    \par}
+    \vspace{0.3cm}
+    {\fontsize{12}{15}\selectfont\itshape
+        Case Study: Route A2 Trunk Highway Corridor (Addis Ababa -- Debre Berhan Highland Zone)
+    \par}
+    \vspace{0.5cm}
+    \rule{\linewidth}{1.2pt}
+
+    \vspace{1.5cm}
+    {\fontsize{12}{15}\selectfont
+        A Final Project Report Submitted in Partial Fulfillment of the Requirements for the Degree of \\
+        \textbf{[INSERT DEGREE TITLE, e.g., Bachelor of Science / Master of Science in Data Science / Software Engineering]}
+    \par}
+
+    \vspace{1.5cm}
+    \begin{tabular}{ll}
+        \textbf{Prepared By:} & [INSERT STUDENT NAME(S) AND ID NUMBER(S)] \\
+        \textbf{Advisor:} & [INSERT ADVISOR NAME AND ACADEMIC TITLE] \\
+        \textbf{Co-Advisor:} & [INSERT CO-ADVISOR NAME, IF APPLICABLE] \\
+        \textbf{Repository Release:} & Commit \texttt{5f36e25} (Branch: \texttt{main}) \\
+    \end{tabular}
+
+    \vfill
+    {\fontsize{12}{15}\selectfont
+        [INSERT CITY, COUNTRY] \\
+        \textbf{December 2026}
+    \par}
+\end{titlepage}
+
+% --- APPROVAL PAGE ---
+\chapter*{Approval Page}
+\addcontentsline{toc}{chapter}{Approval Page}
+This is to certify that the final project report entitled \textit{``RoadEye™: Intelligent Road Surface Monitoring, 3D Volumetric Distress Quantification, and Mechanism-Based Predictive Pavement Maintenance System''} has been prepared and submitted by [INSERT STUDENT NAME(S)] in partial fulfillment of the requirements for the degree of [INSERT DEGREE TITLE], and has been examined and approved as meeting the technical, methodological, and academic standards of the department.
+
+\vspace{1.5cm}
+\noindent
+\begin{tabularx}{\textwidth}{X l l}
+    \textbf{Role} & \textbf{Name} & \textbf{Signature \& Date} \\
+    \toprule
+    Project Advisor & [INSERT ADVISOR NAME] & \underline{\hspace{4.5cm}} \\[1.2em]
+    Internal Examiner & [INSERT EXAMINER 1 NAME] & \underline{\hspace{4.5cm}} \\[1.2em]
+    External Examiner & [INSERT EXAMINER 2 NAME] & \underline{\hspace{4.5cm}} \\[1.2em]
+    Department Head & [INSERT CHAIRPERSON NAME] & \underline{\hspace{4.5cm}} \\
+    \bottomrule
+\end{tabularx}
+
+% --- ORIGINALITY DECLARATION ---
+\chapter*{Declaration of Originality}
+\addcontentsline{toc}{chapter}{Declaration of Originality}
+We/I, the undersigned, declare that this final project report and the accompanying software system (\textit{RoadEye™}) represent our/my own original engineering and research work, carried out under the supervision of [INSERT ADVISOR NAME]. All external datasets, pretrained computer vision weights, engineering standards (ASTM D6433-20, World Bank HDM-4, Ethiopian Roads Administration 2026 Schedule of Rates, FIDIC Clause 11), third-party software libraries, and generative AI assistance tools used during development and documentation have been explicitly cited and disclosed in accordance with institutional academic integrity guidelines.
+
+All reported software verification benchmarks, unit test counts, database audits, and held-out machine learning metrics reflect actual, unfabricated outputs observed in the version-controlled repository. Where empirical multi-season field data is not yet available (such as wet-season \textit{Kiremt} longitudinal pavement surveys), the system and this report explicitly disclose \texttt{DATA\_PENDING} status rather than fabricating empirical validation claims.
+
+\vspace{1.5cm}
+\noindent
+\begin{tabular}{p{7cm} p{6cm}}
+    \textbf{Student Name \& ID:} & \textbf{Signature \& Date:} \\[1.2em]
+    [INSERT STUDENT NAME(S) \& ID(S)] & \underline{\hspace{5cm}} \\
+\end{tabular}
+
+% --- ABSTRACT ---
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Highway infrastructure in developing highland corridors such as Ethiopia's Route A2 (Addis Ababa--Debre Berhan--Dessie) faces severe structural degradation driven by heavy commercial freight traffic, seasonal monsoonal rainfall (\textit{Kiremt}), and delayed preventative maintenance. Traditional manual visual road inspections are slow, subjective, hazardous for surveyors, and disconnected from standardized engineering costing and predictive asset management.
+
+This project presents \textbf{RoadEye™}, an end-to-end intelligent road surface monitoring, spatial fleet de-duplication, and predictive pavement maintenance platform built using standard vehicle-mounted dashcam video and GPS telemetry. The perception layer integrates custom-trained YOLOv8 road-distress detection (potholes and alligator cracking), ByteTrack multi-frame tracking, and Automated Number Plate Recognition (ANPR) for automated commercial freight profiling. A geometric perspective projection module estimates longitudinal distance ($d$) and Time-to-Collision ($\TTC$), issuing real-time bilingual (Amharic and English) Advanced Driver Assistance System (ADAS) audio-visual alerts. A monocular Shape-from-Shading (SfS) and elliptical cavity integration engine (\texttt{Pothole3DDepthEstimator}) estimates surface area ($m^2$), maximum cavity depth ($D_{\max}$ in cm), cavity volume (Liters), and required hot/cold-mix asphalt mass (Tonnes and 25\,kg/50\,kg bags).
+
+To prevent double-counting across multiple patrol passes, a spatio-temporal clustering engine (\texttt{SpatialDeDuplicationEngine}) merges repeated detections within a Haversine radius $\epsilon = 8.0\,\text{m}$ using confidence-weighted geodesic centroids and Bayesian probability fusion. Segment-level distresses are aggregated into standardized ASTM D6433-20 Pavement Condition Index ($\PCI$) scores, World Bank HDM-4 International Roughness Index ($\IRI$) estimates, and itemized Ethiopian Roads Administration (ERA) 2026 Bills of Quantities (BoQ), alongside a 5-stage Kanban work-order workflow and FIDIC Clause 11 contractor Defect Liability Period (DLP) warranty tracking.
+
+For forward deterioration forecasting, a 23-feature physical mechanism pipeline (\texttt{MechanismFeatureExtractor}) links structural distresses, Open-Meteo ERA5 atmospheric moisture proxies (including 30-day Antecedent Precipitation Index), and ANPR freight loading. Strict leakage-resistant chronological splitting with a 60-day temporal embargo and unclamped date-based target windows is enforced, alongside Split Conformal Prediction for distribution-free $95\%$ uncertainty intervals ($\hat{q}_{0.95} = 1.83\,\PCI$ points). Crucially, a production provenance guard locks genuine training to \texttt{DATA\_PENDING} when field surveys span fewer than three multi-season epochs (currently two dry-season \textit{Bega} dates: 2026-10-20 and 2026-11-16), preventing synthetic benchmark fixtures from contaminating production weights. On the isolated 30-day synthetic benchmark, regularized Ridge Regression ($\alpha = 2.0$) achieves $\MAE = 0.64\,\PCI$, $\RMSE = 0.87\,\PCI$, $R^2 = 0.999$ (and $\Delta\PCI$ $R^2 = 0.796$, outperforming zero-change persistence $R^2 = -0.956$) while generalizing robustly across unseen road segments ($R^2 = 0.998$ in 5-fold GroupKFold). All 183 automated unit and integration tests pass, and the full platform is operational via a Flask 3.0+ web application.
+
+\vspace{0.5cm}
+\noindent\textbf{Keywords:} Pavement Condition Index (ASTM D6433), International Roughness Index (HDM-4), YOLOv8, Monocular 3D Depth, Bayesian Spatial Fusion, Ridge Regression, Split Conformal Prediction, ERA 2026 BoQ, MLOps Drift Monitoring.
+
+% --- ACKNOWLEDGEMENTS ---
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+We/I express sincere gratitude to our project advisor, [INSERT ADVISOR NAME], for continuous technical guidance, rigorous methodological scrutiny, and constructive feedback throughout the design, audit, and implementation of the RoadEye™ platform. We/I also acknowledge the open-source communities behind Ultralytics YOLOv8, Scikit-Learn, OpenCV, Flask, Leaflet/Folium, and Open-Meteo, as well as the Ethiopian Roads Administration (ERA) published technical specifications that grounded the engineering costing models.
+
+% --- LISTS ---
+\tableofcontents
+\listoffigures
+\listoftables
+\listofalgorithms
+
+% --- ACRONYMS & SYMBOLS ---
+\chapter*{List of Acronyms and Mathematical Notation}
+\addcontentsline{toc}{chapter}{List of Acronyms and Mathematical Notation}
+
+\begin{longtable}{p{3.2cm} p{11.5cm}}
+    \toprule
+    \textbf{Acronym / Symbol} & \textbf{Definition} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Acronym / Symbol} & \textbf{Definition} \\
+    \midrule
+    \endhead
+    AADT & Annual Average Daily Traffic (vehicles/day) \\
+    ADAS & Advanced Driver Assistance System \\
+    ANPR & Automated Number Plate Recognition \\
+    API & Antecedent Precipitation Index (hydrological moisture retention, mm) \\
+    ASTM D6433 & Standard Practice for Roads and Parking Lots Pavement Condition Index Surveys \\
+    BoQ & Bill of Quantities \\
+    CDV / TDV & Corrected Deduct Value / Total Deduct Value (ASTM D6433) \\
+    COI & Cost of Inaction (financial escalation from delayed maintenance) \\
+    DLP & Defect Liability Period (FIDIC Clause 11 contractor warranty period) \\
+    $D_{\max}$ & Maximum estimated pothole cavity depth (cm) \\
+    ERA & Ethiopian Roads Administration \\
+    ESAL & Equivalent Single Axle Load \\
+    ETB & Ethiopian Birr (currency) \\
+    FIDIC & International Federation of Consulting Engineers (contract standards) \\
+    GIS & Geographic Information System \\
+    HDM-4 & Highway Development and Management Model (World Bank) \\
+    HMA & Hot-Mix Asphalt \\
+    IRI & International Roughness Index ($\mathrm{m/km}$) \\
+    KP & Kilometer Post (corridor spatial stationing block) \\
+    MAE / RMSE & Mean Absolute Error / Root Mean Squared Error (PCI points) \\
+    OCR & Optical Character Recognition \\
+    PCI & Pavement Condition Index (0--100 structural health scale) \\
+    $\hat{q}_{0.95}$ & Split Conformal Prediction $95\%$ empirical error quantile \\
+    $R^2$ & Coefficient of Determination (proportion of explained variance) \\
+    SfS & Shape-from-Shading (monocular 3D surface reconstruction) \\
+    TTC & Time-to-Collision (seconds) \\
+    WIM & Weigh-in-Motion (in-pavement dynamic axle load sensor) \\
+    \bottomrule
+\end{longtable}
