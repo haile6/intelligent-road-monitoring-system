@@ -1,0 +1,126 @@
+\appendix
+
+\chapter{Detailed Requirements Traceability Matrix}
+Table~\ref{tab:req_matrix_app} maps all functional and non-functional requirements to their implementing modules, REST endpoints, and automated test suites.
+
+\begin{longtable}{p{1.5cm} p{3.0cm} p{5.5cm} p{4.2cm}}
+    \caption{Complete requirements traceability matrix.} \label{tab:req_matrix_app} \\
+    \toprule
+    \textbf{ID} & \textbf{Subsystem} & \textbf{Implementation Module / Route} & \textbf{Test Coverage} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{ID} & \textbf{Subsystem} & \textbf{Implementation Module / Route} & \textbf{Test Coverage} \\
+    \midrule
+    \endhead
+    FR-01 & Vision & \texttt{detection/road\_damage\_detector.py}, \texttt{tracker.py} & \texttt{test\_end\_to\_end.py} \\
+    FR-02 & ADAS & \texttt{risk/distance\_estimator.py}, \texttt{ttc\_calculator.py}, \texttt{alerts/} & \texttt{test\_dual\_layer\_risk.py} \\
+    FR-03 & 3D Depth & \texttt{risk/volumetric\_estimator.py} & \texttt{test\_volumetric\_estimator.py} \\
+    FR-04 & Fleet & \texttt{risk/fleet\_crowdsourcing.py}, \texttt{/fleet} & \texttt{test\_fleet\_crowdsourcing.py} \\
+    FR-05 & Pavement & \texttt{risk/pavement\_intelligence.py}, \texttt{/pavement} & \texttt{test\_pavement\_intelligence.py} \\
+    FR-06 & Warranty & \texttt{database/db\_manager.py}, \texttt{/warranty}, \texttt{/reports} & \texttt{test\_contractor\_registry.py} \\
+    FR-07 & ML Engine & \texttt{risk/ml\_deterioration\_predictor.py}, \texttt{/forecast} & \texttt{test\_ml\_prediction\_pipeline.py} \\
+    FR-08 & MLOps & \texttt{mlops/drift\_monitor.py}, \texttt{explainability.py} & \texttt{test\_mlops.py}, \texttt{test\_xai\_fairness.py} \\
+    NFR-01 & Privacy & Edge plate anonymization & \texttt{test\_edge\_privacy.py} \\
+    NFR-02 & UI Clarity & 1-variable-per-column tables across \texttt{/incidents}, \texttt{/reports}, \texttt{/fleet} & \texttt{test\_end\_to\_end.py} \\
+    \bottomrule
+\end{longtable}
+
+\chapter{Complete 23-Feature Mechanism Dictionary}
+Table~\ref{tab:feature_dict_app} lists all 23 physical mechanism features constructed by \texttt{MechanismFeatureExtractor.construct\_mechanism\_feature\_vector()} in \texttt{risk/mechanism\_features.py}.
+
+\begin{longtable}{p{0.8cm} p{4.6cm} p{2.2cm} p{2.6cm} p{4.0cm}}
+    \caption{23-feature physical mechanism vector schema and provenance.} \label{tab:feature_dict_app} \\
+    \toprule
+    \textbf{Idx} & \textbf{Feature Identifier} & \textbf{Unit} & \textbf{Provenance} & \textbf{Missing Strategy} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Idx} & \textbf{Feature Identifier} & \textbf{Unit} & \textbf{Provenance} & \textbf{Missing Strategy} \\
+    \midrule
+    \endhead
+    0 & \texttt{current\_pci} & Index (0--100) & \texttt{DERIVED\_FORMULA} & Required baseline anchor \\
+    1 & \texttt{moisture\_rain\_daily\_mm} & mm/day & \texttt{WEATHER\_REANALYSIS} & Nearest station backfill \\
+    2 & \texttt{moisture\_rain\_7d\_cum\_mm} & mm & \texttt{WEATHER\_REANALYSIS} & Sum over available days \\
+    3 & \texttt{moisture\_rain\_30d\_cum\_mm} & mm & \texttt{WEATHER\_REANALYSIS} & Sum over available days \\
+    4 & \texttt{moisture\_rain\_60d\_cum\_mm} & mm & \texttt{WEATHER\_REANALYSIS} & Sum over available days \\
+    5 & \texttt{moisture\_rainy\_days\_30d} & Days & \texttt{WEATHER\_REANALYSIS} & Count $\ge 1.0\,\mathrm{mm}$ \\
+    6 & \texttt{moisture\_consecutive\_wet\_days} & Days & \texttt{WEATHER\_REANALYSIS} & Reset on dry day \\
+    7 & \texttt{traffic\_total\_vpd} & veh/day & \texttt{TRAFFIC\_PROXY} & Corridor baseline 8,500 \\
+    8 & \texttt{traffic\_truck\_vpd} & trucks/day & \texttt{TRAFFIC\_PROXY} & Baseline ratio $24\%$ \\
+    9 & \texttt{traffic\_truck\_ratio\_pct} & \% & \texttt{TRAFFIC\_PROXY} & Default $24.0\%$ \\
+    10 & \texttt{fatigue\_crack\_count} & Count & \texttt{CAMERA\_DETECTED} & $0$ if unobserved \\
+    11 & \texttt{fatigue\_crack\_density\_m\_m2} & $\mathrm{m/m}^2$ & \texttt{DERIVED\_FORMULA} & $0.0$ if unobserved \\
+    12 & \texttt{cavity\_pothole\_count} & Count & \texttt{CAMERA\_DETECTED} & $0$ if unobserved \\
+    13 & \texttt{cavity\_avg\_depth\_cm} & cm & \texttt{ESTIMATED\_SFS} & $0.0$ if count $=0$ \\
+    14 & \texttt{cavity\_max\_depth\_cm} & cm & \texttt{ESTIMATED\_SFS} & $0.0$ if count $=0$ \\
+    15 & \texttt{cavity\_total\_volume\_liters} & Liters & \texttt{ESTIMATED\_SFS} & $0.0$ if count $=0$ \\
+    16 & \texttt{historical\_pci\_drop\_velocity} & $\Delta\PCI/30\mathrm{d}$ & \texttt{DERIVED\_FORMULA} & Prior $-2.5$ on 1st pass \\
+    17 & \texttt{temperature\_c} & $^\circ\mathrm{C}$ & \texttt{WEATHER\_REANALYSIS} & Highland baseline $16.5^\circ\mathrm{C}$ \\
+    18 & \texttt{relative\_humidity\_pct} & \% & \texttt{WEATHER\_REANALYSIS} & Seasonal median $65.0\%$ \\
+    19 & \texttt{antecedent\_precip\_index} & mm & \texttt{DERIVED\_FORMULA} & Recursive 30d decay ($k=0.88$) \\
+    20 & \texttt{traffic\_exposure\_30d\_kveh} & $10^3$ veh & \texttt{DERIVED\_FORMULA} & $30 \times \text{vpd}/1000$ \\
+    21 & \texttt{drainage\_risk\_score} & 0.0--1.0 & \texttt{MISSING} / Survey & Neutral prior $0.50$ + flag \\
+    22 & \texttt{water\_accumulation\_risk} & 0.0--1.0 & \texttt{DERIVED\_FORMULA} & Hydrological ponding index \\
+    \bottomrule
+\end{longtable}
+
+\chapter{Model Card: Pavement Deterioration Predictor}
+\begin{table}[htbp]
+    \centering
+    \caption{Model Card for \texttt{RoadEye-Ridge-L2-Deterioration-v1}.}
+    \small
+    \begin{tabularx}{\textwidth}{p{4.2cm} X}
+        \toprule
+        \textbf{Model Card Field} & \textbf{Specification} \\
+        \midrule
+        Model Name & \texttt{RoadEye-Ridge-L2-Deterioration-v1} (with RF & HGB comparators) \\
+        Production Status & \texttt{DATA\_PENDING} (Awaiting $\ge 3$ multi-season field epochs) \\
+        Input Dimensions & 23 standardized physical mechanism features (\texttt{n\_features\_in\_ == 23}) \\
+        Outputs & Point forecast $\hat{\PCI}_{t+H}$ ($H \in \{7, 30, 60\}$d) and $95\%$ Conformal Interval $[\hat{y} - \hat{q}_{0.95}, \hat{y} + \hat{q}_{0.95}]$ \\
+        Benchmark Performance (30d) & MAE $0.64$, RMSE $0.87$, $R^2 = 0.999$; $\Delta\PCI$ $R^2 = 0.796$; GroupKFold $R^2 = 0.998$ \\
+        Ethical & Safety Guard & Never persists synthetic weights to \texttt{models/ml/*.joblib}; displays warning banner in UI. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\chapter{Automated Test Suite Verification Summary}
+Full execution command: \texttt{python -m unittest discover -s tests} (at commit \texttt{5f36e25}).
+Result: \textbf{Ran 183 tests in 41.566s --- OK (0 failures, 0 errors)}.
+Included test modules:
+\begin{itemize}
+    \item \texttt{test\_ml\_prediction\_pipeline.py} (23 ML audit tests), \texttt{test\_end\_to\_end.py} (20 Flask & workflow tests), \texttt{test\_mechanism\_prediction\_pipeline.py}, \texttt{test\_predictive\_deterioration.py}, \texttt{test\_predictive\_system\_pipeline.py}, \texttt{test\_pavement\_intelligence.py}, \texttt{test\_volumetric\_estimator.py}, \texttt{test\_fleet\_crowdsourcing.py}, \texttt{test\_dual\_layer\_risk.py}, \texttt{test\_contractor\_registry.py}, \texttt{test\_gis\_corridors.py}, \texttt{test\_patrol\_simulator.py}, \texttt{test\_mlops.py}, \texttt{test\_xai\_fairness.py}, \texttt{test\_edge\_privacy.py}.
+\end{itemize}
+
+\chapter{Deployment Instructions and Repository Manifest}
+\begin{enumerate}
+    \item \textbf{Environment Setup:} Install Python 3.11+ and dependencies via \texttt{pip install -r requirements.txt}.
+    \item \textbf{Verification:} Execute \texttt{python -m unittest discover -s tests} to verify all 183 tests pass cleanly.
+    \item \textbf{Launch Web Application:} Run \texttt{python run\_web.py} and navigate to \texttt{http://127.0.0.1:8080/}.
+    \item \textbf{Container Deployment:} Production WSGI serving is configured via \texttt{Dockerfile}, \texttt{docker-compose.yml}, \texttt{Procfile}, and \texttt{railway.toml}.
+\end{enumerate}
+
+\chapter{RESTful API Endpoint Specification}
+Table~\ref{tab:api_endpoints} documents the primary page routes and JSON REST endpoints exposed by \texttt{web/app.py}.
+
+\begin{longtable}{p{1.6cm} p{5.2cm} p{7.4cm}}
+    \caption{Primary Flask web routes and REST API endpoints.} \label{tab:api_endpoints} \\
+    \toprule
+    \textbf{Method} & \textbf{Route / Endpoint} & \textbf{Purpose} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Method} & \textbf{Route / Endpoint} & \textbf{Purpose} \\
+    \midrule
+    \endhead
+    GET & \texttt{/}, \texttt{/dashboard}, \texttt{/studio} & Landing page, executive dashboard, and AI video studio \\
+    GET & \texttt{/incidents}, \texttt{/reports}, \texttt{/fleet} & Single-variable defect ledger, Kanban/table work orders, fleet fusion \\
+    GET & \texttt{/map}, \texttt{/pavement}, \texttt{/forecast} & Live GIS patrol map, ASTM PCI/ERA BoQ, ML forecast simulator \\
+    GET & \texttt{/warranty}, \texttt{/settings} & FIDIC Clause 11 contractor DLP registry and municipal unit rates \\
+    GET & \texttt{/api/predictions/summary} & Active ML model metadata, \texttt{DATA\_PENDING} status, benchmark metrics \\
+    GET & \texttt{/api/predictions/segments} & Per-segment 7d/30d/60d PCI forecasts with $95\%$ conformal bounds \\
+    POST & \texttt{/api/predictions/retrain} & Trigger genuine-mode model retraining after new field surveys \\
+    GET & \texttt{/api/pavement/assessment} & Segment-level ASTM PCI, HDM-4 IRI, and ERA 2026 BoQ schedules \\
+    GET & \texttt{/api/fleet/deduplicated} & Haversine-clustered canonical hazards and Bayesian fusion stats \\
+    \bottomrule
+\end{longtable}

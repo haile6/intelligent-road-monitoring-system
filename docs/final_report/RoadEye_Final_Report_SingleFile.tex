@@ -1,0 +1,1216 @@
+\documentclass[12pt,a4paper,openany]{report}
+
+% ==============================================================================
+% 1. PAGE GEOMETRY, TYPOGRAPHY & LINE SPACING (Section 9 Compliance)
+%    - A4 Paper, Times New Roman 12pt body, 1.5 line spacing, justified text
+%    - Heading 1: 16pt bold, Heading 2: 14pt bold, Heading 3: 13pt bold
+% ==============================================================================
+\usepackage[a4paper, top=25mm, bottom=25mm, left=25mm, right=25mm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathptmx}          % Times New Roman equivalent for text & math
+\usepackage{setspace}
+\onehalfspacing                % 1.5 line spacing
+
+% Heading Sizes: H1=16pt bold, H2=14pt bold, H3=13pt bold
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]
+  {\normalfont\fontsize{16}{20}\selectfont\bfseries}
+  {Chapter \thechapter:}{0.6em}{}
+\titlespacing*{\chapter}{0pt}{-10pt}{14pt}
+
+\titleformat{\section}
+  {\normalfont\fontsize{14}{17}\selectfont\bfseries}
+  {\thesection}{0.8em}{}
+\titlespacing*{\section}{0pt}{14pt}{6pt}
+
+\titleformat{\subsection}
+  {\normalfont\fontsize{13}{16}\selectfont\bfseries}
+  {\thesubsection}{0.8em}{}
+\titlespacing*{\subsection}{0pt}{10pt}{4pt}
+
+\titleformat{\subsubsection}
+  {\normalfont\fontsize{12}{15}\selectfont\bfseries\itshape}
+  {\thesubsubsection}{0.8em}{}
+
+% ==============================================================================
+% 2. MATHEMATICS, ALGORITHMS, TABLES, FIGURES & CODE PACKAGES
+% ==============================================================================
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{caption}
+\usepackage{subcaption}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+
+\hypersetup{
+    colorlinks=true,
+    linkcolor=blue!55!black,
+    citecolor=blue!55!black,
+    urlcolor=blue!65!black,
+    pdftitle={RoadEye: Intelligent Road Surface Monitoring and Predictive Pavement Maintenance System},
+    pdfauthor={RoadEye Project Team}
+}
+
+\captionsetup{
+    font=small,
+    labelfont=bf,
+    justification=centering
+}
+
+% Header & Footer Configuration
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textit{RoadEye™: Intelligent Road Monitoring \& Predictive Maintenance}}
+\fancyhead[R]{\small\textit{\leftmark}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+
+% Code / JSON Listing Style
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    frame=single,
+    numbers=left,
+    numberstyle=\tiny\color{gray},
+    backgroundcolor=\color{gray!5},
+    keywordstyle=\color{blue!70!black}\bfseries,
+    commentstyle=\color{green!45!black}\itshape,
+    stringstyle=\color{orange!60!black},
+    tabsize=2
+}
+
+% Custom Equation & Terminology Macros
+\newcommand{\PCI}{\mathrm{PCI}}
+\newcommand{\IRI}{\mathrm{IRI}}
+\newcommand{\TTC}{\mathrm{TTC}}
+\newcommand{\API}{\mathrm{API}}
+\newcommand{\CDV}{\mathrm{CDV}}
+\newcommand{\TDV}{\mathrm{TDV}}
+\newcommand{\MAE}{\mathrm{MAE}}
+\newcommand{\RMSE}{\mathrm{RMSE}}
+
+\begin{document}
+
+% ==============================================================================
+% FRONT MATTER
+% ==============================================================================
+\pagenumbering{roman}
+
+% === BEGIN chapters/00_frontmatter ===
+% ==============================================================================
+% FRONT MATTER: Title Page, Approval, Originality, Abstract, Lists & Acronyms
+% ==============================================================================
+
+% --- TITLE PAGE ---
+\begin{titlepage}
+    \centering
+    \vspace*{0.8cm}
+    {\fontsize{14}{17}\selectfont\bfseries [INSERT INSTITUTION / UNIVERSITY NAME] \\}
+    \vspace{0.2cm}
+    {\fontsize{13}{16}\selectfont [INSERT COLLEGE / SCHOOL / FACULTY NAME] \\}
+    \vspace{0.2cm}
+    {\fontsize{13}{16}\selectfont [INSERT DEPARTMENT NAME] \\}
+
+    \vspace{1.8cm}
+    \rule{\linewidth}{1.2pt}
+    \vspace{0.5cm}
+    {\fontsize{18}{23}\selectfont\bfseries
+        RoadEye™: Intelligent Road Surface Monitoring, 3D Volumetric Distress Quantification, and Mechanism-Based Predictive Pavement Maintenance System
+    \par}
+    \vspace{0.3cm}
+    {\fontsize{12}{15}\selectfont\itshape
+        Case Study: Route A2 Trunk Highway Corridor (Addis Ababa -- Debre Berhan Highland Zone)
+    \par}
+    \vspace{0.5cm}
+    \rule{\linewidth}{1.2pt}
+
+    \vspace{1.5cm}
+    {\fontsize{12}{15}\selectfont
+        A Final Project Report Submitted in Partial Fulfillment of the Requirements for the Degree of \\
+        \textbf{[INSERT DEGREE TITLE, e.g., Bachelor of Science / Master of Science in Data Science / Software Engineering]}
+    \par}
+
+    \vspace{1.5cm}
+    \begin{tabular}{ll}
+        \textbf{Prepared By:} & [INSERT STUDENT NAME(S) AND ID NUMBER(S)] \\
+        \textbf{Advisor:} & [INSERT ADVISOR NAME AND ACADEMIC TITLE] \\
+        \textbf{Co-Advisor:} & [INSERT CO-ADVISOR NAME, IF APPLICABLE] \\
+        \textbf{Repository Release:} & Commit \texttt{5f36e25} (Branch: \texttt{main}) \\
+    \end{tabular}
+
+    \vfill
+    {\fontsize{12}{15}\selectfont
+        [INSERT CITY, COUNTRY] \\
+        \textbf{December 2026}
+    \par}
+\end{titlepage}
+
+% --- APPROVAL PAGE ---
+\chapter*{Approval Page}
+\addcontentsline{toc}{chapter}{Approval Page}
+This is to certify that the final project report entitled \textit{``RoadEye™: Intelligent Road Surface Monitoring, 3D Volumetric Distress Quantification, and Mechanism-Based Predictive Pavement Maintenance System''} has been prepared and submitted by [INSERT STUDENT NAME(S)] in partial fulfillment of the requirements for the degree of [INSERT DEGREE TITLE], and has been examined and approved as meeting the technical, methodological, and academic standards of the department.
+
+\vspace{1.5cm}
+\noindent
+\begin{tabularx}{\textwidth}{X l l}
+    \textbf{Role} & \textbf{Name} & \textbf{Signature \& Date} \\
+    \toprule
+    Project Advisor & [INSERT ADVISOR NAME] & \underline{\hspace{4.5cm}} \\[1.2em]
+    Internal Examiner & [INSERT EXAMINER 1 NAME] & \underline{\hspace{4.5cm}} \\[1.2em]
+    External Examiner & [INSERT EXAMINER 2 NAME] & \underline{\hspace{4.5cm}} \\[1.2em]
+    Department Head & [INSERT CHAIRPERSON NAME] & \underline{\hspace{4.5cm}} \\
+    \bottomrule
+\end{tabularx}
+
+% --- ORIGINALITY DECLARATION ---
+\chapter*{Declaration of Originality}
+\addcontentsline{toc}{chapter}{Declaration of Originality}
+We/I, the undersigned, declare that this final project report and the accompanying software system (\textit{RoadEye™}) represent our/my own original engineering and research work, carried out under the supervision of [INSERT ADVISOR NAME]. All external datasets, pretrained computer vision weights, engineering standards (ASTM D6433-20, World Bank HDM-4, Ethiopian Roads Administration 2026 Schedule of Rates, FIDIC Clause 11), third-party software libraries, and generative AI assistance tools used during development and documentation have been explicitly cited and disclosed in accordance with institutional academic integrity guidelines.
+
+All reported software verification benchmarks, unit test counts, database audits, and held-out machine learning metrics reflect actual, unfabricated outputs observed in the version-controlled repository. Where empirical multi-season field data is not yet available (such as wet-season \textit{Kiremt} longitudinal pavement surveys), the system and this report explicitly disclose \texttt{DATA\_PENDING} status rather than fabricating empirical validation claims.
+
+\vspace{1.5cm}
+\noindent
+\begin{tabular}{p{7cm} p{6cm}}
+    \textbf{Student Name \& ID:} & \textbf{Signature \& Date:} \\[1.2em]
+    [INSERT STUDENT NAME(S) \& ID(S)] & \underline{\hspace{5cm}} \\
+\end{tabular}
+
+% --- ABSTRACT ---
+\chapter*{Abstract}
+\addcontentsline{toc}{chapter}{Abstract}
+Highway infrastructure in developing highland corridors such as Ethiopia's Route A2 (Addis Ababa--Debre Berhan--Dessie) faces severe structural degradation driven by heavy commercial freight traffic, seasonal monsoonal rainfall (\textit{Kiremt}), and delayed preventative maintenance. Traditional manual visual road inspections are slow, subjective, hazardous for surveyors, and disconnected from standardized engineering costing and predictive asset management.
+
+This project presents \textbf{RoadEye™}, an end-to-end intelligent road surface monitoring, spatial fleet de-duplication, and predictive pavement maintenance platform built using standard vehicle-mounted dashcam video and GPS telemetry. The perception layer integrates custom-trained YOLOv8 road-distress detection (potholes and alligator cracking), ByteTrack multi-frame tracking, and Automated Number Plate Recognition (ANPR) for automated commercial freight profiling. A geometric perspective projection module estimates longitudinal distance ($d$) and Time-to-Collision ($\TTC$), issuing real-time bilingual (Amharic and English) Advanced Driver Assistance System (ADAS) audio-visual alerts. A monocular Shape-from-Shading (SfS) and elliptical cavity integration engine (\texttt{Pothole3DDepthEstimator}) estimates surface area ($m^2$), maximum cavity depth ($D_{\max}$ in cm), cavity volume (Liters), and required hot/cold-mix asphalt mass (Tonnes and 25\,kg/50\,kg bags).
+
+To prevent double-counting across multiple patrol passes, a spatio-temporal clustering engine (\texttt{SpatialDeDuplicationEngine}) merges repeated detections within a Haversine radius $\epsilon = 8.0\,\text{m}$ using confidence-weighted geodesic centroids and Bayesian probability fusion. Segment-level distresses are aggregated into standardized ASTM D6433-20 Pavement Condition Index ($\PCI$) scores, World Bank HDM-4 International Roughness Index ($\IRI$) estimates, and itemized Ethiopian Roads Administration (ERA) 2026 Bills of Quantities (BoQ), alongside a 5-stage Kanban work-order workflow and FIDIC Clause 11 contractor Defect Liability Period (DLP) warranty tracking.
+
+For forward deterioration forecasting, a 23-feature physical mechanism pipeline (\texttt{MechanismFeatureExtractor}) links structural distresses, Open-Meteo ERA5 atmospheric moisture proxies (including 30-day Antecedent Precipitation Index), and ANPR freight loading. Strict leakage-resistant chronological splitting with a 60-day temporal embargo and unclamped date-based target windows is enforced, alongside Split Conformal Prediction for distribution-free $95\%$ uncertainty intervals ($\hat{q}_{0.95} = 1.83\,\PCI$ points). Crucially, a production provenance guard locks genuine training to \texttt{DATA\_PENDING} when field surveys span fewer than three multi-season epochs (currently two dry-season \textit{Bega} dates: 2026-10-20 and 2026-11-16), preventing synthetic benchmark fixtures from contaminating production weights. On the isolated 30-day synthetic benchmark, regularized Ridge Regression ($\alpha = 2.0$) achieves $\MAE = 0.64\,\PCI$, $\RMSE = 0.87\,\PCI$, $R^2 = 0.999$ (and $\Delta\PCI$ $R^2 = 0.796$, outperforming zero-change persistence $R^2 = -0.956$) while generalizing robustly across unseen road segments ($R^2 = 0.998$ in 5-fold GroupKFold). All 183 automated unit and integration tests pass, and the full platform is operational via a Flask 3.0+ web application.
+
+\vspace{0.5cm}
+\noindent\textbf{Keywords:} Pavement Condition Index (ASTM D6433), International Roughness Index (HDM-4), YOLOv8, Monocular 3D Depth, Bayesian Spatial Fusion, Ridge Regression, Split Conformal Prediction, ERA 2026 BoQ, MLOps Drift Monitoring.
+
+% --- ACKNOWLEDGEMENTS ---
+\chapter*{Acknowledgements}
+\addcontentsline{toc}{chapter}{Acknowledgements}
+We/I express sincere gratitude to our project advisor, [INSERT ADVISOR NAME], for continuous technical guidance, rigorous methodological scrutiny, and constructive feedback throughout the design, audit, and implementation of the RoadEye™ platform. We/I also acknowledge the open-source communities behind Ultralytics YOLOv8, Scikit-Learn, OpenCV, Flask, Leaflet/Folium, and Open-Meteo, as well as the Ethiopian Roads Administration (ERA) published technical specifications that grounded the engineering costing models.
+
+% --- LISTS ---
+\tableofcontents
+\listoffigures
+\listoftables
+\listofalgorithms
+
+% --- ACRONYMS & SYMBOLS ---
+\chapter*{List of Acronyms and Mathematical Notation}
+\addcontentsline{toc}{chapter}{List of Acronyms and Mathematical Notation}
+
+\begin{longtable}{p{3.2cm} p{11.5cm}}
+    \toprule
+    \textbf{Acronym / Symbol} & \textbf{Definition} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Acronym / Symbol} & \textbf{Definition} \\
+    \midrule
+    \endhead
+    AADT & Annual Average Daily Traffic (vehicles/day) \\
+    ADAS & Advanced Driver Assistance System \\
+    ANPR & Automated Number Plate Recognition \\
+    API & Antecedent Precipitation Index (hydrological moisture retention, mm) \\
+    ASTM D6433 & Standard Practice for Roads and Parking Lots Pavement Condition Index Surveys \\
+    BoQ & Bill of Quantities \\
+    CDV / TDV & Corrected Deduct Value / Total Deduct Value (ASTM D6433) \\
+    COI & Cost of Inaction (financial escalation from delayed maintenance) \\
+    DLP & Defect Liability Period (FIDIC Clause 11 contractor warranty period) \\
+    $D_{\max}$ & Maximum estimated pothole cavity depth (cm) \\
+    ERA & Ethiopian Roads Administration \\
+    ESAL & Equivalent Single Axle Load \\
+    ETB & Ethiopian Birr (currency) \\
+    FIDIC & International Federation of Consulting Engineers (contract standards) \\
+    GIS & Geographic Information System \\
+    HDM-4 & Highway Development and Management Model (World Bank) \\
+    HMA & Hot-Mix Asphalt \\
+    IRI & International Roughness Index ($\mathrm{m/km}$) \\
+    KP & Kilometer Post (corridor spatial stationing block) \\
+    MAE / RMSE & Mean Absolute Error / Root Mean Squared Error (PCI points) \\
+    OCR & Optical Character Recognition \\
+    PCI & Pavement Condition Index (0--100 structural health scale) \\
+    $\hat{q}_{0.95}$ & Split Conformal Prediction $95\%$ empirical error quantile \\
+    $R^2$ & Coefficient of Determination (proportion of explained variance) \\
+    SfS & Shape-from-Shading (monocular 3D surface reconstruction) \\
+    TTC & Time-to-Collision (seconds) \\
+    WIM & Weigh-in-Motion (in-pavement dynamic axle load sensor) \\
+    \bottomrule
+\end{longtable}
+
+% === END chapters/00_frontmatter ===
+
+
+% ==============================================================================
+% MAIN BODY CHAPTERS
+% ==============================================================================
+\clearpage
+\pagenumbering{arabic}
+
+% === BEGIN chapters/01_introduction ===
+\chapter{Introduction}
+
+\section{Background and Ethiopian Infrastructure Context}
+Road transportation serves as the primary logistical backbone of Ethiopia's economy, carrying over $90\%$ of domestic freight and inter-city passenger movement. Strategic highland trunk corridors—most notably **Route A2** connecting the capital Addis Ababa through Debre Berhan (highland elevation $\approx 2,840\,\text{m}$) toward Dessie and northern commercial hubs—sustain intense operational loads. Traffic counts along the Debre Berhan corridor range between $8,500$ and $10,500$ Annual Average Daily Traffic (AADT), with commercial heavy freight vehicles (dual- and tri-axle SinoTruck dumpers, cement tankers, and multi-axle trailers) accounting for $24\%$ to $28\%$ of baseline volume (and reaching $57.1\%$ in localized ANPR patrol samples).
+
+In addition to heavy axle loading, Ethiopia's highland pavements endure sharp seasonal hydro-climatic cycles:
+\begin{itemize}
+    \item \textbf{Kiremt (June--September):} Heavy monsoonal rainfall averaging $280\,\text{mm/month}$, inducing lateral ditch overflow, subgrade pore-water saturation, and rapid hydraulic stripping of asphalt binder from mineral aggregates.
+    \item \textbf{Belg (March--May):} Moderate intermittent rainfall averaging $95\,\text{mm/month}$, triggering repeated wet--dry thermal contraction and micro-crack propagation.
+    \item \textbf{Bega (October--February):} Dry season averaging $15\,\text{mm/month}$, where surface fatigue cracking dominates deterioration.
+\end{itemize}
+
+When minor surface cracks remain unsealed prior to \textit{Kiremt}, water infiltrates the granular base course. Under repetitive heavy truck axle loads, dynamic hydraulic pumping excavates base fines, transforming hairline fatigue cracks into deep structural potholes ($D_{\max} > 4.5\,\text{cm}$) and eventually sub-base collapse. In pavement asset management, intervening early with localized patching or routine preservation costs a fraction of full-depth asphalt concrete reconstruction. However, highway authorities often lack timely, objective, spatially indexed condition data to schedule preventative interventions before seasonal escalation occurs.
+
+\section{Problem Statement}
+Current road condition monitoring and maintenance planning in developing highway networks suffer from four interconnected operational and analytical failures:
+\begin{enumerate}
+    \item \textbf{Slow, Subjective, and Hazardous Manual Surveys:} Conventional Pavement Condition Index (PCI) inspections require field engineers to walk active highway lanes with measuring wheels and clipboards. This exposes surveyors to high-speed traffic hazards, limits network coverage frequency, and introduces inter-inspector subjectivity.
+    \item \textbf{Lack of Real-Time Driver Hazard Protection:} Even when road distresses are logged in periodic engineering reports, drivers receive no immediate in-cabin warning of severe potholes ($D_{\max} > 4.5\,\text{cm}$) or slow-moving heavy vehicles ahead, leading to tire blowouts, axle fractures, and rear-end collisions.
+    \item \textbf{Fragmented Asset Data and Double-Counting:} Without automated GPS-synchronized spatial de-duplication, multiple dashcam or patrol passes over the same highway segment record the same pothole repeatedly, inflating defect counts (e.g., 101 raw camera detections vs.\ 67 distinct physical hazards) and distorting maintenance budgets.
+    \item \textbf{Disconnect Between Computer Vision, Engineering Costing, and Honest Forecasting:} Existing academic pothole detectors stop at 2D bounding boxes. They do not estimate 3D cavity volume in Liters, compute standardized ASTM D6433 PCI and World Bank HDM-4 International Roughness Index (IRI) scores, generate itemized Ethiopian Roads Administration (ERA) 2026 Bills of Quantities (BoQ), track contractor Defect Liability Period (DLP) warranties under FIDIC Clause 11, or forecast future deterioration using leakage-resistant machine learning with explicit uncertainty bounds and data-provenance safeguards.
+\end{enumerate}
+
+\section{Objectives}
+
+\subsection{General Objective}
+The general objective of this project is to design, implement, and verify \textbf{RoadEye™}, an end-to-end intelligent road surface monitoring, 3D volumetric distress quantification, spatial fleet de-duplication, engineering BoQ costing, and mechanism-based predictive pavement maintenance platform tailored to Ethiopian highway corridors.
+
+\subsection{Specific Objectives}
+To achieve the general objective, the following specific technical objectives were established:
+\begin{enumerate}
+    \item \textbf{Real-Time Road Distress Perception and ADAS:} Integrate YOLOv8 object detection, ByteTrack multi-frame tracking, geometric perspective distance estimation, and Time-to-Collision ($\TTC$) kinematics to detect potholes, alligator cracks, and vehicles, issuing bilingual (Amharic and English) driver warnings.
+    \item \textbf{Automated Commercial Freight Profiling (ANPR):} Implement license plate detection and OCR to classify Ethiopian commercial heavy-vehicle codes (\texttt{3-}, \texttt{4-}, \texttt{TRUCK}) and derive corridor freight proportions automatically.
+    \item \textbf{Monocular 3D Cavity Quantification:} Formulate and implement a monocular Shape-from-Shading (SfS) and elliptical footprint estimator (\texttt{Pothole3DDepthEstimator}) to compute surface area ($\mathrm{m}^2$), maximum depth ($D_{\max}$), cavity volume (Liters), and required asphalt repair mass (Tonnes and 25\,kg/50\,kg bags).
+    \item \textbf{Multi-Vehicle Spatial De-Duplication:} Develop a Haversine spatial clustering ($\epsilon = 8.0\,\text{m}$) and Bayesian confidence fusion engine (\texttt{SpatialDeDuplicationEngine}) to consolidate redundant patrol sightings into canonical hazards.
+    \item \textbf{Standardized Engineering & Financial Analytics:} Implement ASTM D6433-20 PCI deduct curves, World Bank HDM-4 IRI modeling, itemized ERA 2026 BoQ generation across four intervention tiers, 5-stage Kanban work-order tracking, and FIDIC Clause 11 contractor warranty claim generation.
+    \item \textbf{Leakage-Resistant Mechanism ML & MLOps:} Construct a 23-feature physical mechanism pipeline combining pavement distresses, Open-Meteo ERA5 weather telemetry, and traffic proxies; evaluate Ridge Regression, Random Forest, HistGradientBoosting, and Markov Chain baselines under strict chronological splitting (60-day temporal embargo), Split Conformal Prediction, GroupKFold spatial validation, and strict \texttt{DATA\_PENDING} provenance safeguards.
+    \item \textbf{End-to-End Web Application & Verification:} Deliver a responsive Flask 3.0+ web workspace (\texttt{/}, \texttt{/studio}, \texttt{/dashboard}, \texttt{/map}, \texttt{/pavement}, \texttt{/forecast}, \texttt{/incidents}, \texttt{/reports}, \texttt{/fleet}, \texttt{/warranty}, \texttt{/settings}) verified by a comprehensive automated unit and integration test suite.
+\end{enumerate}
+
+\section{Scope and Delimitations}
+\begin{itemize}
+    \item \textbf{Geographic and Environmental Scope:} The corridor configuration, climate regimes (\textit{Kiremt}, \textit{Belg}, \textit{Bega}), plate syntax, and unit rates are calibrated for Ethiopia's Route A2 (Addis Ababa--Debre Berhan highway, highland elevation $2,840\,\text{m}$, GPS center $\approx 9.68^\circ\,\text{N}, 39.53^\circ\,\text{E}$).
+    \item \textbf{Sensing Modality Delimitation:} The platform operates on monocular RGB dashcam video and GPS/NMEA or GPX telemetry. Direct in-pavement Weigh-in-Motion (WIM) axle loads, laser transverse rutting profilometers, and in-situ Time-Domain Reflectometry (TDR) soil moisture probes are outside hardware scope and are explicitly flagged as \texttt{UNAVAILABLE} rather than fabricated.
+    \item \textbf{Empirical Longitudinal Validation Delimitation:} Because genuine field observations currently present in \texttt{database/road\_monitoring.db} span two dry-season \textit{Bega} survey dates (\texttt{2026-10-20} and \texttt{2026-11-16}), empirical multi-season ML validation awaits future \textit{Kiremt} and \textit{Belg} surveys. All ML metrics reported in Chapter~5 are explicitly labeled as isolated synthetic benchmark evaluations (\texttt{SYNTHETIC\_BENCHMARK\_TEST\_DATA}), while production persistence remains locked in \texttt{DATA\_PENDING} mode.
+\end{itemize}
+
+\section{Technical and Practical Contributions}
+\begin{enumerate}
+    \item \textbf{Unified Vision-to-BoQ Pipeline:} Bridges the gap between raw dashcam pixels and actionable ERA 2026 engineering Bills of Quantities (BoQ) with itemized Tonnes of HMA, Liters of K1-60 tack coat, and ETB/USD estimates.
+    \item \textbf{Scientific Data Integrity & Anti-Leakage Architecture:} Introduces a reproducible model governance pattern featuring unclamped date-based target matching, 60-day temporal embargo, 23-dimensional artifact guards, Split Conformal Prediction intervals, and automatic rejection of synthetic weights from production disk storage.
+    \item \textbf{Bilingual Ethiopian Localization:} Provides native Amharic and English ADAS voice alerts, condition labels, and localized Ethiopian license-plate freight classification.
+    \item \textbf{Production-Grade MLOps & Clean Web Workspace:} Integrates real-time covariate/concept drift monitoring, permutation feature explainability, FIDIC Clause 11 contractor warranty management, and single-variable-per-column operational tables.
+\end{enumerate}
+
+\section{Organization of the Report}
+The remainder of this report is organized as follows:
+\textbf{Chapter~2} reviews theoretical foundations and related work in computer vision road inspection, pavement indices, spatial fusion, and deterioration modeling.
+\textbf{Chapter~3} details stakeholder requirements, data provenance governance, leakage-resistant experimental design, evaluation metrics, and system architecture.
+\textbf{Chapter~4} presents the mathematical formulations, algorithms, pseudocode, database schemas, and software implementation of every subsystem.
+\textbf{Chapter~5} reports database audit summaries, held-out benchmark evaluations, baseline comparisons, spatial generalization, conformal calibration, and end-to-end test results.
+\textbf{Chapter~6} summarizes achieved objectives, engineering implications, ethical/responsible AI disclosures, and future field survey plans, followed by \textbf{References} and \textbf{Appendices A--E}.
+
+% === END chapters/01_introduction ===
+
+
+% === BEGIN chapters/02_literature ===
+\chapter{Literature and Related Work}
+
+\section{Theoretical and Domain Background}
+
+\subsection{Standardized Pavement Condition Assessment (ASTM D6433 and HDM-4 IRI)}
+Quantifying roadway surface health requires standardized, reproducible engineering indices. Two international metrics dominate highway asset management:
+\begin{enumerate}
+    \item \textbf{Pavement Condition Index (ASTM D6433-20):} Developed by the U.S.\ Army Corps of Engineers and standardized by ASTM International, PCI rates pavement structural integrity on a scale from $0$ (failed) to $100$ (newly paved). Each distress type (e.g., potholes, alligator fatigue cracking), severity level (Low, Medium, High), and spatial density contributes a \textit{Deduct Value} (DV). Because multiple distresses interact non-linearly, the Total Deduct Value (TDV) is attenuated into a \textit{Corrected Deduct Value} (CDV) as a function of $q$, the number of individual deduct values exceeding $5.0$, yielding $\PCI = \max(0, 100 - \CDV)$.
+    \item \textbf{International Roughness Index (World Bank HDM-4):} Expressed in meters of cumulative suspension vertical displacement per kilometer ($\mathrm{m/km}$), IRI characterizes ride quality and vehicle operating cost (VOC). Newly paved highways exhibit $\IRI \approx 1.5\text{--}2.0\,\mathrm{m/km}$, whereas distressed highways exceeding $\IRI \ge 4.0\,\mathrm{m/km}$ trigger elevated dynamic axle impact forces and fuel consumption.
+\end{enumerate}
+
+\subsection{Monocular Perspective Geometry and Shape-from-Shading}
+While LiDAR and stereo rigs provide direct 3D point clouds, their cost prohibits fleet-wide deployment on municipal and commercial vehicles. Monocular computer vision estimates ground distance $d$ using pinhole perspective geometry under a planar road assumption: given camera mounting height $H_c$, downward pitch angle $\theta_{\text{tilt}}$, focal length $f_y$ in pixels, and bounding-box bottom row $y_{\text{bot}}$, the depression angle below the horizontal is $\phi = \theta_{\text{tilt}} + \arctan((y_{\text{bot}} - c_y)/f_y)$, yielding $d = H_c / \tan(\phi)$. Subsequently, Shape-from-Shading (SfS) and optical shadow-contrast cues relate cavity aperture geometry and interior luminance attenuation to estimated cavity depth $D_{\max}$ and paraboloid/ellipsoid volume.
+
+\subsection{Ethiopian Roads Administration (ERA) Costing and FIDIC Warranties}
+Under ERA 2025/2026 technical specifications, highway rehabilitation interventions are stratified by structural severity: Routine Preservation, Localized Patch \& Seal, Cold Planar Milling ($50\,\mathrm{mm}$) with Tack Coat (K1-60) and HMA Concrete Overlay, and Full-Depth Reconstruction. Furthermore, newly constructed or rehabilitated corridors are governed by international \textbf{FIDIC Clause 11} Defect Liability Period (DLP) contracts, holding contractors financially liable for premature defects appearing within the warranty window.
+
+\section{Computer Vision for Road Distress Detection and ANPR}
+Deep convolutional one-stage detectors—specifically the \textbf{YOLO (You Only Look Once)} family (YOLOv8)—have become the de facto standard for real-time pavement distress detection due to their single-pass inference speed ($<30\,\mathrm{ms/frame}$ on modern GPUs) and strong multi-scale feature pyramid representations (PANet/FPN). When combined with \textbf{ByteTrack} multi-object tracking, which associates both high- and low-confidence bounding boxes across consecutive video frames using Kalman filtering and Intersection-over-Union (IoU) matching, systems eliminate transient frame-by-frame flicker and maintain persistent defect IDs.
+
+Concurrently, \textbf{Automated Number Plate Recognition (ANPR)} pipelines couple a secondary YOLO plate detector with Optical Character Recognition (OCR) to extract vehicle registration prefixes. In Ethiopia, regional and commercial plate prefixes (such as code \texttt{3-} commercial freight and \texttt{4-} federal/heavy transport) enable automated estimation of heavy-truck traffic proportions directly from dashcam video without manual roadside traffic counters.
+
+\section{Multi-Vehicle Spatial Crowdsourcing and Sensor Fusion}
+When multiple patrol vehicles traverse the same road corridor, GPS receiver jitter ($\pm 3\text{--}5\,\mathrm{m}$) and varying camera viewing angles produce duplicate detections of identical physical potholes. Spatial de-duplication solves this by:
+\begin{itemize}
+    \item \textbf{Geodesic Clustering:} Grouping detections within a great-circle Haversine radius threshold $\epsilon$ (e.g., $\epsilon = 8.0\,\text{m}$).
+    \item \textbf{Confidence-Weighted Centroid Smoothing:} Refining GPS coordinates by weighting each sighting by its detector confidence $w_i = c_i$.
+    \item \textbf{Bayesian Probability Fusion:} Assuming conditional independence across distinct vehicle passes $O_1, \dots, O_k$, the joint probability that a physical defect exists is $P(D \mid O_1,\dots,O_k) = 1 - \prod_{i=1}^k (1 - P_i)$, exponentially suppressing isolated false positives (e.g., shadows or oil stains) while reinforcing true hazards corroborated by multiple vehicles.
+\end{itemize}
+
+\section{Pavement Deterioration Modeling and Uncertainty Quantification}
+Pavement deterioration modeling spans three paradigms:
+\begin{enumerate}
+    \item \textbf{Stochastic Markov Chains:} Discretize pavement condition into states (e.g., Intact $\rightarrow$ Cracking $\rightarrow$ Shallow Pothole $\rightarrow$ Deep Pothole $\rightarrow$ Collapse) with transition probabilities $P_{ij}$. While interpretable, static Markov chains struggle to incorporate continuous multi-dimensional weather and traffic covariates without state-space explosion.
+    \item \textbf{Mechanism-Based Machine Learning:} Supervised regressors—including L2-regularized Ridge Regression, Random Forests, and Histogram-Based Gradient Boosting—learn continuous deterioration trajectories from physical mechanism features (moisture ingress, Antecedent Precipitation Index, crack density, cavity volume, and freight loading). Regularized linear models are particularly valued when training samples are scarce or collinear, as tree ensembles can overfit segment-specific baseline thresholds.
+    \item \textbf{Split Conformal Prediction:} Rather than relying on parametric Gaussian assumptions or heuristic ensemble variance, Split Conformal Prediction calibrates a distribution-free quantile $\hat{q}_{1-\alpha}$ on held-out validation absolute residuals $|y_i - \hat{y}_i|$, providing finite-sample coverage guarantees ($\approx 95\%$) for future PCI forecasts.
+\end{enumerate}
+
+\section{Critical Comparison of Related Work and Research Gaps}
+Table~\ref{tab:lit_comparison} synthesizes representative approaches in automated road monitoring and highlights the specific engineering and methodological gaps addressed by RoadEye™.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Critical comparison of existing road monitoring approaches versus RoadEye™.}
+    \label{tab:lit_comparison}
+    \small
+    \begin{tabularx}{\textwidth}{p{3.0cm} p{2.4cm} p{2.5cm} p{2.5cm} X}
+        \toprule
+        \textbf{System / Paradigm} & \textbf{Perception} & \textbf{3D / Costing} & \textbf{ML & Leakage Control} & \textbf{Identified Gap} \\
+        \midrule
+        2D YOLO Pothole Detectors & 2D bounding boxes & None & None & No 3D depth, no TTC safety, no PCI/BoQ integration. \\
+        LiDAR / Laser Profilometers & High-precision 3D point clouds & Direct rutting & Offline statistical & Prohibitive hardware cost (\$50k--\$200k) for developing corridors. \\
+        Static Markov HDM-4 Tools & Manual visual survey & Manual BoQ lookup & Fixed climate multipliers & Slow manual input; rigid seasonal multipliers ignore state dependence. \\
+        Smartphone Accelerometer Apps & Z-axis vibration spikes & Roughness proxy & Crowdsourced clustering & Cannot measure crack density, cavity volume, or forward TTC. \\
+        \textbf{RoadEye™ (This Work)} & \textbf{YOLOv8 + ByteTrack + ANPR} & \textbf{Monocular SfS + ASTM PCI + ERA 2026 BoQ} & \textbf{23-feature ML + Conformal + Embargo} & \textbf{Addresses end-to-end pipeline with strict \texttt{DATA\_PENDING} guard.} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+In summary, existing literature rarely unifies low-cost monocular 3D distress estimation, bilingual ADAS safety, Bayesian fleet de-duplication, standardized ERA BoQ/FIDIC contract management, and leakage-resistant ML forecasting under strict data provenance governance. RoadEye™ is specifically architected to close these gaps.
+
+% === END chapters/02_literature ===
+
+
+% === BEGIN chapters/03_methodology ===
+\chapter{Requirements and Methodology}
+
+\section{Stakeholders and System Requirements}
+RoadEye™ serves four primary stakeholder groups across highway operations and civil asset management:
+\begin{enumerate}
+    \item \textbf{Commercial & Public Drivers:} Require real-time, low-latency visual and Amharic/English audio alerts for immediate-danger potholes and slow-moving lead vehicles.
+    \item \textbf{Highway & Pavement Engineers (ERA / Municipal Authorities):} Require GPS-indexed, de-duplicated defect ledgers, ASTM D6433 PCI and HDM-4 IRI scores per Kilometer Post (KP) block, 3D asphalt volume estimates, and itemized ERA 2026 Bills of Quantities (BoQ).
+    \item \textbf{Maintenance Contractors & Contract Administrators:} Require structured work orders (5-stage Kanban workflow) and printable FIDIC Clause 11 Defect Liability Period (DLP) warranty claim notices.
+    \item \textbf{Data Scientists & MLOps Auditors:} Require leakage-resistant chronological validation, strict separation of genuine field data from synthetic test fixtures, drift diagnostics, and permutation feature explainability.
+\end{enumerate}
+
+Table~\ref{tab:requirements_summary} summarizes the core functional and non-functional requirements derived from these stakeholder needs (see Appendix~A for the complete traceability matrix).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Core functional and non-functional system requirements.}
+    \label{tab:requirements_summary}
+    \small
+    \begin{tabularx}{\textwidth}{p{1.6cm} p{3.2cm} X p{2.8cm}}
+        \toprule
+        \textbf{Req. ID} & \textbf{Category} & \textbf{Requirement Specification} & \textbf{Verification Module} \\
+        \midrule
+        FR-01 & Perception & Detect potholes, alligator cracks, vehicles, and license plates from dashcam video. & \texttt{detection/} \\
+        FR-02 & ADAS Safety & Compute perspective distance $d$, relative $\TTC$, and trigger bilingual Amharic/English alerts. & \texttt{risk/ttc\_calculator.py} \\
+        FR-03 & 3D Volumetrics & Estimate $D_{\max}$ (cm), surface area ($\mathrm{m}^2$), volume (L), and asphalt Tonnes/bags. & \texttt{risk/volumetric\_estimator.py} \\
+        FR-04 & De-duplication & Merge multi-pass detections within $\epsilon = 8.0\,\text{m}$ via Bayesian fusion. & \texttt{risk/fleet\_crowdsourcing.py} \\
+        FR-05 & Pavement BoQ & Compute ASTM D6433 PCI, HDM-4 IRI, and 4-tier ERA 2026 BoQ per KP block. & \texttt{risk/pavement\_intelligence.py} \\
+        FR-06 & ML Forecasting & Predict 7d/30d/60d PCI with 23 mechanism features and $95\%$ conformal bounds. & \texttt{risk/ml\_deterioration\_predictor.py} \\
+        FR-07 & Governance & Block synthetic fixtures from production disk; enforce \texttt{DATA\_PENDING} if $<3$ dates. & \texttt{risk/ml\_dataset\_builder.py} \\
+        NFR-01 & Data Clarity & Enforce strictly 1 variable per table column across all web dashboard tables. & \texttt{web/templates/*.html} \\
+        NFR-02 & Reproducibility & All 183 unit and integration tests must pass deterministically on CPU. & \texttt{tests/test\_*.py} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Data Provenance, Audit, and Governance}
+In civil infrastructure engineering, relying on fabricated or synthetic data for structural budgeting poses severe financial and safety risks. RoadEye™ enforces a strict \textbf{Scientific Data Integrity Mandate} implemented in \texttt{MLDatasetBuilder.audit\_genuine\_dataset()} and \texttt{MLDeteriorationPredictor.\_persist\_models()}:
+
+\begin{enumerate}
+    \item \textbf{Genuine Database Audit:} Before training or inference, the pipeline queries \texttt{database/road\_monitoring.db} to count unique calendar survey dates, evaluate longitudinal overlap across $7$-day, $30$-day, and $60$-day horizons, and check seasonal coverage (\textit{Kiremt} wet vs.\ \textit{Bega} dry).
+    \item \textbf{Current Empirical Inventory (Route A2):} Auditing \texttt{database/road\_monitoring.db} reveals \textbf{101} raw defect records in \texttt{incidents}, \textbf{2,415} vehicle plate detections in \texttt{plate\_readings}, \textbf{36} contractor warranty records in \texttt{road\_contractors}, \textbf{140} Open-Meteo weather observations in \texttt{weather\_observations}, \textbf{378} unified observations in \texttt{unified\_road\_observations}, and \textbf{6} logged \texttt{pipeline\_runs}. However, genuine field surveys currently span exactly \textbf{2 dry-season (\textit{Bega}) dates} (\texttt{2026-10-20} and \texttt{2026-11-16}), with \textbf{0 wet-season (\textit{Kiremt}) observations} and \textbf{0} matched longitudinal $7$-day, $30$-day, or $60$-day pairs.
+    \item \textbf{\texttt{DATA\_PENDING} Safeguard:} Because genuine longitudinal training requires $\ge 3$ multi-season survey epochs, production mode defaults to \texttt{mode="genuine"}, returns \texttt{INSUFFICIENT\_TRAINING\_DATA}, and locks \texttt{models/ml/model\_metadata.json} to \texttt{DATA\_PENDING}.
+    \item \textbf{Synthetic Benchmark Isolation:} Synthetic corridor fixtures are explicitly tagged \texttt{SYNTHETIC\_BENCHMARK\_TEST\_DATA}, restricted to in-memory software verification via \texttt{prepare\_benchmark\_matrices()}, and strictly blocked from overwriting production \texttt{.joblib} files on disk.
+\end{enumerate}
+
+\section{Leakage-Resistant Experimental Design}
+To prevent temporal lookahead leakage and inflated evaluation metrics, the ML experimental pipeline enforces four structural safeguards:
+
+\subsection{Unclamped Date-Based Target Alignment}
+Future PCI targets for horizon $H \in \{7, 30, 60\}$ days are matched by exact calendar date difference $\Delta t = t_{\text{future}} - t_{\text{base}}$ within strict tolerance windows:
+\begin{itemize}
+    \item $7\text{-day horizon: } \Delta t \in [7 - 3,\, 7 + 3] = [4, 10]\text{ days}$
+    \item $30\text{-day horizon: } \Delta t \in [30 - 5,\, 30 + 5] = [25, 35]\text{ days}$
+    \item $60\text{-day horizon: } \Delta t \in [60 - 7,\, 60 + 7] = [53, 67]\text{ days}$
+\end{itemize}
+Tail observations lacking a genuine future survey within the tolerance window are cleanly dropped rather than clamped to the final timestamp, guaranteeing $0.0\%$ target clamping across all splits.
+
+\subsection{Chronological Splitting with 60-Day Temporal Embargo}
+Random $K$-fold shuffling is prohibited. Unique sorted calendar survey dates $\mathcal{T} = \{t_1 < t_2 < \dots < t_M\}$ are partitioned chronologically into:
+\begin{equation}
+    \mathcal{D}_{\text{train}}\;(70\%) \;\longrightarrow\; \mathcal{D}_{\text{val}}\;(15\%) \;\longrightarrow\; \mathcal{D}_{\text{test}}\;(15\%)
+\end{equation}
+subject to a strict temporal embargo (\texttt{TEMPORAL\_EMBARGO\_DAYS = 60}):
+\begin{equation}
+    \min(t \in \mathcal{D}_{\text{test}}) - \max(t \in \mathcal{D}_{\text{train}}) \ge 60\text{ days}
+\end{equation}
+All feature scalers (\texttt{StandardScaler}) and model parameters are fit exclusively on $\mathcal{D}_{\text{train}}$; hyperparameters and conformal quantiles are calibrated on $\mathcal{D}_{\text{val}}$; and final metrics are reported once on $\mathcal{D}_{\text{test}}$.
+
+\subsection{Spatial Generalization Protocol (5-Fold GroupKFold)}
+Because road segments share persistent local geometry, evaluating solely on temporal splits of the same segments can mask spatial memorization. Therefore, \texttt{evaluate\_spatial\_generalization()} executes $5$-fold \texttt{GroupKFold} cross-validation grouped by \texttt{segment\_id}, ensuring every validation segment is completely unseen during training.
+
+\section{Evaluation Metrics and Statistical Definitions}
+Model performance is quantified using complementary error, variance-explained, change-detection, and uncertainty-calibration metrics:
+\begin{align}
+    \MAE &= \frac{1}{n} \sum_{i=1}^{n} |y_i - \hat{y}_i| \quad [\text{PCI points}] \\
+    \RMSE &= \sqrt{\frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2} \quad [\text{PCI points}] \\
+    R^2 &= 1 - \frac{\sum_{i=1}^{n} (y_i - \hat{y}_i)^2}{\sum_{i=1}^{n} (y_i - \bar{y})^2} \quad \in (-\infty, 1.0]
+\end{align}
+Crucially, $R^2$ measures the proportion of variance explained relative to the sample mean $\bar{y}$, not an accuracy percentage. Because absolute future PCI ($y_{t+30}$) is strongly autoregressive, we additionally evaluate direct deterioration change $\Delta\PCI = \PCI_t - \PCI_{t+30}$ to verify predictive skill beyond level persistence.
+
+For distribution-free uncertainty quantification, \textbf{Split Conformal Prediction} computes nonconformity residuals $r_i = |y_i - \hat{y}_i|$ on $\mathcal{D}_{\text{val}}$ ($n_{\text{val}}$ samples) and extracts the finite-sample $1-\alpha$ ($\alpha = 0.05$) empirical quantile:
+\begin{equation}
+    \hat{q}_{0.95} = \mathrm{Quantile}_{\lceil (n_{\text{val}} + 1)(1 - \alpha) \rceil / n_{\text{val}}}\!\left(\{|y_i - \hat{y}_i|\}_{i \in \mathcal{D}_{\text{val}}}\right)
+\end{equation}
+yielding guaranteed prediction intervals $[\hat{y} - \hat{q}_{0.95},\, \hat{y} + \hat{q}_{0.95}]$.
+
+\section{Baseline Models}
+To establish rigorous comparative benchmarks, every ML estimator is evaluated against three baselines:
+\begin{enumerate}
+    \item \textbf{Persistence Baseline:} Assumes zero deterioration over the forecast horizon, $\hat{y}_{t+\Delta t} = y_t$ (equivalently $\Delta\hat{\PCI} = 0$).
+    \item \textbf{Data-Driven 5-State Markov Chain:} Discretizes PCI into 5 structural states and propagates state probability vectors $\mathbf{p}_{t+k} = \mathbf{p}_t \mathbf{P}^k$ using empirical transition matrices $\mathbf{P}$.
+    \item \textbf{Non-Linear Tree Ensembles vs.\ Linear Regularization:} Random Forest ($N_{\text{trees}} = 40$, $\text{max\_depth} = 6$) and HistGradientBoosting ($\text{max\_iter} = 50$, $\text{max\_bins} = 255$) are compared against L2-regularized Ridge Regression ($\alpha = 2.0$, standardized features).
+\end{enumerate}
+
+\section{End-to-End Pipeline and System Architecture}
+Figure~\ref{fig:system_architecture} illustrates the four-layer architecture of RoadEye™, connecting dashcam/GPS ingestion to computer vision perception, engineering/ML risk engines, SQLite persistence, and the Flask web interface.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[
+        node distance=0.8cm and 0.9cm,
+        box/.style={rectangle, draw=blue!60!black, fill=blue!5, rounded corners=3pt, text width=3.6cm, align=center, minimum height=1.1cm, font=\small},
+        layer/.style={rectangle, draw=gray!70, dashed, rounded corners=4pt, inner sep=8pt},
+        arrow/.style={-{Stealth[length=2.5mm]}, thick, draw=blue!60!black}
+    ]
+        % Layer 1: Ingestion & CV
+        \node[box] (video) {Dashcam Video \& GPS / GPX Telemetry};
+        \node[box, right=of video] (yolo) {YOLOv8 Defect \& ANPR Detection};
+        \node[box, right=of yolo] (track) {ByteTrack Tracking \& Perspective $\TTC$};
+
+        % Layer 2: Engineering & Risk
+        \node[box, below=1.2cm of video] (sfs) {Monocular 3D SfS \& Volume (\texttt{volumetric})};
+        \node[box, right=of sfs] (fleet) {Haversine Clustering \& Bayesian Fusion};
+        \node[box, right=of fleet] (pci) {ASTM PCI, HDM-4 IRI \& ERA 2026 BoQ};
+
+        % Layer 3: ML & Persistence
+        \node[box, below=1.2cm of sfs] (ml) {23-Feature ETL \& Ridge / Conformal ML};
+        \node[box, right=of ml] (db) {SQLite 3 Store (\texttt{road\_monitoring.db})};
+        \node[box, right=of db] (mlops) {MLOps Drift Monitor \& XAI Explainability};
+
+        % Layer 4: Web & ADAS
+        \node[box, below=1.2cm of db, text width=11.8cm] (web) {Flask 3.0+ REST APIs \& Web Workspace (\texttt{/studio}, \texttt{/dashboard}, \texttt{/map}, \texttt{/pavement}, \texttt{/forecast}, \texttt{/incidents}, \texttt{/reports}, \texttt{/fleet}, \texttt{/warranty}) + Bilingual ADAS};
+
+        \draw[arrow] (video) -- (yolo);
+        \draw[arrow] (yolo) -- (track);
+        \draw[arrow] (track) -- (pci);
+        \draw[arrow] (yolo) -- (sfs);
+        \draw[arrow] (sfs) -- (fleet);
+        \draw[arrow] (fleet) -- (pci);
+        \draw[arrow] (pci) -- (ml);
+        \draw[arrow] (sfs) -- (db);
+        \draw[arrow] (fleet) -- (db);
+        \draw[arrow] (ml) -- (db);
+        \draw[arrow] (db) -- (mlops);
+        \draw[arrow] (db) -- (web);
+        \draw[arrow] (ml) |- (web);
+        \draw[arrow] (mlops) |- (web);
+    \end{tikzpicture}
+    \caption{End-to-end layered architecture of the RoadEye™ platform.}
+    \label{fig:system_architecture}
+\end{figure}
+
+% === END chapters/03_methodology ===
+
+
+% === BEGIN chapters/04_design_implementation ===
+\chapter{Design and Implementation}
+
+\section{Component Design and Repository Organization}
+The RoadEye™ codebase is modularized into cohesive domain packages following separation of concerns:
+\begin{itemize}
+    \item \texttt{detection/}: YOLOv8 road damage detector (\texttt{road\_damage\_detector.py}), vehicle and ANPR detector (\texttt{vehicle\_detector.py}), and ByteTrack multi-frame tracker (\texttt{tracker.py}).
+    \item \texttt{gps/}: NMEA/GPX readers (\texttt{gps\_reader.py}, \texttt{real\_gps\_reader.py}), frame-timestamp synchronizer (\texttt{gps\_sync.py}), speed provider (\texttt{speed\_provider.py}), geodesic utilities (\texttt{geo.py}), and Folium GIS map builder (\texttt{folium\_map.py}).
+    \item \texttt{risk/}: Core engineering and ML engines—perspective distance (\texttt{distance\_estimator.py}), $\TTC$ kinematics (\texttt{ttc\_calculator.py}), 3D SfS volumetrics (\texttt{volumetric\_estimator.py}), spatial de-duplication (\texttt{fleet\_crowdsourcing.py}), ASTM PCI/IRI/BoQ (\texttt{pavement\_intelligence.py}), 23-feature ETL (\texttt{mechanism\_features.py}), dataset builder (\texttt{ml\_dataset\_builder.py}), ML deterioration engine (\texttt{ml\_deterioration\_predictor.py}), and seasonal investigator (\texttt{seasonal\_hypothesis\_investigator.py}).
+    \item \texttt{database/}: Thread-safe SQLite manager (\texttt{db\_manager.py}) and corridor seeding (\texttt{seed\_demo\_corridor.py}).
+    \item \texttt{alerts/}: Bilingual Amharic/English ADAS audio warning engine (\texttt{audio\_warning.py}).
+    \item \texttt{mlops/}: Statistical drift monitor (\texttt{drift\_monitor.py}), permutation explainability (\texttt{explainability.py}), edge optimizer (\texttt{edge\_optimizer.py}), and experiment tracker (\texttt{experiment\_tracker.py}).
+    \item \texttt{web/}: Flask 3.0+ controller (\texttt{app.py}) and clean white Jinja2 templates (\texttt{web/templates/*.html}).
+\end{itemize}
+
+\section{Database Schema and Data Governance}
+Persistence is managed in SQLite~3 (\texttt{database/road\_monitoring.db}) via \texttt{database/db\_manager.py}. Table~\ref{tab:db_schema} documents the seven operational tables, their primary keys, key columns, and verified row counts.
+
+\begin{table}[htbp]
+    \centering
+    \caption{SQLite~3 database schema and verified record counts in \texttt{database/road\_monitoring.db}.}
+    \label{tab:db_schema}
+    \small
+    \begin{tabularx}{\textwidth}{p{3.8cm} p{1.6cm} X}
+        \toprule
+        \textbf{Table Name} & \textbf{Row Count} & \textbf{Key Attributes \& Engineering Purpose} \\
+        \midrule
+        \texttt{incidents} & 101 & \texttt{id}, \texttt{defect\_type}, \texttt{confidence}, \texttt{distance\_m}, \texttt{ttc\_s}, \texttt{speed\_kmh}, \texttt{latitude}, \texttt{longitude}, \texttt{depth\_max\_cm}, \texttt{surface\_area\_m2}, \texttt{cavity\_volume\_liters}, \texttt{max\_risk\_level}, \texttt{structural\_severity}, \texttt{workflow\_status}. \\
+        \texttt{plate\_readings} & 2,415 & \texttt{id}, \texttt{plate\_text}, \texttt{confidence}, \texttt{vehicle\_class}, \texttt{is\_heavy\_freight}, \texttt{frame\_number}, \texttt{timestamp\_s}. \\
+        \texttt{road\_contractors} & 36 & \texttt{id}, \texttt{contractor\_name}, \texttt{corridor\_name}, \texttt{kp\_start}, \texttt{kp\_end}, \texttt{lat\_min}, \texttt{lat\_max}, \texttt{dlp\_expiry\_date}, \texttt{contract\_value\_etb}, \texttt{warranty\_status}. \\
+        \texttt{weather\_observations} & 140 & \texttt{id}, \texttt{obs\_date}, \texttt{latitude}, \texttt{longitude}, \texttt{rain\_mm}, \texttt{temp\_c}, \texttt{humidity\_pct}, \texttt{source} (Open-Meteo ERA5). \\
+        \texttt{unified\_road\_observations} & 378 & \texttt{id}, \texttt{segment\_id}, \texttt{obs\_date}, \texttt{pci}, \texttt{iri}, \texttt{pothole\_count}, \texttt{crack\_count}, \texttt{data\_provenance}. \\
+        \texttt{system\_settings} & 32 & \texttt{key}, \texttt{value} (ERA 2026 BoQ unit rates, ASTM calibration exponents, alert thresholds). \\
+        \texttt{pipeline\_runs} & 6 & \texttt{id}, \texttt{video\_path}, \texttt{status}, \texttt{exit\_code}, \texttt{started\_at}, \texttt{finished\_at}. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Perception, Tracking, Distance, and Time-to-Collision (TTC)}
+
+\subsection{Perspective Ground Distance Formulation}
+Given a calibrated or nominal dashcam mounted at height $H_c$ (\texttt{CAMERA\_HEIGHT\_M}) above a locally planar road surface with downward pitch angle $\theta_{\text{tilt}}$ (\texttt{CAMERA\_TILT\_DEG}), image height $H_{\text{img}}$, optical center row $c_y = H_{\text{img}} / 2$, and focal length $f_{\text{px}}$:
+\begin{equation}
+    f_{\text{px}} = \frac{W_{\text{img}} / 2}{\tan(\mathrm{FOV}_h / 2)}
+    \label{eq:focal_px}
+\end{equation}
+For any detected bounding box $[x_1, y_1, x_2, y_2]$, the bottom edge $y_2$ marks the road contact point. The optical depression angle $a$ and total angle below the horizontal $\phi$ are:
+\begin{align}
+    a &= \arctan\!\left(\frac{y_2 - c_y}{f_{\text{px}}}\right) \\
+    \phi &= \theta_{\text{tilt}} + a
+\end{align}
+If $\phi \ge 0.5^\circ$ (strictly below the horizon), the longitudinal distance $d$ along the road is:
+\begin{equation}
+    d = \frac{H_c}{\tan(\phi)}, \qquad d \le d_{\max}
+    \label{eq:perspective_dist}
+\end{equation}
+
+\subsection{Ego-Hazard and Lead-Vehicle Time-to-Collision ($\TTC$)}
+Let $d_{\text{front}} = \max(d - L_{\text{bumper}},\, 0)$ be the effective bumper-to-hazard clearance, where $L_{\text{bumper}}$ is \texttt{CAMERA\_TO\_FRONT\_M}. For stationary pavement defects at ego speed $v_{\text{ego}}$ ($\mathrm{m/s}$), provided $v_{\text{ego}} \ge v_{\min} = \text{MIN\_MOVING\_SPEED\_KMH} / 3.6$ (preventing division by zero):
+\begin{equation}
+    \TTC_{\text{hazard}} = \frac{d_{\text{front}}}{v_{\text{ego}}}
+    \label{eq:ttc_hazard}
+\end{equation}
+For Forward Collision Warning (FCW) against a moving lead vehicle with speed $v_{\text{lead}}$ or measured closing rate $v_{\text{rel}} = v_{\text{ego}} - v_{\text{lead}}$:
+\begin{equation}
+    \TTC_{\text{FCW}} =
+    \begin{cases}
+        \dfrac{d_{\text{front}}}{v_{\text{rel}}}, & \text{if } v_{\text{rel}} > 0.3\,\mathrm{m/s} \\
+        \text{SAFE (separating)}, & \text{otherwise}
+    \end{cases}
+    \label{eq:ttc_fcw}
+\end{equation}
+Risk tiers follow dual-layer kinematics: $\TTC < 1.0\,\mathrm{s}$ triggers \texttt{IMMEDIATE\_DANGER}; $1.0 \le \TTC < 2.0\,\mathrm{s}$ triggers \texttt{WARNING}; $2.0 \le \TTC < 3.5\,\mathrm{s}$ triggers \texttt{CAUTION}; and $\TTC \ge 3.5\,\mathrm{s}$ is classified \texttt{SAFE}. Algorithm~\ref{alg:perception_ttc} formalizes this per-frame pipeline.
+
+\begin{algorithm}[htbp]
+    \caption{Real-Time Perception, Perspective Distance, and Bilingual ADAS Alerting}
+    \label{alg:perception_ttc}
+    \begin{algorithmic}[1]
+        \Require Video frame $I_t$, ego speed $v_{\text{ego}}$, camera parameters $(H_c, \theta_{\text{tilt}}, f_{\text{px}}, L_{\text{bumper}})$
+        \Ensure Tracked detections $\mathcal{D}_t$ with distance, $\TTC$, and bilingual audio triggers
+        \State $\mathcal{B}_t \gets \text{YOLOv8\_Detect}(I_t)$ \Comment{Detect potholes, cracks, vehicles, plates}
+        \State $\mathcal{T}_t \gets \text{ByteTrack\_Update}(\mathcal{B}_t)$ \Comment{Assign persistent track IDs}
+        \ForAll{object $o \in \mathcal{T}_t$}
+            \State $y_2 \gets o.\text{bbox}[3]$
+            \State $\phi \gets \theta_{\text{tilt}} + \arctan((y_2 - c_y) / f_{\text{px}})$
+            \If{$\phi < 0.5^\circ$}
+                \State $o.\text{distance} \gets \text{None}$; \textbf{continue}
+            \EndIf
+            \State $d \gets H_c / \tan(\phi)$; \quad $d_{\text{front}} \gets \max(d - L_{\text{bumper}}, 0)$
+            \If{$o.\text{class} \in \{\text{pothole}, \text{crack}\}$}
+                \State $o.\TTC \gets d_{\text{front}} / v_{\text{ego}}$ \textbf{if} $v_{\text{ego}} \ge v_{\min}$ \textbf{else} $\text{None}$
+            \ElsIf{$o.\text{class} = \text{vehicle}$}
+                \State $v_{\text{rel}} \gets v_{\text{ego}} - o.v_{\text{lead}}$
+                \State $o.\TTC \gets d_{\text{front}} / v_{\text{rel}}$ \textbf{if} $v_{\text{rel}} > 0.3$ \textbf{else} $\infty$
+            \EndIf
+            \If{$o.\TTC < 1.0$}
+                \State \text{EmitBilingualAlert}(\texttt{IMMEDIATE\_DANGER}, Amharic/English)
+            \EndIf
+        \EndFor
+        \State \Return $\mathcal{T}_t$
+    \end{algorithmic}
+\end{algorithm}
+
+\section{Monocular 3D Depth and Volumetric Cavity Estimation}
+To quantify asphalt material required for repair without LiDAR, \texttt{Pothole3DDepthEstimator} (\texttt{risk/volumetric\_estimator.py}) projects pixel bounding boxes $[x_1, y_1, x_2, y_2]$ onto physical ground coordinates at distance $d \in [1.0, 60.0]\,\mathrm{m}$:
+\begin{align}
+    s_x &= \frac{d}{f_{\text{px}}}, \qquad s_y = \frac{d}{f_{\text{px}} \cdot \max\!\left(0.15,\, \sin(\theta_{\text{tilt}} + \arctan((y_2 - c_y)/f_{\text{px}}))\right)} \cdot 0.75 \\
+    w_m &= \mathrm{clip}\!\left(|x_2 - x_1| \cdot s_x,\; 0.12,\; 3.50\right), \qquad l_m = \mathrm{clip}\!\left(|y_2 - y_1| \cdot s_y,\; 0.12,\; 3.50\right)
+\end{align}
+The elliptical surface footprint area $A$ ($\mathrm{m}^2$) and equivalent diameter $D_{\text{eq}}$ ($\mathrm{m}$) are:
+\begin{equation}
+    A = \pi \left(\frac{w_m}{2}\right)\left(\frac{l_m}{2}\right), \qquad D_{\text{eq}} = \sqrt{w_m \cdot l_m}
+\end{equation}
+Using empirical weathered-asphalt coefficient $k_d = 8.5$ and normalized optical shadow contrast $S \in [0.1, 0.9]$, the maximum cavity depth $D_{\max}$ ($\mathrm{cm}$) is modeled as:
+\begin{equation}
+    D_{\max} = \kappa_{\text{risk}} \cdot k_d \cdot D_{\text{eq}} \cdot (1 + 0.65\, S)
+    \label{eq:dmax}
+\end{equation}
+where $\kappa_{\text{risk}} = 1.35$ for \texttt{IMMEDIATE\_DANGER} detections and $1.0$ otherwise. Modeling the cavity as a truncated semi-ellipsoid / paraboloid yields cavity volume $V$ (Liters, where $1\,\mathrm{m}^3 = 1000\,\mathrm{L}$) and compacted asphalt mass $M_{\text{HMA}}$ (Tonnes, at $\rho_{\text{HMA}} = 2.40\,\mathrm{t/m}^3$):
+\begin{equation}
+    V_{\text{Liters}} \approx \frac{1}{2} \cdot A \cdot \left(\frac{D_{\max}}{100}\right) \cdot 1000, \qquad M_{\text{HMA}} = \frac{V_{\text{Liters}}}{1000} \cdot 2.40 \cdot (1 + \beta_{\text{comp}})
+\end{equation}
+Algorithm~\ref{alg:volumetric_3d} details the complete 3D volumetric quantification procedure.
+
+\begin{algorithm}[htbp]
+    \caption{Monocular 3D Pothole Depth and Asphalt Volume Estimation}
+    \label{alg:volumetric_3d}
+    \begin{algorithmic}[1]
+        \Require Bounding box $[x_1, y_1, x_2, y_2]$, distance $d$, shadow contrast $S$, risk tier $R$
+        \Ensure Surface area $A$ ($\mathrm{m}^2$), $D_{\max}$ ($\mathrm{cm}$), volume $V_{\text{Liters}}$, HMA Tonnes
+        \State Compute horizontal/vertical ground scales $s_x, s_y$ via perspective foreshortening
+        \State $w_m \gets \mathrm{clip}(|x_2 - x_1| \cdot s_x, 0.12, 3.50)$; \quad $l_m \gets \mathrm{clip}(|y_2 - y_1| \cdot s_y, 0.12, 3.50)$
+        \State $A \gets \pi (w_m / 2)(l_m / 2)$; \quad $D_{\text{eq}} \gets \sqrt{w_m \cdot l_m}$
+        \State $D_{\text{base}} \gets 8.5 \cdot D_{\text{eq}} \cdot (1 + 0.65 \cdot \mathrm{clip}(S, 0.1, 0.9))$
+        \State $D_{\max} \gets 1.35 \cdot D_{\text{base}}$ \textbf{if} $R = \texttt{IMMEDIATE\_DANGER}$ \textbf{else} $D_{\text{base}}$
+        \State $V_{\text{Liters}} \gets 0.5 \cdot A \cdot (D_{\max} / 100.0) \cdot 1000.0$
+        \State $M_{\text{HMA}} \gets (V_{\text{Liters}} / 1000.0) \cdot 2.40 \cdot 1.15$ \Comment{Includes 15\% compaction/wastage factor}
+        \State \Return $(A, D_{\max}, V_{\text{Liters}}, M_{\text{HMA}})$
+    \end{algorithmic}
+\end{algorithm}
+
+\section{Fleet Spatial De-Duplication and Bayesian Confidence Fusion}
+Multiple patrol passes over Route A2 generate redundant sightings of the same physical distress. \texttt{SpatialDeDuplicationEngine} (\texttt{risk/fleet\_crowdsourcing.py}) clusters sightings using great-circle Haversine distance on Earth radius $R_{\oplus} = 6,371,000\,\mathrm{m}$:
+\begin{equation}
+    d_{\text{Hav}}(\mathbf{p}_1, \mathbf{p}_2) = 2 R_{\oplus} \operatorname{atan2}\!\left(\sqrt{a},\, \sqrt{1-a}\right), \quad a = \sin^2\!\left(\frac{\Delta\phi}{2}\right) + \cos\phi_1 \cos\phi_2 \sin^2\!\left(\frac{\Delta\lambda}{2}\right)
+    \label{eq:haversine}
+\end{equation}
+Sightings within $\epsilon = 8.0\,\mathrm{m}$ are merged into a canonical hazard cluster $\mathcal{C}$. Its confidence-weighted geodesic centroid $(\bar{\phi}, \bar{\lambda})$ and Bayesian fused probability $P_{\text{fused}}$ are computed as:
+\begin{equation}
+    \bar{\phi} = \frac{\sum_{i \in \mathcal{C}} c_i \phi_i}{\sum_{i \in \mathcal{C}} c_i}, \qquad \bar{\lambda} = \frac{\sum_{i \in \mathcal{C}} c_i \lambda_i}{\sum_{i \in \mathcal{C}} c_i}
+\end{equation}
+\begin{equation}
+    P(D \mid O_1, \dots, O_k) = \min\!\left(0.999,\; 1.0 - \prod_{i=1}^{k} \bigl(1.0 - \mathrm{clip}(c_i, 0.15, 0.98)\bigr)\right)
+    \label{eq:bayesian_fusion}
+\end{equation}
+Confidence gain is $\Delta c = P_{\text{fused}} - \max_i c_i$, distinguishing preliminary single-pass detections ($k=1$) from dual-vehicle corroborated ($k=2$) and fleet consensus verified ($k \ge 3$) hazards (Algorithm~\ref{alg:spatial_fusion}).
+
+\begin{algorithm}[htbp]
+    \caption{Spatial Radius Clustering and Bayesian Multi-Vehicle Confidence Fusion}
+    \label{alg:spatial_fusion}
+    \begin{algorithmic}[1]
+        \Require Raw sightings $\mathcal{S} = \{s_1, \dots, s_N\}$ with $(\phi_i, \lambda_i, c_i, \text{class}_i)$, radius $\epsilon = 8.0\,\mathrm{m}$
+        \Ensure Canonical de-duplicated hazard clusters $\mathcal{M}$
+        \State Initialize $\mathcal{M} \gets \emptyset$
+        \ForAll{$s \in \mathcal{S}$}
+            \State Find nearest cluster $C^* \in \mathcal{M}$ of matching defect class with $d_{\text{Hav}}(s, C^*.\text{centroid}) \le \epsilon$
+            \If{$C^*$ exists}
+                \State Append $s$ to $C^*.\text{sightings}$; update weighted centroid $(\bar{\phi}, \bar{\lambda})$
+            \Else
+                \State Create new cluster $C_{\text{new}} \gets \{s\}$ and add to $\mathcal{M}$
+            \EndIf
+        \EndFor
+        \ForAll{$C \in \mathcal{M}$}
+            \State $P_{\text{err}} \gets \prod_{s \in C} (1.0 - \mathrm{clip}(s.c, 0.15, 0.98))$
+            \State $C.P_{\text{fused}} \gets \min(0.999,\, 1.0 - P_{\text{err}})$; \quad $C.\Delta c \gets C.P_{\text{fused}} - \max_{s \in C} s.c$
+        \EndFor
+        \State \Return $\mathcal{M}$
+    \end{algorithmic}
+\end{algorithm}
+
+\section{Pavement Intelligence: ASTM PCI, HDM-4 IRI, and ERA 2026 BoQ}
+
+\subsection{ASTM D6433-20 Deduct Value and PCI Formulation}
+For a $100\,\mathrm{m} \times 7.0\,\mathrm{m}$ ($A_{\text{seg}} = 700\,\mathrm{m}^2$) highway block, pothole density per $100\,\mathrm{m}^2$ is $\rho = (N / A_{\text{seg}}) \cdot 100$. Power-law deduct curves fitted to ASTM D6433-20 nomographs compute individual deduct values:
+\begin{equation}
+    \mathrm{DV}_{\text{pothole}}(\rho, \text{sev}) =
+    \begin{cases}
+        \mathrm{clip}(38.0\,\rho^{0.45},\; 8.0,\; 95.0), & \text{High Severity} \\
+        \mathrm{clip}(24.0\,\rho^{0.40},\; 5.0,\; 70.0), & \text{Medium Severity} \\
+        \mathrm{clip}(14.0\,\rho^{0.35},\; 2.0,\; 45.0), & \text{Low Severity}
+    \end{cases}
+    \label{eq:astm_dv}
+\end{equation}
+Let $\TDV = \sum_{j} \mathrm{DV}_j$ and let $q = \sum_j \mathbb{I}(\mathrm{DV}_j > 5.0)$. The Corrected Deduct Value ($\CDV$) and final $\PCI$ are:
+\begin{equation}
+    \CDV =
+    \begin{cases}
+        \TDV, & q \le 1 \\
+        \TDV \cdot \max\!\bigl(0.55,\; 1.0 - 0.085(q - 1)\bigr), & q > 1
+    \end{cases},
+    \qquad \PCI = \max\!\bigl(0.0,\; 100.0 - \min(100.0, \CDV)\bigr)
+    \label{eq:astm_cdv}
+\end{equation}
+
+\subsection{World Bank HDM-4 IRI and ERA 2026 BoQ Tiers}
+Roughness $\IRI$ ($\mathrm{m/km}$) scales from nominal highway baseline $\IRI_0 = 1.8\,\mathrm{m/km}$ using severity-weighted bump contributions ($0.32, 0.16, 0.07$ for high/med/low potholes; $0.12, 0.05$ for cracks). Based on $(\PCI, \IRI)$, each KP block is classified into four ERA 2026 intervention tiers (Table~\ref{tab:era_tiers}): Full Reconstruction ($\PCI < 40$ or $\IRI \ge 7.0$ at $7,800\,\mathrm{ETB/m}^2$), Mill \& 50\,mm Overlay ($40 \le \PCI < 70$ or $\IRI \ge 4.0$ at $\sim 2,676\,\mathrm{ETB/m}^2$), Localized Patch \& Seal ($70 \le \PCI < 85$ at $2,850\,\mathrm{ETB/m}^2$), and Routine Preservation ($\PCI \ge 85$ at $18,500\,\mathrm{ETB/block}$).
+
+\begin{table}[htbp]
+    \centering
+    \caption{ERA 2026 intervention classification matrix and unit rates.}
+    \label{tab:era_tiers}
+    \small
+    \begin{tabularx}{\textwidth}{p{3.4cm} p{3.2cm} p{2.4cm} X}
+        \toprule
+        \textbf{Intervention Tier} & \textbf{Trigger Condition} & \textbf{Unit Rate} & \textbf{ERA BoQ Work Items} \\
+        \midrule
+        Full Reconstruction & $\PCI < 40$ or $\IRI \ge 7.0$ & $7,800\text{ ETB/m}^2$ & Excavation, sub-base, crushed aggregate, 70\,mm HMA \\
+        Mill \& 50\,mm Overlay & $40 \le \PCI < 70$ or $\IRI \ge 4.0$ & $\sim 2,676\text{ ETB/m}^2$ & \texttt{ERA-MIL-01}, \texttt{ERA-TC-02}, \texttt{ERA-AC-03}, \texttt{ERA-LAY-04} \\
+        Localized Patch \& Seal & $70 \le \PCI < 85$ & $2,850\text{ ETB/m}^2$ & Saw-cut, tack coat, localized HMA patching \\
+        Routine Preservation & $\PCI \ge 85$ & $18,500\text{ ETB/block}$ & Crack sealing and drainage clearing \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Mechanism-Based ML Deterioration and Split Conformal Prediction}
+
+\subsection{23-Dimensional Physical Mechanism Feature Pipeline}
+\texttt{MechanismFeatureExtractor} (\texttt{risk/mechanism\_features.py}) transforms multimodal telemetry at $t \le t_{\text{obs}}$ into $\mathbf{x}_t \in \mathbb{R}^{23}$ (complete catalog in Appendix~B). Key derived physical equations include:
+\begin{align}
+    \API_t &= \sum_{i=1}^{30} 0.88^{i} P_{t-i} \quad [\mathrm{mm}] \label{eq:api} \\
+    \text{Crack Density} &= \frac{N_{\text{crack}} \cdot 3.5\,\mathrm{m}}{100\,\mathrm{m} \times 7.0\,\mathrm{m}} \quad [\mathrm{m/m}^2] \\
+    R_{\text{ponding}} &= \min\!\left(1.0,\; \frac{P_{\text{daily}}}{50.0} \cdot S_{\text{drain}} \cdot \max\!\left(0.2,\, \min\!\left(2.0,\, \frac{3.0}{\max(0.5, \theta)}\right)\right)\right)
+\end{align}
+where $S_{\text{drain}} \in \{0.1, 0.4, 0.8, 1.0\}$ (default neutral prior $0.5$ with missingness flag) and $\theta$ is pavement crossfall slope.
+
+\subsection{Estimators, Provenance Guard, and Conformal Calibration}
+Three Scikit-Learn architectures are trained on $\mathcal{D}_{\text{train}}$ after \texttt{StandardScaler} normalization: Ridge Regression ($\alpha = 2.0$), Random Forest ($N_{\text{trees}} = 40$, $\text{max\_depth} = 6$), and HistGradientBoosting ($\text{max\_iter} = 50$). Algorithm~\ref{alg:ml_training} formalizes the leakage-resistant training, Split Conformal calibration, and \texttt{DATA\_PENDING} disk guard.
+
+\begin{algorithm}[htbp]
+    \caption{Leakage-Resistant ML Training, Conformal Calibration, and Provenance Guard}
+    \label{alg:ml_training}
+    \begin{algorithmic}[1]
+        \Require Database observations, \texttt{mode} $\in \{\texttt{genuine}, \texttt{synthetic\_benchmark}\}$
+        \Ensure Trained estimators or \texttt{DATA\_PENDING} status
+        \State $\mathcal{A} \gets \text{AuditGenuineDataset}()$
+        \If{$\texttt{mode} = \texttt{genuine}$ \textbf{and} $\mathcal{A}.\text{distinct\_dates} < 3$}
+            \State \Return \texttt{status: INSUFFICIENT\_TRAINING\_DATA} \Comment{Lock \texttt{DATA\_PENDING}}
+        \EndIf
+        \State Construct $\mathcal{D}$ via unclamped date windows ($7\text{d}\pm 3$, $30\text{d}\pm 5$, $60\text{d}\pm 7$)
+        \State Split sorted unique dates $\mathcal{T}$ into $\mathcal{D}_{\text{train}}$ (70\%), $\mathcal{D}_{\text{val}}$ (15\%), $\mathcal{D}_{\text{test}}$ (15\%) with $60$-day embargo
+        \State Fit \texttt{StandardScaler} and candidate models $\{\text{Ridge}, \text{RF}, \text{HGB}\}$ on $\mathcal{D}_{\text{train}}$
+        \State Select $m^*$ minimizing $\RMSE$ on $\mathcal{D}_{\text{val}}$; compute permutation importance on $\mathcal{D}_{\text{val}}$
+        \State Compute residuals $r_i = |y_i - \hat{y}_i(m^*)|$ on $\mathcal{D}_{\text{val}}$; calibrate $\hat{q}_{0.95} \gets \mathrm{Quantile}_{0.95}(\{r_i\})$
+        \State Evaluate $m^*$ and baselines on held-out $\mathcal{D}_{\text{test}}$ (both $\PCI$ and $\Delta\PCI$)
+        \If{$\text{provenance} = \texttt{GENUINE\_FIELD\_SURVEYS}$}
+            \State Persist \texttt{.joblib} weights and metadata (enforcing $n_{\text{features}} = 23$)
+        \Else
+            \State Skip disk write \Comment{Never contaminate production \texttt{models/ml/}}
+        \EndIf
+    \end{algorithmic}
+\end{algorithm}
+
+\section{MLOps Drift Monitoring, Explainability, and Web Interface}
+\texttt{DriftMonitor} (\texttt{mlops/drift\_monitor.py}) maintains rolling telemetry buffers ($W = 100$ frames for latency and $5W = 500$ detections for confidence/class tracking) against baseline Debre Berhan daylight distributions ($\mu_{\text{lum}} = 128.5$, $\sigma_{\text{lum}} = 32.0$, $\mu_{\text{conf}} = 0.74$, $P_{95,\text{lat}} \le 60.0\,\mathrm{ms}$). Covariate luminance shift is quantified via normalized Z-score deviation:
+\begin{equation}
+    Z_{\text{lum}} = \frac{|\bar{L}_W - \mu_{\text{lum}}|}{\sigma_{\text{lum}}}
+\end{equation}
+while concept drift monitors rolling mean detector confidence $\bar{c}_W < 0.45$ and empirical pothole-vs-crack class ratio divergence against $(\hat{p}_{\text{pothole}} = 0.65, \hat{p}_{\text{crack}} = 0.35)$. Algorithm~\ref{alg:drift_monitor} formalizes the online drift check.
+
+\begin{algorithm}[htbp]
+    \caption{Online Covariate, Concept, and Latency Drift Detection}
+    \label{alg:drift_monitor}
+    \begin{algorithmic}[1]
+        \Require Rolling buffers $(\mathcal{L}_{\text{lat}}, \mathcal{C}_{\text{conf}}, \mathcal{Y}_{\text{cls}}, \mathcal{I}_{\text{lum}})$, baseline $\mathcal{B}$
+        \Ensure \texttt{DriftReport} with status $\in \{\texttt{HEALTHY}, \texttt{WARNING}, \texttt{DRIFT\_DETECTED}\}$
+        \State Compute $P_{50}, P_{95}, P_{99}$ latencies from $\mathcal{L}_{\text{lat}}$
+        \State $Z_{\text{lum}} \gets |\mathrm{mean}(\mathcal{I}_{\text{lum}}) - \mathcal{B}.\mu_{\text{lum}}| / \mathcal{B}.\sigma_{\text{lum}}$
+        \State $\bar{c} \gets \mathrm{mean}(\mathcal{C}_{\text{conf}})$; \quad $\hat{p}_{\text{pot}} \gets \mathrm{count}(\text{pothole}) / |\mathcal{Y}_{\text{cls}}|$
+        \State Accumulate normalized drift score $S_{\text{drift}} \in [0, 1]$ from $Z_{\text{lum}}$, confidence drop, and $P_{95} > 60\,\mathrm{ms}$
+        \State Classify status: \texttt{DRIFT\_DETECTED} if $S_{\text{drift}} \ge 0.6$, \texttt{WARNING} if $S_{\text{drift}} \ge 0.3$, else \texttt{HEALTHY}
+        \State \Return \texttt{DriftReport}
+    \end{algorithmic}
+\end{algorithm}
+
+The web tier (\texttt{web/app.py}) exposes 30+ Flask REST endpoints and clean white operational views (\texttt{/}, \texttt{/studio}, \texttt{/dashboard}, \texttt{/map}, \texttt{/pavement}, \texttt{/forecast}, \texttt{/incidents}, \texttt{/reports}, \texttt{/fleet}, \texttt{/warranty}, \texttt{/settings}). In accordance with UI clarity requirements, every operational table (\texttt{dashboard.html}, \texttt{incidents.html}, \texttt{reports.html}, \texttt{fleet.html}) enforces \textbf{strictly one variable per column} with horizontal scrolling and zero duplicate sub-badges.
+
+\section{Worked Engineering Derivations (Route A2 Case Study)}
+To verify numerical consistency across subsystems, the following worked derivations trace observed Route A2 telemetry:
+\begin{enumerate}
+    \item \textbf{Kinematics & TTC (Hazard \#92):} Observed at $d = 6.1\,\mathrm{m}$ and ego speed $v_{\text{ego}} = 39.2\,\mathrm{km/h} = 10.89\,\mathrm{m/s}$. With $L_{\text{bumper}} = 0.0\,\mathrm{m}$ (camera-referenced), $\TTC = 6.1 / 10.89 = 0.56\,\mathrm{s} < 1.0\,\mathrm{s}$, triggering \texttt{IMMEDIATE\_DANGER}.
+    \item \textbf{3D Cavity Volumetrics (Hazard \#92):} Footprint area $A = 0.70\,\mathrm{m}^2$, estimated maximum depth $D_{\max} = 9.4\,\mathrm{cm}$, yielding paraboloid/ellipsoid cavity volume $V_{\text{Liters}} = 0.5 \times 0.70 \times 0.094 \times 1000 = 32.9\,\mathrm{L}$.
+    \item \textbf{ERA 2026 Mill & 50\,mm Overlay Unit Rate:} Summing Cold Milling (\texttt{ERA-MIL-01}: $420\,\mathrm{ETB/m}^2$), Tack Coat (\texttt{ERA-TC-02}: $66\,\mathrm{ETB/m}^2$ at $0.55\,\mathrm{L/m}^2$), 50\,mm HMA Supply (\texttt{ERA-AC-03}: $0.12\,\mathrm{t/m}^2 \times 14,500 = 1,740\,\mathrm{ETB/m}^2$), and Paving/Compaction (\texttt{ERA-LAY-04}: $450\,\mathrm{ETB/m}^2$) yields the composite rate $\approx 2,676\,\mathrm{ETB/m}^2$.
+\end{enumerate}
+
+% === END chapters/04_design_implementation ===
+
+
+% === BEGIN chapters/05_results_evaluation ===
+\chapter{Results, Evaluation and Discussion}
+
+\section{Dataset Summaries and Empirical Field Audit}
+Before evaluating predictive models, \texttt{MLDatasetBuilder.audit\_genuine\_dataset()} audited the operational SQLite database (\texttt{database/road\_monitoring.db}). Table~\ref{tab:dataset_audit} summarizes the exact verified counts across genuine field records and isolated synthetic benchmark fixtures.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Verified dataset audit summary (\texttt{database/road\_monitoring.db} and benchmark fixtures).}
+    \label{tab:dataset_audit}
+    \small
+    \begin{tabularx}{\textwidth}{p{4.5cm} p{2.8cm} X}
+        \toprule
+        \textbf{Dataset / Audit Dimension} & \textbf{Measured Value} & \textbf{Provenance \& Engineering Note} \\
+        \midrule
+        Raw \texttt{incidents} records & 101 detections & Dashcam Route A2 detections (potholes & cracks) \\
+        Canonical de-duplicated hazards & 67 hazards & Output of Haversine ($\epsilon = 8.0\,\mathrm{m}$) + Bayesian fusion \\
+        \texttt{plate\_readings} (ANPR) & 2,415 reads & Automatic commercial freight classification ($57.1\%$ heavy) \\
+        \texttt{weather\_observations} & 140 daily rows & Open-Meteo ERA5 reanalysis for Debre Berhan ($9.68^\circ\text{N}, 39.53^\circ\text{E}$) \\
+        \texttt{road\_contractors} (DLP) & 36 contracts & FIDIC Clause 11 warranty boundaries \\
+        Genuine survey dates present & 2 dates & \texttt{2026-10-20} and \texttt{2026-11-16} (both dry \textit{Bega} season) \\
+        Wet-season (\textit{Kiremt}) surveys & 0 observations & Production ML status locked to \texttt{DATA\_PENDING} \\
+        Unclamped benchmark samples & 210 samples & \texttt{SYNTHETIC\_BENCHMARK\_TEST\_DATA} (168 tail rows dropped; $0.0\%$ clamped) \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Experimental Settings and Reproducibility Configuration}
+All machine learning benchmarks were executed on the isolated \texttt{SYNTHETIC\_BENCHMARK\_TEST\_DATA} fixture (tagged explicitly in memory, never persisted to disk) using chronological date partitioning ($70\%$ train, $15\%$ validation, $15\%$ held-out test) with \texttt{TEMPORAL\_EMBARGO\_DAYS = 60} and $23$-dimensional standardized mechanism features:
+\begin{itemize}
+    \item \textbf{Ridge Regression (L2):} Regularization $\alpha = 2.0$, \texttt{StandardScaler} fit solely on $\mathcal{D}_{\text{train}}$.
+    \item \textbf{Random Forest Regressor:} $N_{\text{trees}} = 40$, $\text{max\_depth} = 6$, fixed random seed for reproducibility.
+    \item \textbf{HistGradientBoosting Regressor:} $\text{max\_iter} = 50$, $\text{max\_bins} = 255$.
+    \item \textbf{Data-Driven Markov Chain:} 5 discrete PCI condition states with empirical transition matrix $\mathbf{P}$.
+\end{itemize}
+
+\section{Held-Out Benchmark Results and Baseline Comparison}
+Table~\ref{tab:benchmark_30d} reports out-of-sample performance on the held-out chronological test split ($\mathcal{D}_{\text{test}}$, $15\%$) for the 30-day PCI deterioration horizon.
+
+\begin{table}[htbp]
+    \centering
+    \caption{30-day held-out test split benchmark (\texttt{SYNTHETIC\_BENCHMARK\_TEST\_DATA}, 70/15/15 chronological split).}
+    \label{tab:benchmark_30d}
+    \small
+    \begin{tabularx}{\textwidth}{p{4.3cm} p{3.2cm} r r r r}
+        \toprule
+        \textbf{Model Architecture} & \textbf{Configuration} & \textbf{MAE} & \textbf{RMSE} & \textbf{$R^2$} & \textbf{Latency} \\
+        \midrule
+        \textbf{Ridge Regression (L2)} & $\alpha = 2.0$, Standardized & \textbf{0.64} & \textbf{0.87} & \textbf{0.999} & $< 1.0\,\mathrm{ms}$ \\
+        Random Forest Regressor & $N=40$, depth $=6$ & 4.88 & 7.98 & 0.876 & $4.2\,\mathrm{ms}$ \\
+        HistGradientBoosting & iter $=50$, bins $=255$ & 4.62 & 10.72 & 0.777 & $3.5\,\mathrm{ms}$ \\
+        Data-Driven Markov Chain & 5 discrete states & 7.67 & 9.00 & 0.843 & $< 0.5\,\mathrm{ms}$ \\
+        Persistence Baseline & $\hat{y}_{t+30} = y_t$ & 1.37 & 2.17 & 0.991 & $< 0.1\,\mathrm{ms}$ \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\textbf{Interpretation:} Because $\PCI$ changes gradually over 30 days, the naive Persistence Baseline already achieves $R^2 = 0.991$ ($\MAE = 1.37$). Non-linear tree ensembles (Random Forest $\MAE = 4.88$, HistGradientBoosting $\MAE = 4.62$) underperform Persistence on smooth continuous degradation due to axis-aligned step discretization and collinear weather covariates. Conversely, L2-regularized Ridge Regression achieves $\MAE = 0.64$ and $\RMSE = 0.87$, cutting Persistence error by more than $50\%$.
+
+\section{Direct Condition Change ($\Delta\text{PCI}$) Evaluation}
+To remove the dominant autoregressive effect of $\texttt{current\_pci}$, Table~\ref{tab:delta_pci} evaluates direct deterioration magnitude $\Delta\PCI = \PCI_t - \PCI_{t+30}$ against the zero-change Persistence Baseline ($\Delta\hat{\PCI} = 0$).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Direct condition change ($\Delta\PCI$) evaluation on held-out test split.}
+    \label{tab:delta_pci}
+    \small
+    \begin{tabular}{l r r r}
+        \toprule
+        \textbf{Model Architecture} & \textbf{MAE ($\Delta\PCI$)} & \textbf{RMSE ($\Delta\PCI$)} & \textbf{$R^2$ ($\Delta\PCI$)} \\
+        \midrule
+        \textbf{Ridge Regression (L2)} & \textbf{1.02} & \textbf{1.48} & \textbf{0.796} \\
+        HistGradientBoosting Regressor & 1.34 & 2.00 & 0.627 \\
+        Random Forest Regressor & 1.60 & 2.31 & 0.498 \\
+        Naive Persistence ($\Delta\PCI = 0$) & 2.45 & 3.25 & $-0.956$ \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+When predicting condition change directly, all three ML models substantially outperform naive persistence ($R^2 = -0.956$), with Ridge Regression explaining $79.6\%$ of deterioration variance ($\MAE = 1.02\,\PCI$ points).
+
+\section{Spatial Generalization (5-Fold GroupKFold)}
+To test generalization to completely unseen road segments, \texttt{evaluate\_spatial\_generalization()} holds out entire corridor segments across $5$ GroupKFold splits (Table~\ref{tab:spatial_gkf}). Ridge Regression maintains $R^2 = 0.998$ ($\MAE = 0.51$), whereas Random Forest degrades to $R^2 = 0.782$ ($\MAE = 2.26$) and HistGradientBoosting degrades to $R^2 = 0.581$ ($\MAE = 3.97$), confirming that tree ensembles overfit segment-specific condition baselines.
+
+\begin{table}[htbp]
+    \centering
+    \caption{5-fold GroupKFold spatial generalization across unseen road segments.}
+    \label{tab:spatial_gkf}
+    \small
+    \begin{tabular}{l r r}
+        \toprule
+        \textbf{Model Architecture} & \textbf{Spatial Holdout MAE} & \textbf{Spatial Holdout $R^2$} \\
+        \midrule
+        \textbf{Ridge Regression (L2)} & \textbf{0.51} & \textbf{0.998} \\
+        Random Forest Regressor & 2.26 & 0.782 \\
+        HistGradientBoosting Regressor & 3.97 & 0.581 \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Permutation Feature Importance and Conformal Calibration}
+Permutation importance computed on $\mathcal{D}_{\text{val}}$ identifies the dominant physical drivers of deterioration: \texttt{current\_pci} ($0.566$), \texttt{cavity\_total\_volume\_liters} ($0.140$), \texttt{cavity\_pothole\_count} ($0.139$), \texttt{cavity\_avg\_depth\_cm} ($0.086$), \texttt{cavity\_max\_depth\_cm} ($0.063$), \texttt{historical\_pci\_drop\_velocity} ($0.005$), \texttt{moisture\_rain\_60d\_cum\_mm} ($0.001$), and \texttt{traffic\_truck\_vpd} ($0.001$). This confirms that deterioration is state-dependent rather than governed by static rainfall multipliers.
+
+Split Conformal Prediction calibrated on $\mathcal{D}_{\text{val}}$ yields $\hat{q}_{0.95} = 1.83\,\PCI$ points, achieving $\ge 95\%$ empirical coverage on $\mathcal{D}_{\text{test}}$. Across multi-horizon benchmarks, expected uncertainty scales from $\pm 1.8\,\PCI$ (7-day) to $\pm 3.5\,\PCI$ (30-day) and $\pm 5.2\,\PCI$ (60-day).
+
+\section{Fleet De-Duplication and End-to-End Verification}
+\begin{itemize}
+    \item \textbf{Spatial De-Duplication:} Clustering the 101 raw Route A2 detections within $\epsilon = 8.0\,\mathrm{m}$ reduced redundant alerts by $33.7\%$, producing \textbf{67 canonical hazards} (17 Immediate Danger, 26 Warning, 24 Safe).
+    \item \textbf{Automated Verification Suite:} Running the complete unit and integration test suite (\texttt{python -m unittest discover -s tests}) at commit \texttt{5f36e25} verified \textbf{183/183 tests passing} in $41.566\,\mathrm{s}$ (Appendix~D), including 23 ML pipeline audit tests, 20 end-to-end web/API tests, and 100\% single-variable-per-column UI verification across \texttt{/dashboard}, \texttt{/incidents}, \texttt{/reports}, and \texttt{/fleet}.
+\end{itemize}
+
+\section{Error Analysis, Robustness, and Scientific Limitations}
+While the software architecture and benchmark pipeline are fully verified, four physical and empirical limitations are explicitly disclosed:
+\begin{enumerate}
+    \item \textbf{Multi-Season Longitudinal Scarcity (\texttt{DATA\_PENDING}):} Genuine field surveys in SQLite currently cover only 2 dry-season \textit{Bega} dates; empirical \textit{Kiremt} wet-season degradation ratios remain unvalidated in the field.
+    \item \textbf{Absence of In-Situ Soil Moisture Sensors:} Subgrade moisture is proxied via Open-Meteo ERA5 rainfall accumulation and API decay rather than direct TDR probe telemetry.
+    \item \textbf{Traffic Axle-Load Proxy:} ANPR commercial plate counts estimate truck percentage ($57.1\%$) without dynamic Weigh-in-Motion (WIM) Equivalent Single Axle Loads (ESALs).
+    \item \textbf{Monocular Optical Constraints:} Perspective distance and Shape-from-Shading assume locally planar asphalt and daylight contrast; extreme night glare or transverse rutting requires stereo/laser profilometry (\texttt{UNAVAILABLE}).
+\end{enumerate}
+
+% === END chapters/05_results_evaluation ===
+
+
+% === BEGIN chapters/06_conclusion ===
+\chapter{Conclusion and Recommendations}
+
+\section{Summary of Objectives Achieved vs.\ Pending Field Validation}
+This project designed, implemented, and verified **RoadEye™**, an integrated intelligent road monitoring and predictive pavement maintenance system grounded in Ethiopia's Route A2 corridor. Table~\ref{tab:objectives_status} summarizes the achievement status of every project objective, maintaining a strict boundary between verified software/benchmark capabilities and pending empirical field validation.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Summary of project objectives achieved and pending empirical milestones.}
+    \label{tab:objectives_status}
+    \small
+    \begin{tabularx}{\textwidth}{p{1.4cm} p{4.2cm} p{2.8cm} X}
+        \toprule
+        \textbf{Obj.} & \textbf{Objective Area} & \textbf{Status} & \textbf{Verification Evidence} \\
+        \midrule
+        1 & Perception, Distance \& Bilingual ADAS & \textbf{Achieved} & YOLOv8 + ByteTrack + perspective $\TTC$ + Amharic/English alerts verified. \\
+        2 & Automated ANPR Freight Profiling & \textbf{Achieved} & 2,415 plate readings classified ($57.1\%$ heavy freight). \\
+        3 & Monocular 3D Depth \& Volume & \textbf{Achieved} & \texttt{Pothole3DDepthEstimator} computes $D_{\max}$, $A$, $V_{\text{Liters}}$, Tonnes. \\
+        4 & Fleet Spatial De-Duplication & \textbf{Achieved} & 101 raw detections consolidated into 67 canonical hazards ($\epsilon = 8.0\,\mathrm{m}$). \\
+        5 & ASTM PCI, HDM-4 IRI, ERA BoQ & \textbf{Achieved} & 4-tier BoQ, 5-stage Kanban work orders, FIDIC Clause 11 DLP active. \\
+        6 & Leakage-Resistant ML & \textbf{Architecture Verified; Field Pending} & 23 features, 60-day embargo, Ridge $\MAE = 0.64$, conformal $\hat{q}_{0.95}=1.83$; locked in \texttt{DATA\_PENDING} until $\ge 3$ field dates. \\
+        7 & Web Workspace \& Test Suite & \textbf{Achieved} & 183/183 tests pass ($41.566\,\mathrm{s}$); single-variable tables live on \texttt{/incidents}, \texttt{/reports}, \texttt{/fleet}. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\section{Technical and Practical Implications}
+For highway authorities such as the Ethiopian Roads Administration (ERA) and municipal road bureaus, RoadEye™ demonstrates that low-cost vehicle-mounted dashcams can replace hazardous manual visual surveys while producing standardized ASTM D6433 PCI scores, World Bank IRI estimates, and itemized ERA 2026 Bills of Quantities. Spatial de-duplication prevents double-counting in maintenance budgets, and FIDIC Clause 11 DLP tracking enables automated accountability when newly paved corridors fail prematurely under contractor warranty.
+
+From a machine learning engineering perspective, the independent audit and remediation carried out in this project highlight two critical lessons for infrastructure AI:
+\begin{enumerate}
+    \item Regularized linear models (Ridge Regression) can substantially outperform tree ensembles on collinear environmental covariates and unseen spatial corridors.
+    \item Strict provenance guards (\texttt{DATA\_PENDING}), unclamped date-based targets, and temporal embargoes are essential to prevent synthetic test fixtures or lookahead leakage from corrupting real-world civil engineering decisions.
+\end{enumerate}
+
+\section{Responsible AI, Ethics, and Academic Integrity Disclosures}
+In compliance with Section~13 of the institutional project guidelines:
+\begin{itemize}
+    \item \textbf{Decision-Support Framing:} RoadEye™ is an informational engineering decision-support tool and is not presented as an autonomous safety-critical braking controller or a substitute for certified structural geotechnical testing prior to major highway reconstruction.
+    \item \textbf{Privacy & ANPR Governance:} License plate detections are used solely for aggregated commercial freight proportion analytics; public deployments should hash or redact raw plate strings in accordance with local data protection policies.
+    \item \textbf{AI Assistance Disclosure:} Generative AI coding and documentation assistants were utilized during UI refactoring, test scaffolding, and LaTeX formatting; all mathematical formulations, database counts, unit test executions (183/183), and benchmark metrics were independently executed and verified against the live repository.
+\end{itemize}
+
+\section{Limitations and Realistic Future Work}
+To transition RoadEye™ from \texttt{DATA\_PENDING} software verification to full empirical field deployment, the following four-stage roadmap is recommended:
+\begin{enumerate}
+    \item \textbf{Multi-Season Longitudinal Field Campaign:} Execute bi-weekly dashcam passes along Route A2 across consecutive \textit{Bega}, \textit{Belg}, and \textit{Kiremt} seasons ($\ge 4$ distinct survey epochs) using $< 3\,\mathrm{m}$ GNSS receivers and fixed 100\,m stationing markers, then trigger \texttt{POST /api/predictions/retrain}.
+    \item \textbf{Optical Depth Calibration:} Validate monocular $D_{\max}$ and $V_{\text{Liters}}$ estimates against physical depth-gauge ruler measurements across 50+ highland potholes to refine $k_d$ and $\kappa_{\text{risk}}$.
+    \item \textbf{Weigh-in-Motion (WIM) & Profilometry Fusion:} Fuse roadside WIM axle-load spectra (ESALs) and laser rutting profiles where available to eliminate proxy uncertainty.
+    \item \textbf{Edge NPU Deployment:} Quantize YOLOv8 weights (INT8/ONNX via \texttt{mlops/edge\_optimizer.py}) for real-time in-cabin inference on embedded ARM/Jetson dashcam hardware.
+\end{enumerate}
+
+% === END chapters/06_conclusion ===
+
+
+% ==============================================================================
+% REFERENCES & APPENDICES
+% ==============================================================================
+
+% === BEGIN chapters/07_references ===
+\begin{thebibliography}{99}
+\addcontentsline{toc}{chapter}{References}
+
+\bibitem{astm_d6433}
+ASTM International (2020).
+\textit{ASTM D6433-20: Standard Practice for Roads and Parking Lots Pavement Condition Index Surveys}.
+West Conshohocken, PA: ASTM International.
+
+\bibitem{world_bank_hdm4}
+Odoki, J. B., \& Kerali, H. G. R. (2006).
+\textit{Highway Development and Management (HDM-4): Analytical Framework and Model Descriptions} (Vol.\ 4).
+World Road Association (PIARC) and The World Bank.
+
+\bibitem{era_2026}
+Ethiopian Roads Administration (ERA) (2025/2026).
+\textit{Standard Technical Specifications and Schedule of Rates for Asphalt Concrete Pavements and Routine Maintenance}.
+Addis Ababa, Ethiopia: Ethiopian Roads Administration.
+
+\bibitem{fidic_1999}
+FIDIC (1999/2017).
+\textit{Conditions of Contract for Construction for Building and Engineering Works Designed by the Employer (Clause 11: Defects Liability)}.
+Geneva: International Federation of Consulting Engineers.
+
+\bibitem{jocher_yolov8}
+Jocher, G., Chaurasia, A., \& Qiu, J. (2023).
+\textit{Ultralytics YOLOv8: Real-Time Object Detection and Instance Segmentation}.
+GitHub Repository: \url{https://github.com/ultralytics/ultralytics}.
+
+\bibitem{zhang_bytetrack}
+Zhang, Y., Sun, P., Jiang, Y., Yu, D., Weng, F., Yuan, Z., Luo, P., Liu, W., \& Wang, X. (2022).
+ByteTrack: Multi-Object Tracking by Associating Every Detection Box.
+In \textit{Proceedings of the European Conference on Computer Vision (ECCV)}, pp.\ 1--21.
+
+\bibitem{pedregosa_sklearn}
+Pedregosa, F., Varoquaux, G., Gramfort, A., Michel, V., Thirion, B., Grisel, O., Blondel, M., Prettenhofer, P., Weiss, R., Dubourg, V., et al.\ (2011).
+Scikit-learn: Machine Learning in Python.
+\textit{Journal of Machine Learning Research}, 12, 2825--2830.
+
+\bibitem{lei_conformal}
+Lei, J., G'Sell, M., Rinaldo, A., Tibshirani, R. J., \& Wasserman, L. (2018).
+Distribution-Free Predictive Inference for Regression.
+\textit{Journal of the American Statistical Association}, 113(523), 1094--1111.
+
+\bibitem{hersbach_era5}
+Hersbach, H., Bell, B., Berrisford, P., Hirahara, S., Horányi, A., Muñoz-Sabater, J., et al.\ (2020).
+The ERA5 Global Reanalysis.
+\textit{Quarterly Journal of the Royal Meteorological Society}, 146(730), 1999--2049. (Accessed via Open-Meteo Historical Weather API).
+
+\bibitem{grinberg_flask}
+Ronacher, A., \& Pallets Projects (2024).
+\textit{Flask Web Development Framework (v3.0+)}.
+\url{https://flask.palletsprojects.com/}.
+
+\end{thebibliography}
+
+% === END chapters/07_references ===
+
+
+% === BEGIN chapters/08_appendices ===
+\appendix
+
+\chapter{Detailed Requirements Traceability Matrix}
+Table~\ref{tab:req_matrix_app} maps all functional and non-functional requirements to their implementing modules, REST endpoints, and automated test suites.
+
+\begin{longtable}{p{1.5cm} p{3.0cm} p{5.5cm} p{4.2cm}}
+    \caption{Complete requirements traceability matrix.} \label{tab:req_matrix_app} \\
+    \toprule
+    \textbf{ID} & \textbf{Subsystem} & \textbf{Implementation Module / Route} & \textbf{Test Coverage} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{ID} & \textbf{Subsystem} & \textbf{Implementation Module / Route} & \textbf{Test Coverage} \\
+    \midrule
+    \endhead
+    FR-01 & Vision & \texttt{detection/road\_damage\_detector.py}, \texttt{tracker.py} & \texttt{test\_end\_to\_end.py} \\
+    FR-02 & ADAS & \texttt{risk/distance\_estimator.py}, \texttt{ttc\_calculator.py}, \texttt{alerts/} & \texttt{test\_dual\_layer\_risk.py} \\
+    FR-03 & 3D Depth & \texttt{risk/volumetric\_estimator.py} & \texttt{test\_volumetric\_estimator.py} \\
+    FR-04 & Fleet & \texttt{risk/fleet\_crowdsourcing.py}, \texttt{/fleet} & \texttt{test\_fleet\_crowdsourcing.py} \\
+    FR-05 & Pavement & \texttt{risk/pavement\_intelligence.py}, \texttt{/pavement} & \texttt{test\_pavement\_intelligence.py} \\
+    FR-06 & Warranty & \texttt{database/db\_manager.py}, \texttt{/warranty}, \texttt{/reports} & \texttt{test\_contractor\_registry.py} \\
+    FR-07 & ML Engine & \texttt{risk/ml\_deterioration\_predictor.py}, \texttt{/forecast} & \texttt{test\_ml\_prediction\_pipeline.py} \\
+    FR-08 & MLOps & \texttt{mlops/drift\_monitor.py}, \texttt{explainability.py} & \texttt{test\_mlops.py}, \texttt{test\_xai\_fairness.py} \\
+    NFR-01 & Privacy & Edge plate anonymization & \texttt{test\_edge\_privacy.py} \\
+    NFR-02 & UI Clarity & 1-variable-per-column tables across \texttt{/incidents}, \texttt{/reports}, \texttt{/fleet} & \texttt{test\_end\_to\_end.py} \\
+    \bottomrule
+\end{longtable}
+
+\chapter{Complete 23-Feature Mechanism Dictionary}
+Table~\ref{tab:feature_dict_app} lists all 23 physical mechanism features constructed by \texttt{MechanismFeatureExtractor.construct\_mechanism\_feature\_vector()} in \texttt{risk/mechanism\_features.py}.
+
+\begin{longtable}{p{0.8cm} p{4.6cm} p{2.2cm} p{2.6cm} p{4.0cm}}
+    \caption{23-feature physical mechanism vector schema and provenance.} \label{tab:feature_dict_app} \\
+    \toprule
+    \textbf{Idx} & \textbf{Feature Identifier} & \textbf{Unit} & \textbf{Provenance} & \textbf{Missing Strategy} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Idx} & \textbf{Feature Identifier} & \textbf{Unit} & \textbf{Provenance} & \textbf{Missing Strategy} \\
+    \midrule
+    \endhead
+    0 & \texttt{current\_pci} & Index (0--100) & \texttt{DERIVED\_FORMULA} & Required baseline anchor \\
+    1 & \texttt{moisture\_rain\_daily\_mm} & mm/day & \texttt{WEATHER\_REANALYSIS} & Nearest station backfill \\
+    2 & \texttt{moisture\_rain\_7d\_cum\_mm} & mm & \texttt{WEATHER\_REANALYSIS} & Sum over available days \\
+    3 & \texttt{moisture\_rain\_30d\_cum\_mm} & mm & \texttt{WEATHER\_REANALYSIS} & Sum over available days \\
+    4 & \texttt{moisture\_rain\_60d\_cum\_mm} & mm & \texttt{WEATHER\_REANALYSIS} & Sum over available days \\
+    5 & \texttt{moisture\_rainy\_days\_30d} & Days & \texttt{WEATHER\_REANALYSIS} & Count $\ge 1.0\,\mathrm{mm}$ \\
+    6 & \texttt{moisture\_consecutive\_wet\_days} & Days & \texttt{WEATHER\_REANALYSIS} & Reset on dry day \\
+    7 & \texttt{traffic\_total\_vpd} & veh/day & \texttt{TRAFFIC\_PROXY} & Corridor baseline 8,500 \\
+    8 & \texttt{traffic\_truck\_vpd} & trucks/day & \texttt{TRAFFIC\_PROXY} & Baseline ratio $24\%$ \\
+    9 & \texttt{traffic\_truck\_ratio\_pct} & \% & \texttt{TRAFFIC\_PROXY} & Default $24.0\%$ \\
+    10 & \texttt{fatigue\_crack\_count} & Count & \texttt{CAMERA\_DETECTED} & $0$ if unobserved \\
+    11 & \texttt{fatigue\_crack\_density\_m\_m2} & $\mathrm{m/m}^2$ & \texttt{DERIVED\_FORMULA} & $0.0$ if unobserved \\
+    12 & \texttt{cavity\_pothole\_count} & Count & \texttt{CAMERA\_DETECTED} & $0$ if unobserved \\
+    13 & \texttt{cavity\_avg\_depth\_cm} & cm & \texttt{ESTIMATED\_SFS} & $0.0$ if count $=0$ \\
+    14 & \texttt{cavity\_max\_depth\_cm} & cm & \texttt{ESTIMATED\_SFS} & $0.0$ if count $=0$ \\
+    15 & \texttt{cavity\_total\_volume\_liters} & Liters & \texttt{ESTIMATED\_SFS} & $0.0$ if count $=0$ \\
+    16 & \texttt{historical\_pci\_drop\_velocity} & $\Delta\PCI/30\mathrm{d}$ & \texttt{DERIVED\_FORMULA} & Prior $-2.5$ on 1st pass \\
+    17 & \texttt{temperature\_c} & $^\circ\mathrm{C}$ & \texttt{WEATHER\_REANALYSIS} & Highland baseline $16.5^\circ\mathrm{C}$ \\
+    18 & \texttt{relative\_humidity\_pct} & \% & \texttt{WEATHER\_REANALYSIS} & Seasonal median $65.0\%$ \\
+    19 & \texttt{antecedent\_precip\_index} & mm & \texttt{DERIVED\_FORMULA} & Recursive 30d decay ($k=0.88$) \\
+    20 & \texttt{traffic\_exposure\_30d\_kveh} & $10^3$ veh & \texttt{DERIVED\_FORMULA} & $30 \times \text{vpd}/1000$ \\
+    21 & \texttt{drainage\_risk\_score} & 0.0--1.0 & \texttt{MISSING} / Survey & Neutral prior $0.50$ + flag \\
+    22 & \texttt{water\_accumulation\_risk} & 0.0--1.0 & \texttt{DERIVED\_FORMULA} & Hydrological ponding index \\
+    \bottomrule
+\end{longtable}
+
+\chapter{Model Card: Pavement Deterioration Predictor}
+\begin{table}[htbp]
+    \centering
+    \caption{Model Card for \texttt{RoadEye-Ridge-L2-Deterioration-v1}.}
+    \small
+    \begin{tabularx}{\textwidth}{p{4.2cm} X}
+        \toprule
+        \textbf{Model Card Field} & \textbf{Specification} \\
+        \midrule
+        Model Name & \texttt{RoadEye-Ridge-L2-Deterioration-v1} (with RF & HGB comparators) \\
+        Production Status & \texttt{DATA\_PENDING} (Awaiting $\ge 3$ multi-season field epochs) \\
+        Input Dimensions & 23 standardized physical mechanism features (\texttt{n\_features\_in\_ == 23}) \\
+        Outputs & Point forecast $\hat{\PCI}_{t+H}$ ($H \in \{7, 30, 60\}$d) and $95\%$ Conformal Interval $[\hat{y} - \hat{q}_{0.95}, \hat{y} + \hat{q}_{0.95}]$ \\
+        Benchmark Performance (30d) & MAE $0.64$, RMSE $0.87$, $R^2 = 0.999$; $\Delta\PCI$ $R^2 = 0.796$; GroupKFold $R^2 = 0.998$ \\
+        Ethical & Safety Guard & Never persists synthetic weights to \texttt{models/ml/*.joblib}; displays warning banner in UI. \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+\chapter{Automated Test Suite Verification Summary}
+Full execution command: \texttt{python -m unittest discover -s tests} (at commit \texttt{5f36e25}).
+Result: \textbf{Ran 183 tests in 41.566s --- OK (0 failures, 0 errors)}.
+Included test modules:
+\begin{itemize}
+    \item \texttt{test\_ml\_prediction\_pipeline.py} (23 ML audit tests), \texttt{test\_end\_to\_end.py} (20 Flask & workflow tests), \texttt{test\_mechanism\_prediction\_pipeline.py}, \texttt{test\_predictive\_deterioration.py}, \texttt{test\_predictive\_system\_pipeline.py}, \texttt{test\_pavement\_intelligence.py}, \texttt{test\_volumetric\_estimator.py}, \texttt{test\_fleet\_crowdsourcing.py}, \texttt{test\_dual\_layer\_risk.py}, \texttt{test\_contractor\_registry.py}, \texttt{test\_gis\_corridors.py}, \texttt{test\_patrol\_simulator.py}, \texttt{test\_mlops.py}, \texttt{test\_xai\_fairness.py}, \texttt{test\_edge\_privacy.py}.
+\end{itemize}
+
+\chapter{Deployment Instructions and Repository Manifest}
+\begin{enumerate}
+    \item \textbf{Environment Setup:} Install Python 3.11+ and dependencies via \texttt{pip install -r requirements.txt}.
+    \item \textbf{Verification:} Execute \texttt{python -m unittest discover -s tests} to verify all 183 tests pass cleanly.
+    \item \textbf{Launch Web Application:} Run \texttt{python run\_web.py} and navigate to \texttt{http://127.0.0.1:8080/}.
+    \item \textbf{Container Deployment:} Production WSGI serving is configured via \texttt{Dockerfile}, \texttt{docker-compose.yml}, \texttt{Procfile}, and \texttt{railway.toml}.
+\end{enumerate}
+
+\chapter{RESTful API Endpoint Specification}
+Table~\ref{tab:api_endpoints} documents the primary page routes and JSON REST endpoints exposed by \texttt{web/app.py}.
+
+\begin{longtable}{p{1.6cm} p{5.2cm} p{7.4cm}}
+    \caption{Primary Flask web routes and REST API endpoints.} \label{tab:api_endpoints} \\
+    \toprule
+    \textbf{Method} & \textbf{Route / Endpoint} & \textbf{Purpose} \\
+    \midrule
+    \endfirsthead
+    \toprule
+    \textbf{Method} & \textbf{Route / Endpoint} & \textbf{Purpose} \\
+    \midrule
+    \endhead
+    GET & \texttt{/}, \texttt{/dashboard}, \texttt{/studio} & Landing page, executive dashboard, and AI video studio \\
+    GET & \texttt{/incidents}, \texttt{/reports}, \texttt{/fleet} & Single-variable defect ledger, Kanban/table work orders, fleet fusion \\
+    GET & \texttt{/map}, \texttt{/pavement}, \texttt{/forecast} & Live GIS patrol map, ASTM PCI/ERA BoQ, ML forecast simulator \\
+    GET & \texttt{/warranty}, \texttt{/settings} & FIDIC Clause 11 contractor DLP registry and municipal unit rates \\
+    GET & \texttt{/api/predictions/summary} & Active ML model metadata, \texttt{DATA\_PENDING} status, benchmark metrics \\
+    GET & \texttt{/api/predictions/segments} & Per-segment 7d/30d/60d PCI forecasts with $95\%$ conformal bounds \\
+    POST & \texttt{/api/predictions/retrain} & Trigger genuine-mode model retraining after new field surveys \\
+    GET & \texttt{/api/pavement/assessment} & Segment-level ASTM PCI, HDM-4 IRI, and ERA 2026 BoQ schedules \\
+    GET & \texttt{/api/fleet/deduplicated} & Haversine-clustered canonical hazards and Bayesian fusion stats \\
+    \bottomrule
+\end{longtable}
+
+% === END chapters/08_appendices ===
+
+
+\end{document}
