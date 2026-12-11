@@ -1,0 +1,60 @@
+\chapter{Literature and Related Work}
+
+\section{Theoretical and Domain Background}
+
+\subsection{Standardized Pavement Condition Assessment (ASTM D6433 and HDM-4 IRI)}
+Quantifying roadway surface health requires standardized, reproducible engineering indices. Two international metrics dominate highway asset management:
+\begin{enumerate}
+    \item \textbf{Pavement Condition Index (ASTM D6433-20):} Developed by the U.S.\ Army Corps of Engineers and standardized by ASTM International, PCI rates pavement structural integrity on a scale from $0$ (failed) to $100$ (newly paved). Each distress type (e.g., potholes, alligator fatigue cracking), severity level (Low, Medium, High), and spatial density contributes a \textit{Deduct Value} (DV). Because multiple distresses interact non-linearly, the Total Deduct Value (TDV) is attenuated into a \textit{Corrected Deduct Value} (CDV) as a function of $q$, the number of individual deduct values exceeding $5.0$, yielding $\PCI = \max(0, 100 - \CDV)$.
+    \item \textbf{International Roughness Index (World Bank HDM-4):} Expressed in meters of cumulative suspension vertical displacement per kilometer ($\mathrm{m/km}$), IRI characterizes ride quality and vehicle operating cost (VOC). Newly paved highways exhibit $\IRI \approx 1.5\text{--}2.0\,\mathrm{m/km}$, whereas distressed highways exceeding $\IRI \ge 4.0\,\mathrm{m/km}$ trigger elevated dynamic axle impact forces and fuel consumption.
+\end{enumerate}
+
+\subsection{Monocular Perspective Geometry and Shape-from-Shading}
+While LiDAR and stereo rigs provide direct 3D point clouds, their cost prohibits fleet-wide deployment on municipal and commercial vehicles. Monocular computer vision estimates ground distance $d$ using pinhole perspective geometry under a planar road assumption: given camera mounting height $H_c$, downward pitch angle $\theta_{\text{tilt}}$, focal length $f_y$ in pixels, and bounding-box bottom row $y_{\text{bot}}$, the depression angle below the horizontal is $\phi = \theta_{\text{tilt}} + \arctan((y_{\text{bot}} - c_y)/f_y)$, yielding $d = H_c / \tan(\phi)$. Subsequently, Shape-from-Shading (SfS) and optical shadow-contrast cues relate cavity aperture geometry and interior luminance attenuation to estimated cavity depth $D_{\max}$ and paraboloid/ellipsoid volume.
+
+\subsection{Ethiopian Roads Administration (ERA) Costing and FIDIC Warranties}
+Under ERA 2025/2026 technical specifications, highway rehabilitation interventions are stratified by structural severity: Routine Preservation, Localized Patch \& Seal, Cold Planar Milling ($50\,\mathrm{mm}$) with Tack Coat (K1-60) and HMA Concrete Overlay, and Full-Depth Reconstruction. Furthermore, newly constructed or rehabilitated corridors are governed by international \textbf{FIDIC Clause 11} Defect Liability Period (DLP) contracts, holding contractors financially liable for premature defects appearing within the warranty window.
+
+\section{Computer Vision for Road Distress Detection and ANPR}
+Deep convolutional one-stage detectors—specifically the \textbf{YOLO (You Only Look Once)} family (YOLOv8)—have become the de facto standard for real-time pavement distress detection due to their single-pass inference speed ($<30\,\mathrm{ms/frame}$ on modern GPUs) and strong multi-scale feature pyramid representations (PANet/FPN). When combined with \textbf{ByteTrack} multi-object tracking, which associates both high- and low-confidence bounding boxes across consecutive video frames using Kalman filtering and Intersection-over-Union (IoU) matching, systems eliminate transient frame-by-frame flicker and maintain persistent defect IDs.
+
+Concurrently, \textbf{Automated Number Plate Recognition (ANPR)} pipelines couple a secondary YOLO plate detector with Optical Character Recognition (OCR) to extract vehicle registration prefixes. In Ethiopia, regional and commercial plate prefixes (such as code \texttt{3-} commercial freight and \texttt{4-} federal/heavy transport) enable automated estimation of heavy-truck traffic proportions directly from dashcam video without manual roadside traffic counters.
+
+\section{Multi-Vehicle Spatial Crowdsourcing and Sensor Fusion}
+When multiple patrol vehicles traverse the same road corridor, GPS receiver jitter ($\pm 3\text{--}5\,\mathrm{m}$) and varying camera viewing angles produce duplicate detections of identical physical potholes. Spatial de-duplication solves this by:
+\begin{itemize}
+    \item \textbf{Geodesic Clustering:} Grouping detections within a great-circle Haversine radius threshold $\epsilon$ (e.g., $\epsilon = 8.0\,\text{m}$).
+    \item \textbf{Confidence-Weighted Centroid Smoothing:} Refining GPS coordinates by weighting each sighting by its detector confidence $w_i = c_i$.
+    \item \textbf{Bayesian Probability Fusion:} Assuming conditional independence across distinct vehicle passes $O_1, \dots, O_k$, the joint probability that a physical defect exists is $P(D \mid O_1,\dots,O_k) = 1 - \prod_{i=1}^k (1 - P_i)$, exponentially suppressing isolated false positives (e.g., shadows or oil stains) while reinforcing true hazards corroborated by multiple vehicles.
+\end{itemize}
+
+\section{Pavement Deterioration Modeling and Uncertainty Quantification}
+Pavement deterioration modeling spans three paradigms:
+\begin{enumerate}
+    \item \textbf{Stochastic Markov Chains:} Discretize pavement condition into states (e.g., Intact $\rightarrow$ Cracking $\rightarrow$ Shallow Pothole $\rightarrow$ Deep Pothole $\rightarrow$ Collapse) with transition probabilities $P_{ij}$. While interpretable, static Markov chains struggle to incorporate continuous multi-dimensional weather and traffic covariates without state-space explosion.
+    \item \textbf{Mechanism-Based Machine Learning:} Supervised regressors—including L2-regularized Ridge Regression, Random Forests, and Histogram-Based Gradient Boosting—learn continuous deterioration trajectories from physical mechanism features (moisture ingress, Antecedent Precipitation Index, crack density, cavity volume, and freight loading). Regularized linear models are particularly valued when training samples are scarce or collinear, as tree ensembles can overfit segment-specific baseline thresholds.
+    \item \textbf{Split Conformal Prediction:} Rather than relying on parametric Gaussian assumptions or heuristic ensemble variance, Split Conformal Prediction calibrates a distribution-free quantile $\hat{q}_{1-\alpha}$ on held-out validation absolute residuals $|y_i - \hat{y}_i|$, providing finite-sample coverage guarantees ($\approx 95\%$) for future PCI forecasts.
+\end{enumerate}
+
+\section{Critical Comparison of Related Work and Research Gaps}
+Table~\ref{tab:lit_comparison} synthesizes representative approaches in automated road monitoring and highlights the specific engineering and methodological gaps addressed by RoadEye™.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Critical comparison of existing road monitoring approaches versus RoadEye™.}
+    \label{tab:lit_comparison}
+    \small
+    \begin{tabularx}{\textwidth}{p{3.0cm} p{2.4cm} p{2.5cm} p{2.5cm} X}
+        \toprule
+        \textbf{System / Paradigm} & \textbf{Perception} & \textbf{3D / Costing} & \textbf{ML & Leakage Control} & \textbf{Identified Gap} \\
+        \midrule
+        2D YOLO Pothole Detectors & 2D bounding boxes & None & None & No 3D depth, no TTC safety, no PCI/BoQ integration. \\
+        LiDAR / Laser Profilometers & High-precision 3D point clouds & Direct rutting & Offline statistical & Prohibitive hardware cost (\$50k--\$200k) for developing corridors. \\
+        Static Markov HDM-4 Tools & Manual visual survey & Manual BoQ lookup & Fixed climate multipliers & Slow manual input; rigid seasonal multipliers ignore state dependence. \\
+        Smartphone Accelerometer Apps & Z-axis vibration spikes & Roughness proxy & Crowdsourced clustering & Cannot measure crack density, cavity volume, or forward TTC. \\
+        \textbf{RoadEye™ (This Work)} & \textbf{YOLOv8 + ByteTrack + ANPR} & \textbf{Monocular SfS + ASTM PCI + ERA 2026 BoQ} & \textbf{23-feature ML + Conformal + Embargo} & \textbf{Addresses end-to-end pipeline with strict \texttt{DATA\_PENDING} guard.} \\
+        \bottomrule
+    \end{tabularx}
+\end{table}
+
+In summary, existing literature rarely unifies low-cost monocular 3D distress estimation, bilingual ADAS safety, Bayesian fleet de-duplication, standardized ERA BoQ/FIDIC contract management, and leakage-resistant ML forecasting under strict data provenance governance. RoadEye™ is specifically architected to close these gaps.
