@@ -4,47 +4,63 @@
 {% block page_title %}RoadEye™ AI Assistant{% endblock %}
 
 {% block content %}
-<div class="container py-3" style="max-width: 920px;">
+<div class="container py-3" style="max-width: 880px;">
     <div class="card shadow-sm border" style="background: #FFFFFF; border-color: #CBD5E1 !important; border-radius: 14px; overflow: hidden;">
-        <!-- Clean Header -->
+        <!-- Header -->
         <div class="card-header bg-white d-flex justify-content-between align-items-center py-3 px-4" style="border-bottom: 1px solid #E2E8F0;">
             <div class="d-flex align-items-center gap-2">
                 <div class="d-flex align-items-center justify-content-center rounded-circle bg-primary bg-opacity-10 text-primary" style="width: 38px; height: 38px;">
-                    <i class="bi bi-robot fs-5"></i>
+                    <i class="bi bi-chat-dots fs-5"></i>
                 </div>
                 <div>
                     <h5 class="mb-0 fw-bold text-dark">RoadEye™ Assistant</h5>
-                    <small class="text-muted">Ask about road hazards, repair budgets, traffic, or forecasts in English or Amharic</small>
+                    <small class="text-muted">Ask anything about road conditions, repair costs, or traffic</small>
                 </div>
             </div>
-            <button type="button" id="clearChatBtn" class="btn btn-sm btn-outline-secondary" title="Clear conversation">
+            <button type="button" id="clearChatBtn" class="btn btn-sm btn-outline-secondary">
                 <i class="bi bi-arrow-counterclockwise me-1"></i>New Chat
             </button>
         </div>
 
-        <!-- Chat Messages -->
-        <div id="ragChatMessages" class="p-4" style="height: 490px; overflow-y: auto; background: #F8FAFC;">
-            <div class="p-3 rounded-3 bg-white border mb-3" style="border-color: #E2E8F0 !important; max-width: 85%;">
-                <div class="fw-semibold text-dark mb-1">Hello! How can I help you today?</div>
-                <div class="text-muted small">
-                    I can answer questions using your live road survey data — including detected potholes, repair costs, heavy truck traffic, contractor warranties, and forecast status.
+        <!-- Chat Area -->
+        <div id="ragChatMessages" class="p-4" style="height: 500px; overflow-y: auto; background: #F8FAFC;">
+            <!-- Interactive Welcome Card -->
+            <div class="p-4 rounded-3 bg-white border mb-3 shadow-sm" style="border-color: #E2E8F0 !important;">
+                <h6 class="fw-bold text-dark mb-2">What would you like to check?</h6>
+                <p class="text-muted small mb-3">Choose a topic below or type your own question in English or Amharic:</p>
+                <div class="row g-2">
+                    <div class="col-sm-6">
+                        <button type="button" class="btn btn-light border w-100 text-start p-2 rounded-3 quick-q" data-q="How many unique hazards are left after removing duplicates?">
+                            <div class="fw-semibold text-dark small"><i class="bi bi-exclamation-triangle text-danger me-1"></i>Road Hazards</div>
+                            <div class="text-muted" style="font-size: 0.78rem;">Check potholes, depth &amp; urgent alerts</div>
+                        </button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button type="button" class="btn btn-light border w-100 text-start p-2 rounded-3 quick-q" data-q="Which road section needs urgent repair and what is the cost?">
+                            <div class="fw-semibold text-dark small"><i class="bi bi-cash-stack text-success me-1"></i>Repair Budget</div>
+                            <div class="text-muted" style="font-size: 0.78rem;">See worst road block &amp; total cost</div>
+                        </button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button type="button" class="btn btn-light border w-100 text-start p-2 rounded-3 quick-q" data-q="How much of the traffic is heavy trucks?">
+                            <div class="fw-semibold text-dark small"><i class="bi bi-truck text-primary me-1"></i>Heavy Truck Traffic</div>
+                            <div class="text-muted" style="font-size: 0.78rem;">View commercial vehicle share</div>
+                        </button>
+                    </div>
+                    <div class="col-sm-6">
+                        <button type="button" class="btn btn-light border w-100 text-start p-2 rounded-3 quick-q" data-q="ስንት ጉድጓድ ተገኘ እና የBoQ ዋጋ ስንት ነው?">
+                            <div class="fw-semibold text-dark small"><i class="bi bi-translate text-info me-1"></i>በአማርኛ ይጠይቁ</div>
+                            <div class="text-muted" style="font-size: 0.78rem;">ስለ ጉድጓዶች እና የጥገና በጀት ይጠይቁ</div>
+                        </button>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <!-- Quick Starter Prompts -->
-        <div id="starterPrompts" class="px-4 py-2 bg-white border-top d-flex flex-wrap gap-2" style="border-color: #E2E8F0 !important;">
-            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill quick-q" data-q="How many hazards remain after de-duplication?">De-duplicated Hazards</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill quick-q" data-q="Which road block needs urgent repair and what is the cost?">Urgent Repair &amp; Cost</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill quick-q" data-q="What percentage of traffic is heavy freight?">Heavy Truck Traffic %</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill quick-q" data-q="Why is the predictive ML model waiting for more survey dates?">Forecast Status</button>
-            <button type="button" class="btn btn-sm btn-outline-secondary rounded-pill quick-q" data-q="ስንት ጉድጓድ ተገኘ እና የBoQ ዋጋ ስንት ነው?">በአማርኛ ጠይቅ (ጉድጓድ &amp; ዋጋ)</button>
-        </div>
-
-        <!-- Input Bar -->
+        <!-- Input Form -->
         <div class="card-footer bg-white p-3 px-4" style="border-top: 1px solid #E2E8F0;">
             <form id="ragAskForm" class="d-flex gap-2">
-                <input type="text" id="ragQueryInput" class="form-control form-control-lg fs-6" placeholder="Type your question in English or Amharic..." autocomplete="off" required>
+                <input type="text" id="ragQueryInput" class="form-control form-control-lg fs-6" placeholder="Ask a question in English or Amharic..." autocomplete="off" required>
                 <button type="submit" id="ragSubmitBtn" class="btn btn-primary px-4 fw-semibold">
                     <i class="bi bi-send me-1"></i>Send
                 </button>
@@ -62,6 +78,7 @@
     const chatBox = document.getElementById('ragChatMessages');
     const submitBtn = document.getElementById('ragSubmitBtn');
     const clearBtn = document.getElementById('clearChatBtn');
+    const initialWelcomeHtml = chatBox.innerHTML;
 
     function escapeHtml(str) {
         return String(str)
@@ -79,10 +96,19 @@
             .replace(/\n/g, '<br>');
     }
 
+    function bindQuickButtons(root) {
+        root.querySelectorAll('.quick-q').forEach(btn => {
+            btn.addEventListener('click', function() {
+                askQuestion(this.getAttribute('data-q'));
+            });
+        });
+    }
+    bindQuickButtons(chatBox);
+
     function appendUserMessage(text) {
         const wrap = document.createElement('div');
         wrap.className = 'p-3 rounded-3 mb-3 ms-auto bg-primary text-white shadow-sm';
-        wrap.style.maxWidth = '80%';
+        wrap.style.maxWidth = '78%';
         wrap.innerHTML = escapeHtml(text);
         chatBox.appendChild(wrap);
         chatBox.scrollTop = chatBox.scrollHeight;
@@ -90,48 +116,79 @@
 
     function appendTyping() {
         const el = document.createElement('div');
-        el.id = 'ragTypingBubble';
         el.className = 'p-3 rounded-3 mb-3 bg-white border text-muted small';
-        el.style.maxWidth = '180px';
-        el.innerHTML = '<span class="spinner-border spinner-border-sm me-2 text-primary"></span>Thinking...';
+        el.style.maxWidth = '160px';
+        el.innerHTML = '<span class="spinner-border spinner-border-sm me-2 text-primary"></span>Checking...';
         chatBox.appendChild(el);
         chatBox.scrollTop = chatBox.scrollHeight;
         return el;
     }
 
-    function appendAssistantMessage(data) {
+    function streamAssistantMessage(data) {
         const wrap = document.createElement('div');
         wrap.className = 'p-3 rounded-3 mb-3 bg-white border text-dark shadow-sm';
         wrap.style.maxWidth = '88%';
         wrap.style.borderColor = '#E2E8F0';
 
-        let html = `<div>${formatMarkdownSimple(data.answer)}</div>`;
-
-        if (Array.isArray(data.actions) && data.actions.length > 0) {
-            html += '<div class="d-flex flex-wrap gap-2 mt-3 pt-2 border-top">';
-            data.actions.forEach(a => {
-                html += `<a href="${escapeHtml(a.url)}" class="btn btn-sm btn-outline-primary rounded-pill">${escapeHtml(a.label)} <i class="bi bi-arrow-right ms-1"></i></a>`;
+        // Visual KPI pills at top if available
+        let pillsHtml = '';
+        if (Array.isArray(data.highlights) && data.highlights.length > 0) {
+            pillsHtml = '<div class="d-flex flex-wrap gap-2 mb-2 pb-2 border-bottom">';
+            data.highlights.forEach(h => {
+                pillsHtml += `<div class="px-2 py-1 rounded bg-light border small"><span class="text-muted">${escapeHtml(h.label)}:</span> <strong class="text-dark">${escapeHtml(h.value)}</strong></div>`;
             });
-            html += '</div>';
+            pillsHtml += '</div>';
         }
 
-        if (Array.isArray(data.suggested_questions) && data.suggested_questions.length > 0) {
-            html += '<div class="mt-3 pt-2 border-top"><div class="text-muted small mb-1">Follow-up questions:</div><div class="d-flex flex-wrap gap-1">';
-            data.suggested_questions.slice(0, 3).forEach(q => {
-                html += `<button type="button" class="btn btn-sm btn-light border rounded-pill followup-q">${escapeHtml(q)}</button>`;
-            });
-            html += '</div></div>';
-        }
-
-        wrap.innerHTML = html;
+        const textContainer = document.createElement('div');
+        const footerContainer = document.createElement('div');
+        wrap.innerHTML = pillsHtml;
+        wrap.appendChild(textContainer);
+        wrap.appendChild(footerContainer);
         chatBox.appendChild(wrap);
-        chatBox.scrollTop = chatBox.scrollHeight;
 
-        wrap.querySelectorAll('.followup-q').forEach(btn => {
-            btn.addEventListener('click', function() {
-                askQuestion(this.textContent);
+        // Smooth word-by-word streaming
+        const words = String(data.answer || '').split(/(\s+)/);
+        let idx = 0;
+        let current = '';
+
+        function renderFooter() {
+            let fHtml = '';
+            if (Array.isArray(data.actions) && data.actions.length > 0) {
+                fHtml += '<div class="d-flex flex-wrap gap-2 mt-3 pt-2 border-top">';
+                data.actions.forEach(a => {
+                    fHtml += `<a href="${escapeHtml(a.url)}" class="btn btn-sm btn-outline-primary rounded-pill">${escapeHtml(a.label)} <i class="bi bi-arrow-right ms-1"></i></a>`;
+                });
+                fHtml += '</div>';
+            }
+            if (Array.isArray(data.suggested_questions) && data.suggested_questions.length > 0) {
+                fHtml += '<div class="mt-2 pt-2 border-top"><div class="text-muted small mb-1">Try asking next:</div><div class="d-flex flex-wrap gap-1">';
+                data.suggested_questions.slice(0, 3).forEach(q => {
+                    fHtml += `<button type="button" class="btn btn-sm btn-light border rounded-pill followup-q">${escapeHtml(q)}</button>`;
+                });
+                fHtml += '</div></div>';
+            }
+            footerContainer.innerHTML = fHtml;
+            footerContainer.querySelectorAll('.followup-q').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    askQuestion(this.textContent);
+                });
             });
-        });
+            chatBox.scrollTop = chatBox.scrollHeight;
+        }
+
+        const timer = setInterval(() => {
+            const step = 3;
+            for (let k = 0; k < step && idx < words.length; k++, idx++) {
+                current += words[idx];
+            }
+            textContainer.innerHTML = formatMarkdownSimple(current);
+            chatBox.scrollTop = chatBox.scrollHeight;
+            if (idx >= words.length) {
+                clearInterval(timer);
+                renderFooter();
+            }
+        }, 18);
     }
 
     async function askQuestion(query) {
@@ -150,13 +207,13 @@
             const data = await resp.json();
             typing.remove();
             if (data.success) {
-                appendAssistantMessage(data);
+                streamAssistantMessage(data);
             } else {
-                appendAssistantMessage({ answer: data.error || 'Could not process your request.' });
+                streamAssistantMessage({ answer: data.error || 'Could not process your request.' });
             }
         } catch (err) {
             typing.remove();
-            appendAssistantMessage({ answer: 'Network error while reaching the assistant.' });
+            streamAssistantMessage({ answer: 'Network error while reaching the assistant.' });
         } finally {
             submitBtn.disabled = false;
             input.focus();
@@ -168,20 +225,9 @@
         askQuestion(input.value);
     });
 
-    document.querySelectorAll('.quick-q').forEach(btn => {
-        btn.addEventListener('click', function() {
-            askQuestion(this.getAttribute('data-q'));
-        });
-    });
-
     clearBtn.addEventListener('click', function() {
-        chatBox.innerHTML = `
-            <div class="p-3 rounded-3 bg-white border mb-3" style="border-color: #E2E8F0 !important; max-width: 85%;">
-                <div class="fw-semibold text-dark mb-1">Hello! How can I help you today?</div>
-                <div class="text-muted small">
-                    I can answer questions using your live road survey data — including detected potholes, repair costs, heavy truck traffic, contractor warranties, and forecast status.
-                </div>
-            </div>`;
+        chatBox.innerHTML = initialWelcomeHtml;
+        bindQuickButtons(chatBox);
     });
 })();
 </script>

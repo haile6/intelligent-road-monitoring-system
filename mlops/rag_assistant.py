@@ -147,7 +147,7 @@ class RoadEyeRAGAssistant:
         intents: List[str] = []
         if any(k in q for k in ["pothole", "crack", "hazard", "incident", "depth", "dmax", "volume", "danger", "ttc", "ጉድጓድ", "ስንጥቅ", "አደጋ"]):
             intents.append("hazards")
-        if any(k in q for k in ["dedup", "de-dup", "cluster", "fleet", "bayesian", "canonical", "67", "101", "መኪኖች", "ቅኝት"]):
+        if any(k in q for k in ["dedup", "de-dup", "cluster", "fleet", "bayesian", "canonical", "unique", "duplicate", "duplicates", "67", "101", "መኪኖች", "ቅኝት", "የተለዩ"]):
             intents.append("fleet")
         if any(k in q for k in ["pci", "iri", "boq", "cost", "budget", "etb", "usd", "block", "kp", "era", "mill", "overlay", "ዋጋ", "በጀት"]):
             intents.append("pavement")
@@ -268,86 +268,101 @@ class RoadEyeRAGAssistant:
 
         sources: List[str] = ["database/road_monitoring.db"]
         sections: List[str] = []
+        highlights: List[Dict[str, str]] = []
 
         if "hazards" in intents or "overview" in intents:
-            sources.append("database/road_monitoring.db (incidents)")
+            raw_cnt = facts.get("raw_incidents_count", 0)
+            urgent_cnt = facts.get("immediate_danger_count", 0)
+            max_d = facts.get("max_depth_cm", 0)
+            vol = facts.get("total_volume_liters", 0)
+            highlights.append({"label": "Urgent Hazards" if not is_amharic else "አስቸኳይ አደጋዎች", "value": str(urgent_cnt)})
+            highlights.append({"label": "Max Depth" if not is_amharic else "ከፍተኛ ጥልቀት", "value": f"{max_d} cm"})
             if is_amharic:
                 sections.append(
-                    f"• **የመንገድ ጉዳት መረጃ (Incidents):** በዳታቤዝ ውስጥ **{facts.get('raw_incidents_count', 0)}** ጥሬ ክስተቶች ተመዝግበዋል "
-                    f"({facts.get('potholes_count', 0)} ጉድጓዶች፣ {facts.get('cracks_count', 0)} ስንጥቆች)። "
-                    f"ከነዚህም **{facts.get('immediate_danger_count', 0)}** አስቸኳይ አደጋ (Immediate Danger) ናቸው። "
-                    f"ከፍተኛው የጉድጓድ ጥልቀት **{facts.get('max_depth_cm', 0)} cm** ሲሆን አጠቃላይ የጉድጓድ መጠን **{facts.get('total_volume_liters', 0)} Liters** ነው።"
+                    f"በመንገዱ ላይ በአጠቃላይ **{raw_cnt}** የመንገድ ጉዳቶች ታይተዋል። ከነዚህም **{urgent_cnt}** አፋጣኝ ትኩረት የሚፈልጉ አደገኛ ጉድጓዶች ናቸው። "
+                    f"በጣም ጥልቁ ጉድጓድ **{max_d} ሴ.ሜ** ሲሆን፣ ለመሙላት የሚያስፈልገው አጠቃላይ መጠን **{vol:,.1f} ሊትር** ነው።"
                 )
             else:
                 sections.append(
-                    f"**Detected Hazards & 3D Volumetrics:** The live ledger holds **{facts.get('raw_incidents_count', 0)}** raw camera detections "
-                    f"({facts.get('potholes_count', 0)} potholes, {facts.get('cracks_count', 0)} cracks), including **{facts.get('immediate_danger_count', 0)}** "
-                    f"`Immediate Danger` alerts. Peak estimated cavity depth is **{facts.get('max_depth_cm', 0)} cm**, with **{facts.get('total_volume_liters', 0)} L** total cavity volume."
+                    f"We spotted **{raw_cnt}** road damage sightings along the surveyed route, including **{urgent_cnt}** urgent hazards that need immediate attention. "
+                    f"The deepest pothole measures **{max_d} cm**, and the total cavity volume is **{vol:,.1f} liters**."
                 )
 
         if "fleet" in intents or "overview" in intents:
-            sources.append("risk/fleet_crowdsourcing.py")
+            canon_cnt = facts.get("canonical_hazards_count", 0)
+            raw_cnt = facts.get("raw_incidents_count", 0)
+            red_pct = facts.get("dedup_reduction_pct", 0)
+            highlights.append({"label": "Unique Hazards" if not is_amharic else "ትክክለኛ አደጋዎች", "value": str(canon_cnt)})
             if is_amharic:
                 sections.append(
-                    f"• **የፍሊት ማጣሪያ (Spatial De-duplication):** በ8.0 ሜትር Haversine ክላስተሪንግ እና Bayesian fusion "
-                    f"**{facts.get('raw_incidents_count', 0)}** ጥሬ ምልከታዎች ወደ **{facts.get('canonical_hazards_count', 0)}** ትክክለኛ (canonical) አደጋዎች ተጠቃለዋል "
-                    f"({facts.get('dedup_reduction_pct', 0)}% ድግግሞሽ ቅናሽ)።"
+                    f"ተደጋጋሚ ምልከታዎችን ስናጣራ፣ ከ{raw_cnt} እይታዎች ውስጥ ትክክለኛዎቹ የተለዩ አደጋዎች **{canon_cnt}** ናቸው ({red_pct}% ድግግሞሽ ተቀንሷል)።"
                 )
             else:
                 sections.append(
-                    f"**Fleet Spatial De-duplication:** Using 8.0 m Haversine clustering and Bayesian confidence fusion, "
-                    f"**{facts.get('raw_incidents_count', 0)}** raw sightings consolidate into **{facts.get('canonical_hazards_count', 0)}** canonical hazards "
-                    f"(**{facts.get('dedup_reduction_pct', 0)}%** duplicate reduction; **{facts.get('corroborated_count', 0)}** multi-pass corroborated)."
+                    f"After removing duplicate sightings of the same spots, there are **{canon_cnt}** unique road hazards ({red_pct}% duplicates removed)."
                 )
 
         if "pavement" in intents or "overview" in intents:
-            sources.append("risk/pavement_intelligence.py")
             wb = facts.get("worst_block") or {}
-            wb_txt = (
-                f"Worst segment: **{wb.get('block_id')}** ({wb.get('chainage')}, PCI **{wb.get('pci')}**, IRI **{wb.get('iri')} m/km**, "
-                f"action: *{wb.get('intervention')}*, cost: **{wb.get('cost_etb'):,.0f} ETB**)."
-                if wb else ""
-            )
             boq_etb = facts.get("total_boq_etb") or 0
             boq_usd = facts.get("total_boq_usd") or 0
+            highlights.append({"label": "Repair Budget" if not is_amharic else "የጥገና በጀት", "value": f"{boq_etb:,.0f} ETB"})
+            wb_txt = (
+                f"The section needing the most urgent repair is **{wb.get('block_id')}** ({wb.get('chainage')}), currently in critical condition."
+                if wb else ""
+            )
+            wb_txt_am = (
+                f"በጣም አስቸኳይ ጥገና የሚፈልገው ክፍል **{wb.get('block_id')}** ({wb.get('chainage')}) ነው።"
+                if wb else ""
+            )
             if is_amharic:
                 sections.append(
-                    f"• **የመንገድ ጤና እና BoQ (ASTM PCI / ERA 2026):** በ**{facts.get('pavement_blocks_count', 0)}** የ50ሜ ብሎኮች አማካይ PCI **{facts.get('avg_pci', 'N/A')}** እና IRI **{facts.get('avg_iri', 'N/A')} m/km** ነው። "
-                    f"አጠቃላይ የERA 2026 BoQ በጀት **{boq_etb:,.0f} ETB** (\${boq_usd:,.0f} USD) ነው። {wb_txt}"
+                    f"በ**{facts.get('pavement_blocks_count', 0)}** የመንገድ ክፍሎች አማካይ የመንገድ ጥራት ነጥብ **{facts.get('avg_pci', 'N/A')}/100** ነው። "
+                    f"አጠቃላይ የጥገና በጀቱ **{boq_etb:,.0f} ብር** (\${boq_usd:,.0f}) ይገመታል። {wb_txt_am}"
                 )
             else:
                 sections.append(
-                    f"**Pavement Health & ERA 2026 BoQ:** Across **{facts.get('pavement_blocks_count', 0)}** surveyed 50 m blocks, "
-                    f"average ASTM PCI is **{facts.get('avg_pci', 'N/A')}** and average HDM-4 IRI is **{facts.get('avg_iri', 'N/A')} m/km**. "
-                    f"Total estimated ERA 2026 BoQ budget is **{boq_etb:,.0f} ETB** (\${boq_usd:,.0f} USD). {wb_txt}"
+                    f"Across **{facts.get('pavement_blocks_count', 0)}** road sections, the average road condition score is **{facts.get('avg_pci', 'N/A')}/100**. "
+                    f"The total estimated repair budget is **{boq_etb:,.0f} ETB** (\${boq_usd:,.0f} USD). {wb_txt}"
                 )
 
         if "traffic" in intents:
-            sources.append("database/road_monitoring.db (plate_readings)")
-            sections.append(
-                f"**ANPR Freight Profiling:** Out of **{facts.get('plate_reads_total', 0):,}** captured license plate readings, "
-                f"**{facts.get('heavy_plates_count', 0):,}** (**{facts.get('heavy_freight_pct', 0)}%**) are classified as Ethiopian commercial/heavy freight vehicles (`3-`, `4-`, `TRUCK`)."
-            )
+            plates_total = facts.get("plate_reads_total", 0)
+            heavy_pct = facts.get("heavy_freight_pct", 0)
+            highlights.append({"label": "Heavy Trucks" if not is_amharic else "ከባድ መኪኖች", "value": f"{heavy_pct}%"})
+            if is_amharic:
+                sections.append(
+                    f"ካየናቸው **{plates_total:,}** የተሽከርካሪ ሰሌዳዎች ውስጥ **{heavy_pct}%** የሚሆኑት ከባድ የጭነት መኪኖች ናቸው።"
+                )
+            else:
+                sections.append(
+                    f"Out of **{plates_total:,}** license plates read from patrol video, **{heavy_pct}%** are heavy commercial freight trucks."
+                )
 
         if "ml" in intents:
-            sources.append("models/ml/model_metadata.json")
-            sections.append(
-                f"**ML Deterioration Governance:** Production training is currently **`{facts.get('ml_status', 'DATA_PENDING')}`** because genuine SQLite field surveys span 2 dry-season (*Bega*) dates (`2026-10-20`, `2026-11-16`) with 0 wet-season (*Kiremt*) epochs. "
-                f"On the isolated 30-day synthetic benchmark across **{facts.get('ml_features_count', 23)}** physical mechanism features, **{facts.get('ml_best_model', 'Ridge Regression')}** achieves MAE **0.64 PCI**, RMSE **0.87**, $R^2=0.999$ ($\Delta$PCI $R^2=0.796$), with Split Conformal 95% interval $\\hat{{q}}_{{0.95}} = 1.83$ PCI."
-            )
+            if is_amharic:
+                sections.append(
+                    "የመንገድ መበላሸት ትንበያው ሙሉ በሙሉ ትክክለኛ እንዲሆን ተጨማሪ የክረምት እና የበጋ ቅኝቶች ያስፈልጋሉ (አሁን ያለው 2 የበጋ ቀናት መረጃ ብቻ ነው)። "
+                    "ለጊዜው የዝናብ እና የትራፊክ ለውጦችን ለማየት የማስመሰያ (simulator) መሳሪያውን መጠቀም ይችላሉ።"
+                )
+            else:
+                sections.append(
+                    "The long-term forecast is currently waiting for more seasonal survey dates (we have 2 dry-season surveys so far and need rainy-season passes too). "
+                    "In the meantime, you can explore what-if rainfall and truck traffic scenarios in the Rainy Forecast simulator."
+                )
 
         if "warranty" in intents:
             wf = facts.get("workflow_counts", {})
             wf_str = ", ".join(f"{k}: {v}" for k, v in wf.items()) or "None"
             if is_amharic:
                 sections.append(
-                    f"• **ኮንትራክተሮች እና የሥራ ትዕዛዞች:** በሲስተሙ ውስጥ **{facts.get('contractors_count', 0)}** የዋስትና (DLP) ኮንትራቶች ተመዝግበዋል። "
-                    f"የአሁኑ የሥራ ትዕዛዝ ሁኔታ፦ {wf_str}።"
+                    f"በአሁኑ ጊዜ **{facts.get('contractors_count', 0)}** የኮንትራክተር ዋስትና ክፍሎች ተመዝግበዋል። "
+                    f"የጥገና ሥራዎች ሁኔታ፦ {wf_str}።"
                 )
             else:
                 sections.append(
-                    f"**Contractors & Work Orders:** There are **{facts.get('contractors_count', 0)}** active contractor warranty segments tracked. "
-                    f"Current repair workflow status: {wf_str}."
+                    f"There are **{facts.get('contractors_count', 0)}** contractor warranty zones on file. "
+                    f"Current repair progress across all reported issues: {wf_str}."
                 )
 
         answer_text = "\n\n".join(sections)
@@ -355,35 +370,36 @@ class RoadEyeRAGAssistant:
         # Build relevant interactive action buttons & follow-ups
         actions: List[Dict[str, str]] = []
         if "hazards" in intents or "overview" in intents:
-            actions.append({"label": "View Incident Ledger" if not is_amharic else "ጉዳቶችን ይመልከቱ", "url": "/incidents"})
+            actions.append({"label": "View Incidents" if not is_amharic else "ጉዳቶችን ይመልከቱ", "url": "/incidents"})
         if "fleet" in intents:
-            actions.append({"label": "Open Fleet Clustering" if not is_amharic else "የፍሊት ማጣሪያን ይክፈቱ", "url": "/fleet"})
+            actions.append({"label": "View Fleet Map" if not is_amharic else "የፍሊት ማጣሪያን ይክፈቱ", "url": "/fleet"})
         if "pavement" in intents or "overview" in intents:
-            actions.append({"label": "Open Pavement & BoQ" if not is_amharic else "BoQ እና PCI ይመልከቱ", "url": "/pavement"})
+            actions.append({"label": "Open Repair Budget" if not is_amharic else "የጥገና በጀት ይመልከቱ", "url": "/pavement"})
         if "ml" in intents:
-            actions.append({"label": "Open Rainy Forecast" if not is_amharic else "የዝናብ ትንበያ ይክፈቱ", "url": "/forecast"})
+            actions.append({"label": "Open Forecast Simulator" if not is_amharic else "የዝናብ ትንበያ ይክፈቱ", "url": "/forecast"})
         if "warranty" in intents:
             actions.append({"label": "View Work Orders" if not is_amharic else "የሥራ ትዕዛዞችን ይክፈቱ", "url": "/reports"})
 
         if is_amharic:
             suggestions = [
-                "ከማጣሪያ በኋላ ስንት ትክክለኛ አደጋዎች አሉ?",
-                "በጣም የተጎዳው የመንገድ ክፍል እና የBoQ ዋጋ ስንት ነው?",
-                "የከባድ መኪናዎች ትራፊክ ድርሻ ስንት % ነው?",
+                "ከማጣሪያ በኋላ ስንት የተለዩ አደጋዎች አሉ?",
+                "በጣም የተጎዳው የመንገድ ክፍል እና የጥገና በጀቱ ስንት ነው?",
+                "የከባድ መኪኖች ትራፊክ ድርሻ ስንት % ነው?",
                 "የኮንትራክተሮች እና የሥራ ትዕዛዝ ሁኔታ ምን ይመስላል?",
             ]
         else:
             suggestions = [
-                "How many hazards remain after de-duplication?",
-                "Which road block needs urgent repair and what is the cost?",
-                "What percentage of traffic is heavy freight?",
-                "Why is the predictive ML model waiting for more survey dates?",
+                "How many unique hazards are left after removing duplicates?",
+                "Which road section needs urgent repair and what is the cost?",
+                "How much of the traffic is heavy trucks?",
+                "What is the status of contractor warranties and repairs?",
             ]
 
         return {
             "success": True,
             "query": query_clean,
             "answer": answer_text,
+            "highlights": highlights[:4],
             "actions": actions[:3],
             "intents": intents,
             "suggested_questions": suggestions,
