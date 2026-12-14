@@ -337,36 +337,56 @@ class RoadEyeRAGAssistant:
             )
 
         if "warranty" in intents:
-            sources.append("database/road_monitoring.db (road_contractors)")
             wf = facts.get("workflow_counts", {})
             wf_str = ", ".join(f"{k}: {v}" for k, v in wf.items()) or "None"
-            sections.append(
-                f"**Contractors & Work Orders:** The FIDIC Clause 11 registry tracks **{facts.get('contractors_count', 0)}** contractor segments. "
-                f"Current incident workflow distribution: {wf_str}."
-            )
-
-        if doc_hits:
-            doc_summary = " | ".join(f"`{d['source']}` ({d['heading']})" for d in doc_hits)
-            sections.append(f"**Retrieved Documentation Matches:** {doc_summary}.")
-            for d in doc_hits:
-                if d["source"] not in sources:
-                    sources.append(d["source"])
+            if is_amharic:
+                sections.append(
+                    f"• **ኮንትራክተሮች እና የሥራ ትዕዛዞች:** በሲስተሙ ውስጥ **{facts.get('contractors_count', 0)}** የዋስትና (DLP) ኮንትራቶች ተመዝግበዋል። "
+                    f"የአሁኑ የሥራ ትዕዛዝ ሁኔታ፦ {wf_str}።"
+                )
+            else:
+                sections.append(
+                    f"**Contractors & Work Orders:** There are **{facts.get('contractors_count', 0)}** active contractor warranty segments tracked. "
+                    f"Current repair workflow status: {wf_str}."
+                )
 
         answer_text = "\n\n".join(sections)
+
+        # Build relevant interactive action buttons & follow-ups
+        actions: List[Dict[str, str]] = []
+        if "hazards" in intents or "overview" in intents:
+            actions.append({"label": "View Incident Ledger" if not is_amharic else "ጉዳቶችን ይመልከቱ", "url": "/incidents"})
+        if "fleet" in intents:
+            actions.append({"label": "Open Fleet Clustering" if not is_amharic else "የፍሊት ማጣሪያን ይክፈቱ", "url": "/fleet"})
+        if "pavement" in intents or "overview" in intents:
+            actions.append({"label": "Open Pavement & BoQ" if not is_amharic else "BoQ እና PCI ይመልከቱ", "url": "/pavement"})
+        if "ml" in intents:
+            actions.append({"label": "Open Rainy Forecast" if not is_amharic else "የዝናብ ትንበያ ይክፈቱ", "url": "/forecast"})
+        if "warranty" in intents:
+            actions.append({"label": "View Work Orders" if not is_amharic else "የሥራ ትዕዛዞችን ይክፈቱ", "url": "/reports"})
+
+        if is_amharic:
+            suggestions = [
+                "ከማጣሪያ በኋላ ስንት ትክክለኛ አደጋዎች አሉ?",
+                "በጣም የተጎዳው የመንገድ ክፍል እና የBoQ ዋጋ ስንት ነው?",
+                "የከባድ መኪናዎች ትራፊክ ድርሻ ስንት % ነው?",
+                "የኮንትራክተሮች እና የሥራ ትዕዛዝ ሁኔታ ምን ይመስላል?",
+            ]
+        else:
+            suggestions = [
+                "How many hazards remain after de-duplication?",
+                "Which road block needs urgent repair and what is the cost?",
+                "What percentage of traffic is heavy freight?",
+                "Why is the predictive ML model waiting for more survey dates?",
+            ]
 
         return {
             "success": True,
             "query": query_clean,
             "answer": answer_text,
-            "sources": sources,
-            "doc_snippets": doc_hits,
+            "actions": actions[:3],
             "intents": intents,
-            "suggested_questions": [
-                "How many canonical hazards after de-duplication?",
-                "Which block has the worst PCI and highest BoQ cost?",
-                "Why is the ML model in DATA_PENDING mode?",
-                "What percentage of ANPR traffic is heavy freight?",
-            ],
+            "suggested_questions": suggestions,
         }
 
 
