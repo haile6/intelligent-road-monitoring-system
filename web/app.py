@@ -2683,6 +2683,26 @@ def api_v1_edge_quantize():
     })
 
 
+@app.route("/assistant")
+def assistant_view():
+    """Grounded RAG & Live Telemetry AI Assistant UI."""
+    return render_template("assistant.html", active_page="assistant")
+
+
+@app.route("/api/assistant/ask", methods=["POST", "GET"])
+def api_assistant_ask():
+    """Query the Grounded RAG AI Assistant using live DB, engines, and docs."""
+    from mlops.rag_assistant import get_rag_assistant
+    if request.method == "POST":
+        payload = request.get_json(silent=True) or {}
+        query = payload.get("query", "")
+    else:
+        query = request.args.get("q", "")
+    result = get_rag_assistant().answer(query)
+    status_code = 200 if result.get("success") else 400
+    return jsonify(result), status_code
+
+
 def _warm_analytics_cache():
     """Pre-warm pavement and forecast caches in background after worker boot."""
     try:

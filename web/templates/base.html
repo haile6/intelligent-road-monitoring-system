@@ -90,6 +90,12 @@
                     <i data-lucide="video"></i>
                     <span class="nav-item-label">Telemetry Studio</span>
                 </a>
+                <a href="{{ url_for('assistant_view') }}"
+                   class="nav-link {% if active_page == 'assistant' %}active{% endif %}"
+                   title="AI RAG Assistant">
+                    <i data-lucide="bot"></i>
+                    <span class="nav-item-label">AI Assistant</span>
+                </a>
             </nav>
 
             <!-- Group 2: INFRASTRUCTURE MANAGEMENT -->

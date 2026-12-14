@@ -1,0 +1,156 @@
+{% extends "base.html" %}
+
+{% block title %}RoadEye™ AI Assistant — Grounded RAG &amp; Live Telemetry{% endblock %}
+{% block page_title %}RoadEye™ AI Intelligence Assistant (RAG){% endblock %}
+
+{% block content %}
+<div class="container-fluid py-3">
+    <div class="row g-3">
+        <!-- Main Chat Panel -->
+        <div class="col-lg-8">
+            <div class="card shadow-sm border" style="background: #FFFFFF; border-color: #CBD5E1 !important; border-radius: 12px;">
+                <div class="card-header bg-white d-flex justify-content-between align-items-center py-3" style="border-bottom: 1px solid #E2E8F0;">
+                    <div>
+                        <h5 class="mb-0 fw-bold text-dark">
+                            <i class="bi bi-robot text-primary me-2"></i>RoadEye™ Grounded RAG Assistant
+                        </h5>
+                        <small class="text-muted">Answers strictly from live SQLite telemetry, ASTM PCI/BoQ engines, ML metadata &amp; <code>docs/</code> (English &amp; Amharic)</small>
+                    </div>
+                    <span class="badge bg-light text-dark border">Zero-Hallucination Grounded</span>
+                </div>
+
+                <!-- Chat History -->
+                <div id="ragChatMessages" class="p-3" style="height: 460px; overflow-y: auto; background: #F8FAFC;">
+                    <div class="p-3 rounded-3 bg-white border mb-3" style="border-color: #E2E8F0 !important;">
+                        <div class="fw-semibold text-dark mb-1">Welcome to RoadEye™ AI Assistant</div>
+                        <div class="text-muted small">
+                            Ask any question about detected potholes, de-duplicated fleet hazards, ASTM PCI / ERA 2026 BoQ costs, ANPR heavy freight %, FIDIC contractor warranties, or ML <code>DATA_PENDING</code> governance.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Prompts -->
+                <div class="px-3 py-2 bg-white border-top d-flex flex-wrap gap-2" style="border-color: #E2E8F0 !important;">
+                    <button type="button" class="btn btn-sm btn-outline-secondary quick-q" data-q="How many canonical hazards after de-duplication?">De-duplicated Hazards</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary quick-q" data-q="Which block has the worst PCI and highest BoQ cost?">Worst PCI &amp; BoQ Cost</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary quick-q" data-q="Why is the ML model in DATA_PENDING mode?">ML DATA_PENDING Status</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary quick-q" data-q="What percentage of ANPR traffic is heavy freight?">ANPR Freight %</button>
+                    <button type="button" class="btn btn-sm btn-outline-secondary quick-q" data-q="ስንት ጉድጓድ ተገኘ እና የBoQ ዋጋ ስንት ነው?">አማርኛ (ጉድጓድ &amp; BoQ)</button>
+                </div>
+
+                <!-- Input Form -->
+                <div class="card-footer bg-white p-3" style="border-top: 1px solid #E2E8F0;">
+                    <form id="ragAskForm" class="d-flex gap-2">
+                        <input type="text" id="ragQueryInput" class="form-control" placeholder="Ask a question in English or Amharic..." autocomplete="off" required>
+                        <button type="submit" id="ragSubmitBtn" class="btn btn-primary px-4 fw-semibold">
+                            <i class="bi bi-send me-1"></i>Ask
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Retrieved Sources & Context Inspector -->
+        <div class="col-lg-4">
+            <div class="card shadow-sm border mb-3" style="background: #FFFFFF; border-color: #CBD5E1 !important; border-radius: 12px;">
+                <div class="card-header bg-white py-3" style="border-bottom: 1px solid #E2E8F0;">
+                    <h6 class="mb-0 fw-bold text-dark"><i class="bi bi-database-check me-2 text-primary"></i>Retrieved Knowledge Sources</h6>
+                </div>
+                <div class="card-body" id="ragSourcesPanel">
+                    <p class="text-muted small mb-0">Submit a query to inspect live database tables, engineering modules, and indexed <code>docs/</code> chunks used to ground the response.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+(function() {
+    const form = document.getElementById('ragAskForm');
+    const input = document.getElementById('ragQueryInput');
+    const chatBox = document.getElementById('ragChatMessages');
+    const sourcesPanel = document.getElementById('ragSourcesPanel');
+    const submitBtn = document.getElementById('ragSubmitBtn');
+
+    function escapeHtml(str) {
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;');
+    }
+
+    function formatMarkdownSimple(text) {
+        return escapeHtml(text)
+            .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+            .replace(/`([^`]+)`/g, '<code>$1</code>')
+            .replace(/\n\n/g, '<br><br>')
+            .replace(/\n/g, '<br>');
+    }
+
+    function appendMessage(role, html) {
+        const wrap = document.createElement('div');
+        wrap.className = role === 'user'
+            ? 'p-3 rounded-3 mb-2 ms-auto bg-primary text-white'
+            : 'p-3 rounded-3 mb-3 bg-white border text-dark';
+        wrap.style.maxWidth = '88%';
+        if (role !== 'user') wrap.style.borderColor = '#E2E8F0';
+        wrap.innerHTML = html;
+        chatBox.appendChild(wrap);
+        chatBox.scrollTop = chatBox.scrollHeight;
+    }
+
+    async function askQuestion(query) {
+        if (!query.trim()) return;
+        appendMessage('user', escapeHtml(query));
+        input.value = '';
+        submitBtn.disabled = true;
+
+        try {
+            const resp = await fetch('/api/assistant/ask', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ query })
+            });
+            const data = await resp.json();
+            if (data.success) {
+                appendMessage('assistant', formatMarkdownSimple(data.answer));
+                let srcHtml = '<div class="mb-2"><strong class="small text-dark">Active Sources:</strong><div class="d-flex flex-wrap gap-1 mt-1">';
+                (data.sources || []).forEach(s => {
+                    srcHtml += `<span class="badge bg-light text-dark border">${escapeHtml(s)}</span>`;
+                });
+                srcHtml += '</div></div>';
+                if ((data.doc_snippets || []).length > 0) {
+                    srcHtml += '<hr class="my-2"><strong class="small text-dark">Top Doc Chunks:</strong>';
+                    data.doc_snippets.forEach(d => {
+                        srcHtml += `<div class="mt-2 p-2 rounded bg-light border small">
+                            <div class="fw-semibold text-dark">${escapeHtml(d.source)} — ${escapeHtml(d.heading)}</div>
+                            <div class="text-muted mt-1">${escapeHtml(d.snippet)}...</div>
+                        </div>`;
+                    });
+                }
+                sourcesPanel.innerHTML = srcHtml;
+            } else {
+                appendMessage('assistant', `<span class="text-danger">${escapeHtml(data.error || 'Request failed')}</span>`);
+            }
+        } catch (err) {
+            appendMessage('assistant', `<span class="text-danger">Network error: ${escapeHtml(err.message)}</span>`);
+        } finally {
+            submitBtn.disabled = false;
+        }
+    }
+
+    form.addEventListener('submit', function(e) {
+        e.preventDefault();
+        askQuestion(input.value);
+    });
+
+    document.querySelectorAll('.quick-q').forEach(btn => {
+        btn.addEventListener('click', function() {
+            askQuestion(this.getAttribute('data-q'));
+        });
+    });
+})();
+</script>
+{% endblock %}
