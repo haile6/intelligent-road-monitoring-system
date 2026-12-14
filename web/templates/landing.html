@@ -136,9 +136,9 @@
         }
 
         .hero-section {
-            padding: 84px 0 68px 0;
+            padding: 100px 0 88px 0;
             border-bottom: 1px solid var(--border-clean);
-            background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.80) 0%, rgba(248, 250, 252, 0.88) 100%),
+            background-image: linear-gradient(180deg, rgba(15, 23, 42, 0.48) 0%, rgba(15, 23, 42, 0.68) 100%),
                               url("{{ url_for('static', filename='icons/hero_road_bg.jpg') }}");
             background-size: cover;
             background-position: center;
@@ -168,8 +168,8 @@
             </nav>
 
             <div class="d-flex align-items-center gap-2">
-                <a href="{{ url_for('dashboard') }}" class="btn-enter-dashboard" style="font-size: 13px;">
-                    <span>Enter Dashboard</span>
+                <a href="/login" class="btn-enter-dashboard" style="font-size: 13px;">
+                    <span>Sign In / Portal</span>
                     <i data-lucide="arrow-right" style="width: 15px; height: 15px;"></i>
                 </a>
             </div>
@@ -181,15 +181,15 @@
         <div class="container">
             <div class="row align-items-center justify-content-center">
                 <div class="col-12 col-lg-9 text-center">
-                    <h1 class="fw-bold mb-3" style="font-size: clamp(28px, 4vw, 44px); line-height: 1.15; letter-spacing: -0.02em; color: var(--text-main);">
+                    <h1 class="fw-bold mb-3 text-white" style="font-size: clamp(28px, 4vw, 44px); line-height: 1.15; letter-spacing: -0.02em; text-shadow: 0 2px 12px rgba(0, 0, 0, 0.35);">
                         Safer Roads Through Smart Dashcam Monitoring
                     </h1>
-                    <p class="text-secondary mb-4 mx-auto" style="font-size: 15.5px; line-height: 1.6; max-width: 650px;">
+                    <p class="mb-4 mx-auto" style="font-size: 15.5px; line-height: 1.6; max-width: 650px; color: rgba(248, 250, 252, 0.94); text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);">
                         RoadEye™ turns ordinary vehicle cameras into an automated road care system—spotting potholes early, warning drivers in Amharic and English, estimating repair budgets, and showing how rain and delays increase costs.
                     </p>
                     <div class="d-flex flex-wrap align-items-center justify-content-center gap-2.5">
-                        <a href="{{ url_for('dashboard') }}" class="btn-enter-dashboard">
-                            <span>Enter Dashboard</span>
+                        <a href="/login" class="btn-enter-dashboard">
+                            <span>Sign In / Enter Portal</span>
                             <i data-lucide="arrow-right" style="width: 16px; height: 16px;"></i>
                         </a>
                         <a href="/studio" class="btn-outline-clean">
