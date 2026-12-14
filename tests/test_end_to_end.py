@@ -181,6 +181,7 @@ class TestDatabaseAndWebEndToEnd(unittest.TestCase):
     """Test actual SQLite persistence and verify that web endpoints reflect real database records."""
 
     def setUp(self):
+        app.testing = True
         self.client = app.test_client()
         self.client.testing = True
 

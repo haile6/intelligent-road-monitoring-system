@@ -178,11 +178,26 @@ def init_db():
     if "source_url" not in existing_cols:
         cursor.execute("ALTER TABLE road_contractors ADD COLUMN source_url TEXT DEFAULT ''")
 
+    # Role-Based Access Control (RBAC) Users table
+    cursor.execute("""
+    CREATE TABLE IF NOT EXISTS users (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        username TEXT UNIQUE NOT NULL,
+        password_hash TEXT NOT NULL,
+        full_name TEXT NOT NULL,
+        role TEXT NOT NULL,
+        organization TEXT DEFAULT '',
+        is_active INTEGER DEFAULT 1,
+        created_at TEXT
+    )
+    """)
+
     conn.commit()
     conn.close()
 
-    # Auto import existing data and seed contractors
+    # Auto import existing data, seed contractors & default role accounts
     sync_from_csv_if_empty()
+    seed_default_users()
     seed_contractors_if_empty()
 
 
@@ -1293,6 +1308,55 @@ def get_detected_truck_proportion() -> dict:
         "total_plate_reads": int(total_reads or 0),
         "source": "ANPR Plate Detection"
     }
+
+
+def seed_default_users():
+    """Seed default Driver, Contractor, and Road Authority accounts if users table is empty."""
+    from werkzeug.security import generate_password_hash
+    conn = get_db_connection()
+    try:
+        cnt = conn.execute("SELECT COUNT(*) FROM users").fetchone()[0]
+        if cnt > 0:
+            return
+        now = datetime.now().isoformat()
+        defaults = [
+            ("driver", "Driver@2026", "Abebe Bikila (Patrol Driver)", "driver", "Fleet Patrol Unit"),
+            ("contractor", "Contractor@2026", "Ethio-Road Works PLC", "contractor", "Maintenance Contractor"),
+            ("authority", "Authority@2026", "ERA Corridor Admin", "authority", "Ethiopian Roads Administration"),
+        ]
+        for uname, pwd, fname, role, org in defaults:
+            conn.execute(
+                """INSERT INTO users (username, password_hash, full_name, role, organization, is_active, created_at)
+                   VALUES (?, ?, ?, ?, ?, 1, ?)""",
+                (uname, generate_password_hash(pwd), fname, role, org, now),
+            )
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def authenticate_user(username: str, password: str):
+    """Verify username and password against SQLite users table; return user dict or None."""
+    from werkzeug.security import check_password_hash
+    conn = get_db_connection()
+    try:
+        row = conn.execute(
+            "SELECT id, username, password_hash, full_name, role, organization, is_active FROM users WHERE LOWER(username) = LOWER(?)",
+            ((username or "").strip(),),
+        ).fetchone()
+        if not row or not row["is_active"]:
+            return None
+        if not check_password_hash(row["password_hash"], password or ""):
+            return None
+        return {
+            "id": row["id"],
+            "username": row["username"],
+            "full_name": row["full_name"],
+            "role": row["role"],
+            "organization": row["organization"],
+        }
+    finally:
+        conn.close()
 
 
 

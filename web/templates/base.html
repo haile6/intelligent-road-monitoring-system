@@ -72,79 +72,112 @@
             <!-- Group 1: OPERATIONS -->
             <div class="sidebar-section-title">Operations</div>
             <nav class="d-flex flex-column gap-1">
+                {% if 'dashboard' in allowed_pages %}
                 <a href="{{ url_for('dashboard') }}"
                    class="nav-link {% if active_page == 'dashboard' %}active{% endif %}"
                    title="Operations Dashboard">
                     <i data-lucide="layout-dashboard"></i>
                     <span class="nav-item-label">Operations Dashboard</span>
                 </a>
+                {% endif %}
+                {% if 'map' in allowed_pages %}
                 <a href="{{ url_for('map_view') }}"
                    class="nav-link {% if active_page == 'map' %}active{% endif %}"
                    title="GIS Patrol Map">
                     <i data-lucide="map"></i>
                     <span class="nav-item-label">GIS Patrol Map</span>
                 </a>
+                {% endif %}
+                {% if 'studio' in allowed_pages %}
                 <a href="{{ url_for('video_studio') }}"
                    class="nav-link {% if active_page == 'studio' %}active{% endif %}"
                    title="Telemetry Studio">
                     <i data-lucide="video"></i>
                     <span class="nav-item-label">Telemetry Studio</span>
                 </a>
+                {% endif %}
+                {% if 'incidents' in allowed_pages %}
+                <a href="/incidents"
+                   class="nav-link {% if active_page == 'incidents' %}active{% endif %}"
+                   title="Incident Ledger">
+                    <i data-lucide="alert-triangle"></i>
+                    <span class="nav-item-label">Incident Ledger</span>
+                </a>
+                {% endif %}
+                {% if 'assistant' in allowed_pages %}
                 <a href="{{ url_for('assistant_view') }}"
                    class="nav-link {% if active_page == 'assistant' %}active{% endif %}"
                    title="AI RAG Assistant">
                     <i data-lucide="bot"></i>
                     <span class="nav-item-label">AI Assistant</span>
                 </a>
+                {% endif %}
             </nav>
 
             <!-- Group 2: INFRASTRUCTURE MANAGEMENT -->
+            {% if 'pavement' in allowed_pages or 'forecast' in allowed_pages or 'contractors' in allowed_pages or 'reports' in allowed_pages %}
             <div class="sidebar-section-title mt-2">Infrastructure Management</div>
             <nav class="d-flex flex-column gap-1">
+                {% if 'pavement' in allowed_pages %}
                 <a href="{{ url_for('pavement_view') }}"
                    class="nav-link {% if active_page == 'pavement' %}active{% endif %}"
                    title="Pavement Health & Budget (PCI/IRI)">
                     <i data-lucide="gauge"></i>
                     <span class="nav-item-label">Pavement Health</span>
                 </a>
+                {% endif %}
+                {% if 'forecast' in allowed_pages %}
                 <a href="{{ url_for('forecast_view') }}"
                    class="nav-link {% if active_page == 'forecast' %}active{% endif %}"
                    title="Predictive Deterioration &amp; Rainy Season Forecast">
                     <i data-lucide="cloud-rain"></i>
                     <span class="nav-item-label">Rainy Forecast</span>
                 </a>
+                {% endif %}
+                {% if 'contractors' in allowed_pages %}
                 <a href="{{ url_for('contractors_view') }}"
                    class="nav-link {% if active_page == 'contractors' %}active{% endif %}"
                    title="Contractors &amp; Warranties">
                     <i data-lucide="building-2"></i>
                     <span class="nav-item-label">Contractor DLP</span>
                 </a>
+                {% endif %}
+                {% if 'reports' in allowed_pages %}
                 <a href="{{ url_for('reports_view') }}"
                    class="nav-link {% if active_page == 'reports' %}active{% endif %}"
                    title="Work Orders">
                     <i data-lucide="clipboard-list"></i>
                     <span class="nav-item-label">Work Orders</span>
                 </a>
+                {% endif %}
             </nav>
+            {% endif %}
 
             <!-- Group 3: VEHICLE INTELLIGENCE -->
+            {% if 'fleet' in allowed_pages or 'vehicles' in allowed_pages %}
             <div class="sidebar-section-title mt-2">Vehicle Intelligence</div>
             <nav class="d-flex flex-column gap-1">
+                {% if 'fleet' in allowed_pages %}
                 <a href="{{ url_for('fleet_view') }}"
                    class="nav-link {% if active_page == 'fleet' %}active{% endif %}"
                    title="Fleet Crowdsourcing &amp; De-duplication">
                     <i data-lucide="radio"></i>
                     <span class="nav-item-label">Fleet Crowdsourcing</span>
                 </a>
+                {% endif %}
+                {% if 'vehicles' in allowed_pages %}
                 <a href="{{ url_for('plates_gallery') }}"
                    class="nav-link {% if active_page == 'plates' %}active{% endif %}"
                    title="ANPR Gallery">
                     <i data-lucide="car"></i>
                     <span class="nav-item-label">ANPR Gallery</span>
                 </a>
+                {% endif %}
             </nav>
+            {% endif %}
 
             <!-- Group 4: SYSTEM MANAGEMENT -->
+            {% if 'settings' in allowed_pages %}
             <div class="sidebar-section-title mt-2">System Management</div>
             <nav class="d-flex flex-column gap-1">
                 <a href="{{ url_for('settings_view') }}"
@@ -154,12 +187,21 @@
                     <span class="nav-item-label">Platform Settings</span>
                 </a>
             </nav>
+            {% endif %}
 
         </div>
 
-        <!-- Sidebar Footer & Collapse Toggle -->
+        <!-- Sidebar Footer & Active Role Badge -->
         <div class="sidebar-footer">
-            <div class="sidebar-footer-content"></div>
+            <div class="sidebar-footer-content d-flex flex-column gap-1" style="font-size: 0.78rem;">
+                <div class="fw-semibold text-truncate" title="{{ current_user }}">{{ current_user }}</div>
+                <div class="d-flex align-items-center justify-content-between gap-2">
+                    <span class="badge bg-primary bg-opacity-10 text-primary border border-primary border-opacity-25">{{ current_role_label }}</span>
+                    <a href="/logout" class="text-decoration-none text-muted small" title="Switch Role or Sign Out">
+                        <i class="bi bi-box-arrow-right"></i> Switch
+                    </a>
+                </div>
+            </div>
             <button class="sidebar-collapse-btn" id="sidebarCollapseToggle" title="Toggle Sidebar (Ctrl+B)">
                 <i data-lucide="chevron-left"></i>
             </button>

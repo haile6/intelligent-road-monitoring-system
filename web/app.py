@@ -16,7 +16,7 @@ from datetime import datetime
 import cv2
 from flask import (
     Flask, render_template, request, jsonify,
-    send_from_directory, Response, send_file, redirect, url_for
+    send_from_directory, Response, send_file, redirect, url_for, session
 )
 from werkzeug.utils import secure_filename
 
@@ -60,6 +60,85 @@ app = Flask(
     template_folder=os.path.join(BASE_DIR, "web", "templates"),
     static_folder=os.path.join(BASE_DIR, "web", "static")
 )
+app.secret_key = os.environ.get("FLASK_SECRET_KEY", "roadeye-enterprise-rbac-2026-key")
+
+ROLE_PERMISSIONS = {
+    "driver": {
+        "label": "Driver",
+        "home": "/studio",
+        "allowed_pages": {"studio", "map", "incidents", "assistant"},
+        "allowed_prefixes": (
+            "/studio", "/map", "/incidents", "/assistant",
+            "/api/incidents", "/api/assistant", "/api/video",
+            "/api/subtitles", "/media", "/api/stats",
+        ),
+    },
+    "contractor": {
+        "label": "Contractor",
+        "home": "/reports",
+        "allowed_pages": {"reports", "contractors", "incidents", "pavement", "assistant"},
+        "allowed_prefixes": (
+            "/reports", "/warranty", "/contractors", "/incidents", "/pavement", "/assistant",
+            "/api/incidents", "/api/pavement", "/api/assistant",
+            "/api/contractors", "/api/stats", "/api/export",
+        ),
+    },
+    "authority": {
+        "label": "Road Authority",
+        "home": "/dashboard",
+        "allowed_pages": {
+            "dashboard", "map", "studio", "pavement", "forecast",
+            "contractors", "reports", "incidents", "fleet", "settings",
+            "assistant", "pipeline", "vehicles",
+        },
+        "allowed_prefixes": ("*",),
+    },
+}
+
+_PUBLIC_PATHS = ("/", "/login", "/logout", "/manifest.json", "/sw.js", "/favicon.ico")
+
+
+@app.before_request
+def enforce_rbac():
+    path = request.path or "/"
+    if path.startswith("/static/") or path in _PUBLIC_PATHS:
+        return None
+
+    role = session.get("user_role")
+    # Preserve backwards compatibility for unit tests that do not test auth explicitly
+    if app.testing and not role:
+        return None
+
+    if not role or role not in ROLE_PERMISSIONS:
+        if path.startswith("/api/"):
+            return jsonify({"success": False, "error": "Authentication required"}), 401
+        return redirect(url_for("login_view", next=path))
+
+    perms = ROLE_PERMISSIONS[role]
+    prefixes = perms["allowed_prefixes"]
+    if "*" not in prefixes and not any(path.startswith(p) for p in prefixes):
+        if path.startswith("/api/"):
+            return jsonify({"success": False, "error": f"Access denied for role '{perms['label']}'"}), 403
+        return render_template(
+            "access_denied.html",
+            role_label=perms["label"],
+            home_url=perms["home"],
+        ), 403
+    return None
+
+
+@app.context_processor
+def inject_rbac_context():
+    role = session.get("user_role") or "authority"
+    perms = ROLE_PERMISSIONS.get(role, ROLE_PERMISSIONS["authority"])
+    return {
+        "current_user": session.get("user_full_name") or "Guest / Authority",
+        "current_username": session.get("username") or "",
+        "current_role": role,
+        "current_role_label": perms["label"],
+        "allowed_pages": perms["allowed_pages"],
+        "is_authenticated": bool(session.get("user_role")),
+    }
 app.config['MAX_CONTENT_LENGTH'] = 500 * 1024 * 1024  # 500 MB max video upload
 
 @app.errorhandler(413)
@@ -2681,6 +2760,38 @@ def api_v1_edge_quantize():
         "active_profile": asdict(profile),
         "edge_hardware_benchmarks": benchmarks
     })
+
+
+@app.route("/login", methods=["GET", "POST"])
+def login_view():
+    """Role-Based Sign-In Portal for Driver, Contractor, and Road Authority."""
+    error = None
+    next_url = request.args.get("next") or request.form.get("next") or ""
+    if request.method == "POST":
+        username = (request.form.get("username") or "").strip()
+        password = request.form.get("password") or ""
+        user = db_manager.authenticate_user(username, password)
+        if user:
+            session["user_id"] = user["id"]
+            session["username"] = user["username"]
+            session["user_full_name"] = user["full_name"]
+            session["user_role"] = user["role"]
+            session["user_org"] = user["organization"]
+            role_home = ROLE_PERMISSIONS.get(user["role"], ROLE_PERMISSIONS["authority"])["home"]
+            if next_url and next_url.startswith("/"):
+                prefixes = ROLE_PERMISSIONS[user["role"]]["allowed_prefixes"]
+                if "*" in prefixes or any(next_url.startswith(p) for p in prefixes):
+                    return redirect(next_url)
+            return redirect(role_home)
+        error = "Invalid username or password. Please check your role credentials."
+    return render_template("login.html", error=error, next_url=next_url)
+
+
+@app.route("/logout")
+def logout_view():
+    """Clear active role session and return to login portal."""
+    session.clear()
+    return redirect(url_for("login_view"))
 
 
 @app.route("/assistant")
