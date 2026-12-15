@@ -3,10 +3,10 @@
 \section{Stakeholders and System Requirements}
 RoadEye™ serves four primary stakeholder groups across highway operations and civil asset management:
 \begin{enumerate}
-    \item \textbf{Commercial & Public Drivers:} Require real-time, low-latency visual and Amharic/English audio alerts for immediate-danger potholes and slow-moving lead vehicles.
-    \item \textbf{Highway & Pavement Engineers (ERA / Municipal Authorities):} Require GPS-indexed, de-duplicated defect ledgers, ASTM D6433 PCI and HDM-4 IRI scores per Kilometer Post (KP) block, 3D asphalt volume estimates, and itemized Bills of Quantities (BoQ) with configurable local unit rates.
+    \item \textbf{Commercial & Public Drivers:} Require real-time, low-latency visual and bilingual (Amharic and English) audio warnings for dangerous potholes and slow-moving lead vehicles.
+    \item \textbf{Highway & Pavement Engineers:} Require GPS-indexed, de-duplicated defect ledgers, standardized condition and roughness scores per road block, 3D asphalt volume estimates, and itemized Bills of Quantities (BoQ) using configurable local unit rates.
     \item \textbf{Maintenance Contractors & Contract Administrators:} Require structured work orders (5-stage Kanban workflow) and printable contractor warranty claim notices for defects found within an active warranty period.
-    \item \textbf{Data Scientists & MLOps Auditors:} Require leakage-resistant chronological validation, strict separation of genuine field data from synthetic test fixtures, drift diagnostics, and permutation feature explainability.
+    \item \textbf{Data Scientists & MLOps Auditors:} Require leakage-resistant chronological validation, strict separation of genuine field data from synthetic test fixtures, drift diagnostics, and feature-importance explainability.
 \end{enumerate}
 
 Table~\ref{tab:requirements_summary} summarizes the core functional and non-functional requirements derived from these stakeholder needs (see Appendix~A for the complete traceability matrix).
@@ -23,12 +23,12 @@ Table~\ref{tab:requirements_summary} summarizes the core functional and non-func
         FR-01 & Perception & Detect potholes, alligator cracks, vehicles, and license plates from dashcam video. & \texttt{detection/} \\
         FR-02 & ADAS Safety & Compute perspective distance $d$, relative $\TTC$, and trigger bilingual Amharic/English alerts. & \texttt{risk/ttc\_calculator.py} \\
         FR-03 & 3D Volumetrics & Estimate $D_{\max}$ (cm), surface area ($\mathrm{m}^2$), volume (L), and asphalt Tonnes/bags. & \texttt{risk/volumetric\_estimator.py} \\
-        FR-04 & De-duplication & Merge multi-pass detections within $\epsilon = 8.0\,\text{m}$ via Bayesian fusion. & \texttt{risk/fleet\_crowdsourcing.py} \\
-        FR-05 & Pavement BoQ & Compute ASTM D6433 PCI, HDM-4 IRI, and 4-tier BoQ per KP block. & \texttt{risk/pavement\_intelligence.py} \\
-        FR-06 & ML Forecasting & Predict 7d/30d/60d PCI with 23 mechanism features and $95\%$ conformal bounds. & \texttt{risk/ml\_deterioration\_predictor.py} \\
-        FR-07 & Governance & Block synthetic fixtures from production disk; enforce \texttt{DATA\_PENDING} if $<3$ dates. & \texttt{risk/ml\_dataset\_builder.py} \\
+        FR-04 & De-duplication & Merge multi-pass detections within clustering radius $\epsilon$ via Bayesian fusion. & \texttt{risk/fleet\_crowdsourcing.py} \\
+        FR-05 & Pavement BoQ & Compute ASTM D6433 PCI, HDM-4 IRI, and system-defined 4-tier BoQ per KP block. & \texttt{risk/pavement\_intelligence.py} \\
+        FR-06 & ML Forecasting & Predict future PCI deterioration using physical mechanism features and conformal bounds. & \texttt{risk/ml\_deterioration\_predictor.py} \\
+        FR-07 & Governance & Block synthetic fixtures from production disk; enforce \texttt{DATA\_PENDING} when field epochs are insufficient. & \texttt{risk/ml\_dataset\_builder.py} \\
         NFR-01 & Data Clarity & Enforce strictly 1 variable per table column across all web dashboard tables. & \texttt{web/templates/*.html} \\
-        NFR-02 & Reproducibility & All 183 unit and integration tests must pass deterministically on CPU. & \texttt{tests/test\_*.py} \\
+        NFR-02 & Reproducibility & Ensure the full automated unit and integration test suite passes deterministically on CPU. & \texttt{tests/test\_*.py} \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -37,37 +37,35 @@ Table~\ref{tab:requirements_summary} summarizes the core functional and non-func
 In civil infrastructure engineering, relying on fabricated or synthetic data for structural budgeting poses severe financial and safety risks. RoadEye™ enforces a strict \textbf{Scientific Data Integrity Mandate} implemented in \texttt{MLDatasetBuilder.audit\_genuine\_dataset()} and \texttt{MLDeteriorationPredictor.\_persist\_models()}:
 
 \begin{enumerate}
-    \item \textbf{Genuine Database Audit:} Before training or inference, the pipeline queries \texttt{database/road\_monitoring.db} to count unique calendar survey dates, evaluate longitudinal overlap across $7$-day, $30$-day, and $60$-day horizons, and check seasonal coverage (\textit{Kiremt} wet vs.\ \textit{Bega} dry).
-    \item \textbf{Current Empirical Inventory (Debre Berhan Pilot Dataset):} Auditing \texttt{database/road\_monitoring.db} reveals \textbf{101} raw defect records in \texttt{incidents}, \textbf{2,415} vehicle plate detections in \texttt{plate\_readings}, \textbf{36} contractor warranty records in \texttt{road\_contractors}, \textbf{140} Open-Meteo weather observations in \texttt{weather\_observations}, \textbf{378} unified observations in \texttt{unified\_road\_observations}, and \textbf{6} logged \texttt{pipeline\_runs}. However, genuine field surveys currently span exactly \textbf{2 dry-season (\textit{Bega}) dates} (\texttt{2026-10-20} and \texttt{2026-11-16}), with \textbf{0 wet-season (\textit{Kiremt}) observations} and \textbf{0} matched longitudinal $7$-day, $30$-day, or $60$-day pairs.
-    \item \textbf{\texttt{DATA\_PENDING} Safeguard:} Because genuine longitudinal training requires $\ge 3$ multi-season survey epochs, production mode defaults to \texttt{mode="genuine"}, returns \texttt{INSUFFICIENT\_TRAINING\_DATA}, and locks \texttt{models/ml/model\_metadata.json} to \texttt{DATA\_PENDING}.
+    \item \textbf{Genuine Database Audit:} Before training or inference, the pipeline queries \texttt{database/road\_monitoring.db} to count unique calendar survey dates, evaluate longitudinal overlap across forecast horizons, and verify seasonal coverage (\textit{Kiremt} wet vs.\ \textit{Bega} dry).
+    \item \textbf{Pilot Field Status:} Current genuine field surveys in the pilot database cover dry-season (\textit{Bega}) dates only, with no wet-season (\textit{Kiremt}) repeated surveys yet (exact database counts are reported in Chapter~5).
+    \item \textbf{\texttt{DATA\_PENDING} Safeguard:} Because genuine longitudinal training requires repeated multi-season survey epochs, production mode defaults to \texttt{mode="genuine"}, returns \texttt{INSUFFICIENT\_TRAINING\_DATA}, and locks \texttt{models/ml/model\_metadata.json} to \texttt{DATA\_PENDING}.
     \item \textbf{Synthetic Benchmark Isolation:} Synthetic corridor fixtures are explicitly tagged \texttt{SYNTHETIC\_BENCHMARK\_TEST\_DATA}, restricted to in-memory software verification via \texttt{prepare\_benchmark\_matrices()}, and strictly blocked from overwriting production \texttt{.joblib} files on disk.
 \end{enumerate}
 
 \section{Leakage-Resistant Experimental Design}
-To prevent temporal lookahead leakage and inflated evaluation metrics, the ML experimental pipeline enforces four structural safeguards:
+To prevent temporal lookahead leakage and inflated evaluation metrics, the ML experimental pipeline enforces three structural safeguards:
 
 \subsection{Unclamped Date-Based Target Alignment}
-Future PCI targets for horizon $H \in \{7, 30, 60\}$ days are matched by exact calendar date difference $\Delta t = t_{\text{future}} - t_{\text{base}}$ within strict tolerance windows:
-\begin{itemize}
-    \item $7\text{-day horizon: } \Delta t \in [7 - 3,\, 7 + 3] = [4, 10]\text{ days}$
-    \item $30\text{-day horizon: } \Delta t \in [30 - 5,\, 30 + 5] = [25, 35]\text{ days}$
-    \item $60\text{-day horizon: } \Delta t \in [60 - 7,\, 60 + 7] = [53, 67]\text{ days}$
-\end{itemize}
-Tail observations lacking a genuine future survey within the tolerance window are cleanly dropped rather than clamped to the final timestamp, guaranteeing $0.0\%$ target clamping across all splits.
+Future PCI targets for forecast horizon $H$ are matched strictly by calendar date difference $\Delta t = t_{\text{future}} - t_{\text{base}}$ within a defined tolerance window $\pm \tau_H$:
+\begin{equation}
+    |(t_{\text{future}} - t_{\text{base}}) - H| \le \tau_H
+\end{equation}
+Tail observations lacking a genuine future survey within the tolerance window are cleanly dropped rather than clamped to the final timestamp, guaranteeing zero target clamping across all splits.
 
-\subsection{Chronological Splitting with 60-Day Temporal Embargo}
+\subsection{Chronological Splitting with Temporal Embargo}
 Random $K$-fold shuffling is prohibited. Unique sorted calendar survey dates $\mathcal{T} = \{t_1 < t_2 < \dots < t_M\}$ are partitioned chronologically into:
 \begin{equation}
-    \mathcal{D}_{\text{train}}\;(70\%) \;\longrightarrow\; \mathcal{D}_{\text{val}}\;(15\%) \;\longrightarrow\; \mathcal{D}_{\text{test}}\;(15\%)
+    \mathcal{D}_{\text{train}} \;\longrightarrow\; \mathcal{D}_{\text{val}} \;\longrightarrow\; \mathcal{D}_{\text{test}}
 \end{equation}
-subject to a strict temporal embargo (\texttt{TEMPORAL\_EMBARGO\_DAYS = 60}):
+subject to a strict temporal embargo gap $\Delta_{\text{embargo}}$:
 \begin{equation}
-    \min(t \in \mathcal{D}_{\text{test}}) - \max(t \in \mathcal{D}_{\text{train}}) \ge 60\text{ days}
+    \min(t \in \mathcal{D}_{\text{test}}) - \max(t \in \mathcal{D}_{\text{train}}) \ge \Delta_{\text{embargo}}
 \end{equation}
 All feature scalers (\texttt{StandardScaler}) and model parameters are fit exclusively on $\mathcal{D}_{\text{train}}$; hyperparameters and conformal quantiles are calibrated on $\mathcal{D}_{\text{val}}$; and final metrics are reported once on $\mathcal{D}_{\text{test}}$.
 
-\subsection{Spatial Generalization Protocol (5-Fold GroupKFold)}
-Because road segments share persistent local geometry, evaluating solely on temporal splits of the same segments can mask spatial memorization. Therefore, \texttt{evaluate\_spatial\_generalization()} executes $5$-fold \texttt{GroupKFold} cross-validation grouped by \texttt{segment\_id}, ensuring every validation segment is completely unseen during training.
+\subsection{Spatial Generalization Protocol (GroupKFold)}
+Because road segments share persistent local geometry, evaluating solely on temporal splits of the same segments can mask spatial memorization. Therefore, \texttt{evaluate\_spatial\_generalization()} executes $K$-fold \texttt{GroupKFold} cross-validation grouped by \texttt{segment\_id}, ensuring every validation segment is completely unseen during training.
 
 \section{Evaluation Metrics and Statistical Definitions}
 Model performance is quantified using complementary error, variance-explained, change-detection, and uncertainty-calibration metrics:
@@ -76,20 +74,19 @@ Model performance is quantified using complementary error, variance-explained, c
     \RMSE &= \sqrt{\frac{1}{n} \sum_{i=1}^{n} (y_i - \hat{y}_i)^2} \quad [\text{PCI points}] \\
     R^2 &= 1 - \frac{\sum_{i=1}^{n} (y_i - \hat{y}_i)^2}{\sum_{i=1}^{n} (y_i - \bar{y})^2} \quad \in (-\infty, 1.0]
 \end{align}
-Crucially, $R^2$ measures the proportion of variance explained relative to the sample mean $\bar{y}$, not an accuracy percentage. Because absolute future PCI ($y_{t+30}$) is strongly autoregressive, we additionally evaluate direct deterioration change $\Delta\PCI = \PCI_t - \PCI_{t+30}$ to verify predictive skill beyond level persistence.
+Crucially, $R^2$ measures the proportion of variance explained relative to the sample mean $\bar{y}$, not an accuracy percentage. Because absolute future PCI ($y_{t+H}$) is strongly autoregressive, we additionally evaluate direct deterioration change $\Delta\PCI = \PCI_t - \PCI_{t+H}$ to verify predictive skill beyond level persistence.
 
-For distribution-free uncertainty quantification, \textbf{Split Conformal Prediction} computes nonconformity residuals $r_i = |y_i - \hat{y}_i|$ on $\mathcal{D}_{\text{val}}$ ($n_{\text{val}}$ samples) and extracts the finite-sample $1-\alpha$ ($\alpha = 0.05$) empirical quantile:
+For distribution-free uncertainty quantification, \textbf{Split Conformal Prediction} computes nonconformity residuals $r_i = |y_i - \hat{y}_i|$ on $\mathcal{D}_{\text{val}}$ ($n_{\text{val}}$ samples) and extracts the finite-sample $1-\alpha$ empirical quantile:
 \begin{equation}
-    \hat{q}_{0.95} = \mathrm{Quantile}_{\lceil (n_{\text{val}} + 1)(1 - \alpha) \rceil / n_{\text{val}}}\!\left(\{|y_i - \hat{y}_i|\}_{i \in \mathcal{D}_{\text{val}}}\right)
+    \hat{q}_{1-\alpha} = \mathrm{Quantile}_{\lceil (n_{\text{val}} + 1)(1 - \alpha) \rceil / n_{\text{val}}}\!\left(\{|y_i - \hat{y}_i|\}_{i \in \mathcal{D}_{\text{val}}}\right)
 \end{equation}
-yielding guaranteed prediction intervals $[\hat{y} - \hat{q}_{0.95},\, \hat{y} + \hat{q}_{0.95}]$.
+yielding guaranteed prediction intervals $[\hat{y} - \hat{q}_{1-\alpha},\, \hat{y} + \hat{q}_{1-\alpha}]$.
 
 \section{Baseline Models}
-To establish rigorous comparative benchmarks, every ML estimator is evaluated against three baselines:
+To establish rigorous comparative benchmarks, every ML estimator (Ridge Regression, Random Forest, HistGradientBoosting) is evaluated against two baselines:
 \begin{enumerate}
-    \item \textbf{Persistence Baseline:} Assumes zero deterioration over the forecast horizon, $\hat{y}_{t+\Delta t} = y_t$ (equivalently $\Delta\hat{\PCI} = 0$).
-    \item \textbf{Data-Driven 5-State Markov Chain:} Discretizes PCI into 5 structural states and propagates state probability vectors $\mathbf{p}_{t+k} = \mathbf{p}_t \mathbf{P}^k$ using empirical transition matrices $\mathbf{P}$.
-    \item \textbf{Non-Linear Tree Ensembles vs.\ Linear Regularization:} Random Forest ($N_{\text{trees}} = 40$, $\text{max\_depth} = 6$) and HistGradientBoosting ($\text{max\_iter} = 50$, $\text{max\_bins} = 255$) are compared against L2-regularized Ridge Regression ($\alpha = 2.0$, standardized features).
+    \item \textbf{Persistence Baseline:} Assumes zero deterioration over the forecast horizon, $\hat{y}_{t+H} = y_t$ (equivalently $\Delta\hat{\PCI} = 0$).
+    \item \textbf{Data-Driven Markov Chain:} Discretizes PCI into discrete structural states and propagates state probability vectors $\mathbf{p}_{t+k} = \mathbf{p}_t \mathbf{P}^k$ using empirical transition matrix $\mathbf{P}$.
 \end{enumerate}
 
 \section{End-to-End Pipeline and System Architecture}
@@ -103,23 +100,19 @@ Figure~\ref{fig:system_architecture} illustrates the four-layer architecture of 
         layer/.style={rectangle, draw=gray!70, dashed, rounded corners=4pt, inner sep=8pt},
         arrow/.style={-{Stealth[length=2.5mm]}, thick, draw=blue!60!black}
     ]
-        % Layer 1: Ingestion & CV
         \node[box] (video) {Dashcam Video \& GPS / GPX Telemetry};
         \node[box, right=of video] (yolo) {YOLOv8 Defect \& ANPR Detection};
         \node[box, right=of yolo] (track) {ByteTrack Tracking \& Perspective $\TTC$};
 
-        % Layer 2: Engineering & Risk
         \node[box, below=1.2cm of video] (sfs) {Monocular 3D SfS \& Volume (\texttt{volumetric})};
         \node[box, right=of sfs] (fleet) {Haversine Clustering \& Bayesian Fusion};
         \node[box, right=of fleet] (pci) {ASTM PCI, HDM-4 IRI \& 4-Tier BoQ};
 
-        % Layer 3: ML & Persistence
-        \node[box, below=1.2cm of sfs] (ml) {23-Feature ETL \& Ridge / Conformal ML};
+        \node[box, below=1.2cm of sfs] (ml) {Mechanism ETL \& Ridge / Conformal ML};
         \node[box, right=of ml] (db) {SQLite 3 Store (\texttt{road\_monitoring.db})};
         \node[box, right=of db] (mlops) {MLOps Drift Monitor \& XAI Explainability};
 
-        % Layer 4: Web & ADAS
-        \node[box, below=1.2cm of db, text width=11.8cm] (web) {Flask 3.0+ REST APIs \& Web Workspace (\texttt{/studio}, \texttt{/dashboard}, \texttt{/map}, \texttt{/pavement}, \texttt{/forecast}, \texttt{/incidents}, \texttt{/reports}, \texttt{/fleet}, \texttt{/warranty}) + Bilingual ADAS};
+        \node[box, below=1.2cm of db, text width=11.8cm] (web) {Flask 3.0+ REST APIs \& Role-Based Web Workspace (\texttt{/studio}, \texttt{/dashboard}, \texttt{/map}, \texttt{/pavement}, \texttt{/forecast}, \texttt{/incidents}, \texttt{/reports}, \texttt{/fleet}, \texttt{/contractors}, \texttt{/assistant}) + Bilingual ADAS};
 
         \draw[arrow] (video) -- (yolo);
         \draw[arrow] (yolo) -- (track);
