@@ -95,7 +95,7 @@ ROLE_PERMISSIONS = {
     },
 }
 
-_PUBLIC_PATHS = ("/", "/login", "/logout", "/download/report", "/manifest.json", "/sw.js", "/favicon.ico")
+_PUBLIC_PATHS = ("/", "/login", "/logout", "/download/report", "/api/v1/health", "/manifest.json", "/sw.js", "/favicon.ico")
 
 
 @app.before_request
