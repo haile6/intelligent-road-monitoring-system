@@ -16,7 +16,7 @@ Before evaluating predictive models, \texttt{MLDatasetBuilder.audit\_genuine\_da
         Canonical de-duplicated hazards & 67 hazards & Output of Haversine ($\epsilon = 8.0\,\mathrm{m}$) + Bayesian fusion \\
         \texttt{plate\_readings} (ANPR) & 2,415 reads & Automatic commercial freight classification ($57.1\%$ heavy) \\
         \texttt{weather\_observations} & 140 daily rows & Open-Meteo ERA5 reanalysis for Debre Berhan ($9.68^\circ\text{N}, 39.53^\circ\text{E}$) \\
-        \texttt{road\_contractors} (DLP) & 36 contracts & FIDIC Clause 11 warranty boundaries \\
+        \texttt{road\_contractors} & 36 contracts & Contractor warranty boundaries and expiry dates \\
         Genuine survey dates present & 2 dates & \texttt{2026-10-20} and \texttt{2026-11-16} (both dry \textit{Bega} season) \\
         Wet-season (\textit{Kiremt}) surveys & 0 observations & Production ML status locked to \texttt{DATA\_PENDING} \\
         Unclamped benchmark samples & 210 samples & \texttt{SYNTHETIC\_BENCHMARK\_TEST\_DATA} (168 tail rows dropped; $0.0\%$ clamped) \\
