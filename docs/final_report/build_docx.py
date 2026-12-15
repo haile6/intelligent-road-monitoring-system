@@ -64,23 +64,33 @@ def _clean_latex_inline(text: str) -> str:
         (r"\\hat\{q\}_\{0\.95\}", "q̂₀.₉₅"), (r"\\hat\{y\}", "ŷ"),
         (r"\\hat\{p\}", "p̂"), (r"\\bar\{y\}", "ȳ"),
         (r"\\bar\{\\phi\}", "φ̄"), (r"\\bar\{\\lambda\}", "λ̄"),
-        (r"\\,", " "), (r"\\;", " "), (r"\\quad", "  "),
+        (r"\\,", " "), (r"\\;", " "), (r"\\!", ""), (r"\\quad", "  "),
+        (r"\\left\(", "("), (r"\\right\)", ")"),
+        (r"\\left\[", "["), (r"\\right\]", "]"),
+        (r"\\lceil", "⌈"), (r"\\rceil", "⌉"),
+        (r"\\\{", "{"), (r"\\\}", "}"),
         (r"\\&", "&"), (r"\\%", "%"), (r"\\\$", "$"), (r"\\_", "_"),
+        (r"\\ ", " "), (r"~", " "),
         (r"---", "—"), (r"--", "–"), (r"``", "“"), (r"''", "”"),
         (r"\\textdegree", "°"), (r"\^\{\\circ\}", "°"),
     ]
     for pat, val in repls:
         s = re.sub(pat, val, s)
 
-    # Unwrap common commands
+    # Convert \frac{a}{b} and \sqrt{x} cleanly
     for _ in range(3):
-        s = re.sub(r"\\(?:textbf|textit|texttt|mathrm|operatorname|emph|url|small)\{([^{}]*)\}", r"\1", s)
+        s = re.sub(r"\\frac\{([^{}]*)\}\{([^{}]*)\}", r"(\1) / (\2)", s)
+        s = re.sub(r"\\sqrt\{([^{}]*)\}", r"√(\1)", s)
+        s = re.sub(r"\\(?:textbf|textit|texttt|mathrm|operatorname|emph|url|small|mathbf)\{([^{}]*)\}", r"\1", s)
         s = re.sub(r"\\(?:text|mathcal)\{([^{}]*)\}", r"\1", s)
+    s = re.sub(r"Table\s*\\ref\{[^}]*\}", "the summary table below", s)
+    s = re.sub(r"Figure\s*\\ref\{[^}]*\}", "Figure 1", s)
+    s = re.sub(r"Algorithm\s*\\ref\{[^}]*\}", "the algorithm below", s)
     s = re.sub(r"\\(?:ref|eqref|cite)\{([^}]*)\}", r"[\1]", s)
     s = re.sub(r"\\label\{[^}]*\}", "", s)
     s = re.sub(r"\\Comment\{([^}]*)\}", r"  // \1", s)
     s = re.sub(r"\\underline\{\\hspace\{[^}]*\}\}", "______________________________", s)
-    s = s.replace("$", "")
+    s = s.replace("$", "").replace("&=", "=")
     s = re.sub(r"[{}]", "", s)
     s = re.sub(r"\s+", " ", s).strip()
     return s
@@ -187,7 +197,7 @@ def _parse_latex_table_rows(block: str):
     skip_cmds = ("\\toprule", "\\midrule", "\\bottomrule", "\\endfirsthead", "\\endhead", "\\centering", "\\small")
     buf = ""
     for ln in lines:
-        if any(ln.startswith(c) for c in skip_cmds) or ln.startswith("\\caption") or ln.startswith("\\label"):
+        if any(ln.startswith(c) for c in skip_cmds) or ln.startswith("\\caption") or ln.startswith("\\label") or ln.startswith("\\begin{tabular") or ln.startswith("\\end{tabular"):
             continue
         buf += (" " + ln)
         if "\\\\" in buf:
