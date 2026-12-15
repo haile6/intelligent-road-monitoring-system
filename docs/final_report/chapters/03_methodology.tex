@@ -4,7 +4,7 @@
 RoadEye™ serves four primary stakeholder groups across highway operations and civil asset management:
 \begin{enumerate}
     \item \textbf{Commercial & Public Drivers:} Require real-time, low-latency visual and Amharic/English audio alerts for immediate-danger potholes and slow-moving lead vehicles.
-    \item \textbf{Highway & Pavement Engineers (ERA / Municipal Authorities):} Require GPS-indexed, de-duplicated defect ledgers, ASTM D6433 PCI and HDM-4 IRI scores per Kilometer Post (KP) block, 3D asphalt volume estimates, and itemized ERA 2026 Bills of Quantities (BoQ).
+    \item \textbf{Highway & Pavement Engineers (ERA / Municipal Authorities):} Require GPS-indexed, de-duplicated defect ledgers, ASTM D6433 PCI and HDM-4 IRI scores per Kilometer Post (KP) block, 3D asphalt volume estimates, and itemized Bills of Quantities (BoQ) with configurable local unit rates.
     \item \textbf{Maintenance Contractors & Contract Administrators:} Require structured work orders (5-stage Kanban workflow) and printable FIDIC Clause 11 Defect Liability Period (DLP) warranty claim notices.
     \item \textbf{Data Scientists & MLOps Auditors:} Require leakage-resistant chronological validation, strict separation of genuine field data from synthetic test fixtures, drift diagnostics, and permutation feature explainability.
 \end{enumerate}
@@ -24,7 +24,7 @@ Table~\ref{tab:requirements_summary} summarizes the core functional and non-func
         FR-02 & ADAS Safety & Compute perspective distance $d$, relative $\TTC$, and trigger bilingual Amharic/English alerts. & \texttt{risk/ttc\_calculator.py} \\
         FR-03 & 3D Volumetrics & Estimate $D_{\max}$ (cm), surface area ($\mathrm{m}^2$), volume (L), and asphalt Tonnes/bags. & \texttt{risk/volumetric\_estimator.py} \\
         FR-04 & De-duplication & Merge multi-pass detections within $\epsilon = 8.0\,\text{m}$ via Bayesian fusion. & \texttt{risk/fleet\_crowdsourcing.py} \\
-        FR-05 & Pavement BoQ & Compute ASTM D6433 PCI, HDM-4 IRI, and 4-tier ERA 2026 BoQ per KP block. & \texttt{risk/pavement\_intelligence.py} \\
+        FR-05 & Pavement BoQ & Compute ASTM D6433 PCI, HDM-4 IRI, and 4-tier BoQ per KP block. & \texttt{risk/pavement\_intelligence.py} \\
         FR-06 & ML Forecasting & Predict 7d/30d/60d PCI with 23 mechanism features and $95\%$ conformal bounds. & \texttt{risk/ml\_deterioration\_predictor.py} \\
         FR-07 & Governance & Block synthetic fixtures from production disk; enforce \texttt{DATA\_PENDING} if $<3$ dates. & \texttt{risk/ml\_dataset\_builder.py} \\
         NFR-01 & Data Clarity & Enforce strictly 1 variable per table column across all web dashboard tables. & \texttt{web/templates/*.html} \\
@@ -111,7 +111,7 @@ Figure~\ref{fig:system_architecture} illustrates the four-layer architecture of 
         % Layer 2: Engineering & Risk
         \node[box, below=1.2cm of video] (sfs) {Monocular 3D SfS \& Volume (\texttt{volumetric})};
         \node[box, right=of sfs] (fleet) {Haversine Clustering \& Bayesian Fusion};
-        \node[box, right=of fleet] (pci) {ASTM PCI, HDM-4 IRI \& ERA 2026 BoQ};
+        \node[box, right=of fleet] (pci) {ASTM PCI, HDM-4 IRI \& 4-Tier BoQ};
 
         % Layer 3: ML & Persistence
         \node[box, below=1.2cm of sfs] (ml) {23-Feature ETL \& Ridge / Conformal ML};

@@ -177,7 +177,7 @@ Confidence gain is $\Delta c = P_{\text{fused}} - \max_i c_i$, distinguishing pr
     \end{algorithmic}
 \end{algorithm}
 
-\section{Pavement Intelligence: ASTM PCI, HDM-4 IRI, and ERA 2026 BoQ}
+\section{Pavement Intelligence: ASTM PCI, HDM-4 IRI, and Configurable 4-Tier BoQ}
 
 \subsection{ASTM D6433-20 Deduct Value and PCI Formulation}
 For a $100\,\mathrm{m} \times 7.0\,\mathrm{m}$ ($A_{\text{seg}} = 700\,\mathrm{m}^2$) highway block, pothole density per $100\,\mathrm{m}^2$ is $\rho = (N / A_{\text{seg}}) \cdot 100$. Power-law deduct curves fitted to ASTM D6433-20 nomographs compute individual deduct values:
@@ -201,17 +201,17 @@ Let $\TDV = \sum_{j} \mathrm{DV}_j$ and let $q = \sum_j \mathbb{I}(\mathrm{DV}_j
     \label{eq:astm_cdv}
 \end{equation}
 
-\subsection{World Bank HDM-4 IRI and ERA 2026 BoQ Tiers}
-Roughness $\IRI$ ($\mathrm{m/km}$) scales from nominal highway baseline $\IRI_0 = 1.8\,\mathrm{m/km}$ using severity-weighted bump contributions ($0.32, 0.16, 0.07$ for high/med/low potholes; $0.12, 0.05$ for cracks). Based on $(\PCI, \IRI)$, each KP block is classified into four ERA 2026 intervention tiers (Table~\ref{tab:era_tiers}): Full Reconstruction ($\PCI < 40$ or $\IRI \ge 7.0$ at $7,800\,\mathrm{ETB/m}^2$), Mill \& 50\,mm Overlay ($40 \le \PCI < 70$ or $\IRI \ge 4.0$ at $\sim 2,676\,\mathrm{ETB/m}^2$), Localized Patch \& Seal ($70 \le \PCI < 85$ at $2,850\,\mathrm{ETB/m}^2$), and Routine Preservation ($\PCI \ge 85$ at $18,500\,\mathrm{ETB/block}$).
+\subsection{World Bank HDM-4 IRI and System-Defined 4-Tier BoQ Classification}
+Roughness $\IRI$ ($\mathrm{m/km}$) scales from nominal highway baseline $\IRI_0 = 1.8\,\mathrm{m/km}$ using severity-weighted bump contributions ($0.32, 0.16, 0.07$ for high/med/low potholes; $0.12, 0.05$ for cracks). Based on $(\PCI, \IRI)$, RoadEye™ classifies each KP block into four configurable maintenance intervention tiers (Table~\ref{tab:era_tiers}) with default local unit rates adjustable in \texttt{/settings}: Full Reconstruction ($\PCI < 40$ or $\IRI \ge 7.0$ at $7,800\,\mathrm{ETB/m}^2$), Mill \& 50\,mm Overlay ($40 \le \PCI < 70$ or $\IRI \ge 4.0$ at $\sim 2,676\,\mathrm{ETB/m}^2$), Localized Patch \& Seal ($70 \le \PCI < 85$ at $2,850\,\mathrm{ETB/m}^2$), and Routine Preservation ($\PCI \ge 85$ at $18,500\,\mathrm{ETB/block}$).
 
 \begin{table}[htbp]
     \centering
-    \caption{ERA 2026 intervention classification matrix and unit rates.}
+    \caption{System-defined 4-tier maintenance intervention matrix and configurable default unit rates.}
     \label{tab:era_tiers}
     \small
     \begin{tabularx}{\textwidth}{p{3.4cm} p{3.2cm} p{2.4cm} X}
         \toprule
-        \textbf{Intervention Tier} & \textbf{Trigger Condition} & \textbf{Unit Rate} & \textbf{ERA BoQ Work Items} \\
+        \textbf{Intervention Tier} & \textbf{Trigger Condition} & \textbf{Default Unit Rate} & \textbf{Parameterized BoQ Work Items} \\
         \midrule
         Full Reconstruction & $\PCI < 40$ or $\IRI \ge 7.0$ & $7,800\text{ ETB/m}^2$ & Excavation, sub-base, crushed aggregate, 70\,mm HMA \\
         Mill \& 50\,mm Overlay & $40 \le \PCI < 70$ or $\IRI \ge 4.0$ & $\sim 2,676\text{ ETB/m}^2$ & \texttt{ERA-MIL-01}, \texttt{ERA-TC-02}, \texttt{ERA-AC-03}, \texttt{ERA-LAY-04} \\
@@ -288,5 +288,5 @@ To verify numerical consistency across subsystems, the following worked derivati
 \begin{enumerate}
     \item \textbf{Kinematics & TTC (Hazard \#92):} Observed at $d = 6.1\,\mathrm{m}$ and ego speed $v_{\text{ego}} = 39.2\,\mathrm{km/h} = 10.89\,\mathrm{m/s}$. With $L_{\text{bumper}} = 0.0\,\mathrm{m}$ (camera-referenced), $\TTC = 6.1 / 10.89 = 0.56\,\mathrm{s} < 1.0\,\mathrm{s}$, triggering \texttt{IMMEDIATE\_DANGER}.
     \item \textbf{3D Cavity Volumetrics (Hazard \#92):} Footprint area $A = 0.70\,\mathrm{m}^2$, estimated maximum depth $D_{\max} = 9.4\,\mathrm{cm}$, yielding paraboloid/ellipsoid cavity volume $V_{\text{Liters}} = 0.5 \times 0.70 \times 0.094 \times 1000 = 32.9\,\mathrm{L}$.
-    \item \textbf{ERA 2026 Mill & 50\,mm Overlay Unit Rate:} Summing Cold Milling (\texttt{ERA-MIL-01}: $420\,\mathrm{ETB/m}^2$), Tack Coat (\texttt{ERA-TC-02}: $66\,\mathrm{ETB/m}^2$ at $0.55\,\mathrm{L/m}^2$), 50\,mm HMA Supply (\texttt{ERA-AC-03}: $0.12\,\mathrm{t/m}^2 \times 14,500 = 1,740\,\mathrm{ETB/m}^2$), and Paving/Compaction (\texttt{ERA-LAY-04}: $450\,\mathrm{ETB/m}^2$) yields the composite rate $\approx 2,676\,\mathrm{ETB/m}^2$.
+    \item \textbf{Mill & 50\,mm Overlay Composite Unit Rate:} Summing Cold Milling (\texttt{ERA-MIL-01}: $420\,\mathrm{ETB/m}^2$), Tack Coat (\texttt{ERA-TC-02}: $66\,\mathrm{ETB/m}^2$ at $0.55\,\mathrm{L/m}^2$), 50\,mm HMA Supply (\texttt{ERA-AC-03}: $0.12\,\mathrm{t/m}^2 \times 14,500 = 1,740\,\mathrm{ETB/m}^2$), and Paving/Compaction (\texttt{ERA-LAY-04}: $450\,\mathrm{ETB/m}^2$) yields the default composite rate $\approx 2,676\,\mathrm{ETB/m}^2$.
 \end{enumerate}

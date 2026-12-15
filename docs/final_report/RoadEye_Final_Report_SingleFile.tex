@@ -302,7 +302,7 @@ To achieve the general objective, the following specific technical objectives we
     \item \textbf{Automated Commercial Freight Profiling (ANPR):} Implement license plate detection and OCR to classify Ethiopian commercial heavy-vehicle codes (\texttt{3-}, \texttt{4-}, \texttt{TRUCK}) and derive corridor freight proportions automatically.
     \item \textbf{Monocular 3D Cavity Quantification:} Formulate and implement a monocular Shape-from-Shading (SfS) and elliptical footprint estimator (\texttt{Pothole3DDepthEstimator}) to compute surface area ($\mathrm{m}^2$), maximum depth ($D_{\max}$), cavity volume (Liters), and required asphalt repair mass (Tonnes and 25\,kg/50\,kg bags).
     \item \textbf{Multi-Vehicle Spatial De-Duplication:} Develop a Haversine spatial clustering ($\epsilon = 8.0\,\text{m}$) and Bayesian confidence fusion engine (\texttt{SpatialDeDuplicationEngine}) to consolidate redundant patrol sightings into canonical hazards.
-    \item \textbf{Standardized Engineering & Financial Analytics:} Implement ASTM D6433-20 PCI deduct curves, World Bank HDM-4 IRI modeling, itemized ERA 2026 BoQ generation across four intervention tiers, 5-stage Kanban work-order tracking, and FIDIC Clause 11 contractor warranty claim generation.
+    \item \textbf{Standardized Engineering & Financial Analytics:} Implement ASTM D6433-20 PCI deduct curves, World Bank HDM-4 IRI modeling, and a system-designed 4-tier maintenance intervention and itemized Bill of Quantities (BoQ) generator using configurable local/municipal unit rates, alongside 5-stage Kanban work-order tracking and FIDIC Clause 11 contractor warranty claim generation.
     \item \textbf{Leakage-Resistant Mechanism ML & MLOps:} Construct a 23-feature physical mechanism pipeline combining pavement distresses, Open-Meteo ERA5 weather telemetry, and traffic proxies; evaluate Ridge Regression, Random Forest, HistGradientBoosting, and Markov Chain baselines under strict chronological splitting (60-day temporal embargo), Split Conformal Prediction, GroupKFold spatial validation, and strict \texttt{DATA\_PENDING} provenance safeguards.
     \item \textbf{End-to-End Web Application & Verification:} Deliver a responsive Flask 3.0+ web workspace (\texttt{/}, \texttt{/studio}, \texttt{/dashboard}, \texttt{/map}, \texttt{/pavement}, \texttt{/forecast}, \texttt{/incidents}, \texttt{/reports}, \texttt{/fleet}, \texttt{/warranty}, \texttt{/settings}) verified by a comprehensive automated unit and integration test suite.
 \end{enumerate}
@@ -316,7 +316,7 @@ To achieve the general objective, the following specific technical objectives we
 
 \section{Technical and Practical Contributions}
 \begin{enumerate}
-    \item \textbf{Unified Vision-to-BoQ Pipeline:} Bridges the gap between raw dashcam pixels and actionable ERA 2026 engineering Bills of Quantities (BoQ) with itemized Tonnes of HMA, Liters of K1-60 tack coat, and ETB/USD estimates.
+    \item \textbf{Unified Vision-to-BoQ Pipeline:} Bridges the gap between raw dashcam pixels and actionable engineering Bills of Quantities (BoQ) with itemized Tonnes of HMA, Liters of tack coat, and configurable ETB/USD cost estimates.
     \item \textbf{Scientific Data Integrity & Anti-Leakage Architecture:} Introduces a reproducible model governance pattern featuring unclamped date-based target matching, 60-day temporal embargo, 23-dimensional artifact guards, Split Conformal Prediction intervals, and automatic rejection of synthetic weights from production disk storage.
     \item \textbf{Bilingual Ethiopian Localization:} Provides native Amharic and English ADAS voice alerts, condition labels, and localized Ethiopian license-plate freight classification.
     \item \textbf{Production-Grade MLOps & Clean Web Workspace:} Integrates real-time covariate/concept drift monitoring, permutation feature explainability, FIDIC Clause 11 contractor warranty management, and single-variable-per-column operational tables.
@@ -348,8 +348,8 @@ Quantifying roadway surface health requires standardized, reproducible engineeri
 \subsection{Monocular Perspective Geometry and Shape-from-Shading}
 While LiDAR and stereo rigs provide direct 3D point clouds, their cost prohibits fleet-wide deployment on municipal and commercial vehicles. Monocular computer vision estimates ground distance $d$ using pinhole perspective geometry under a planar road assumption: given camera mounting height $H_c$, downward pitch angle $\theta_{\text{tilt}}$, focal length $f_y$ in pixels, and bounding-box bottom row $y_{\text{bot}}$, the depression angle below the horizontal is $\phi = \theta_{\text{tilt}} + \arctan((y_{\text{bot}} - c_y)/f_y)$, yielding $d = H_c / \tan(\phi)$. Subsequently, Shape-from-Shading (SfS) and optical shadow-contrast cues relate cavity aperture geometry and interior luminance attenuation to estimated cavity depth $D_{\max}$ and paraboloid/ellipsoid volume.
 
-\subsection{Ethiopian Roads Administration (ERA) Costing and FIDIC Warranties}
-Under ERA 2025/2026 technical specifications, highway rehabilitation interventions are stratified by structural severity: Routine Preservation, Localized Patch \& Seal, Cold Planar Milling ($50\,\mathrm{mm}$) with Tack Coat (K1-60) and HMA Concrete Overlay, and Full-Depth Reconstruction. Furthermore, newly constructed or rehabilitated corridors are governed by international \textbf{FIDIC Clause 11} Defect Liability Period (DLP) contracts, holding contractors financially liable for premature defects appearing within the warranty window.
+\subsection{Configurable Maintenance Tiers, BoQ Costing, and FIDIC Warranties}
+To translate pavement condition scores into actionable budgets, RoadEye™ implements a four-tier maintenance intervention framework—Routine Preservation, Localized Patch \& Seal, Cold Planar Milling ($50\,\mathrm{mm}$) with Tack Coat and HMA Concrete Overlay, and Full-Depth Reconstruction—paired with configurable local unit rates (ETB/$\mathrm{m}^2$) that road authorities can adjust to match current municipal or ERA contract schedules. Furthermore, newly constructed or rehabilitated corridors are governed by international \textbf{FIDIC Clause 11} Defect Liability Period (DLP) contracts, holding contractors financially liable for premature defects appearing within the warranty window.
 
 \section{Computer Vision for Road Distress Detection and ANPR}
 Deep convolutional one-stage detectors—specifically the \textbf{YOLO (You Only Look Once)} family (YOLOv8)—have become the de facto standard for real-time pavement distress detection due to their single-pass inference speed ($<30\,\mathrm{ms/frame}$ on modern GPUs) and strong multi-scale feature pyramid representations (PANet/FPN). When combined with \textbf{ByteTrack} multi-object tracking, which associates both high- and low-confidence bounding boxes across consecutive video frames using Kalman filtering and Intersection-over-Union (IoU) matching, systems eliminate transient frame-by-frame flicker and maintain persistent defect IDs.
@@ -388,7 +388,7 @@ Table~\ref{tab:lit_comparison} synthesizes representative approaches in automate
         LiDAR / Laser Profilometers & High-precision 3D point clouds & Direct rutting & Offline statistical & Prohibitive hardware cost (\$50k--\$200k) for developing corridors. \\
         Static Markov HDM-4 Tools & Manual visual survey & Manual BoQ lookup & Fixed climate multipliers & Slow manual input; rigid seasonal multipliers ignore state dependence. \\
         Smartphone Accelerometer Apps & Z-axis vibration spikes & Roughness proxy & Crowdsourced clustering & Cannot measure crack density, cavity volume, or forward TTC. \\
-        \textbf{RoadEye™ (This Work)} & \textbf{YOLOv8 + ByteTrack + ANPR} & \textbf{Monocular SfS + ASTM PCI + ERA 2026 BoQ} & \textbf{23-feature ML + Conformal + Embargo} & \textbf{Addresses end-to-end pipeline with strict \texttt{DATA\_PENDING} guard.} \\
+        \textbf{RoadEye™ (This Work)} & \textbf{YOLOv8 + ByteTrack + ANPR} & \textbf{Monocular SfS + ASTM PCI + 4-Tier BoQ} & \textbf{23-feature ML + Conformal + Embargo} & \textbf{Addresses end-to-end pipeline with strict \texttt{DATA\_PENDING} guard.} \\
         \bottomrule
     \end{tabularx}
 \end{table}
@@ -405,7 +405,7 @@ In summary, existing literature rarely unifies low-cost monocular 3D distress es
 RoadEye™ serves four primary stakeholder groups across highway operations and civil asset management:
 \begin{enumerate}
     \item \textbf{Commercial & Public Drivers:} Require real-time, low-latency visual and Amharic/English audio alerts for immediate-danger potholes and slow-moving lead vehicles.
-    \item \textbf{Highway & Pavement Engineers (ERA / Municipal Authorities):} Require GPS-indexed, de-duplicated defect ledgers, ASTM D6433 PCI and HDM-4 IRI scores per Kilometer Post (KP) block, 3D asphalt volume estimates, and itemized ERA 2026 Bills of Quantities (BoQ).
+    \item \textbf{Highway & Pavement Engineers (ERA / Municipal Authorities):} Require GPS-indexed, de-duplicated defect ledgers, ASTM D6433 PCI and HDM-4 IRI scores per Kilometer Post (KP) block, 3D asphalt volume estimates, and itemized Bills of Quantities (BoQ) with configurable local unit rates.
     \item \textbf{Maintenance Contractors & Contract Administrators:} Require structured work orders (5-stage Kanban workflow) and printable FIDIC Clause 11 Defect Liability Period (DLP) warranty claim notices.
     \item \textbf{Data Scientists & MLOps Auditors:} Require leakage-resistant chronological validation, strict separation of genuine field data from synthetic test fixtures, drift diagnostics, and permutation feature explainability.
 \end{enumerate}
@@ -425,7 +425,7 @@ Table~\ref{tab:requirements_summary} summarizes the core functional and non-func
         FR-02 & ADAS Safety & Compute perspective distance $d$, relative $\TTC$, and trigger bilingual Amharic/English alerts. & \texttt{risk/ttc\_calculator.py} \\
         FR-03 & 3D Volumetrics & Estimate $D_{\max}$ (cm), surface area ($\mathrm{m}^2$), volume (L), and asphalt Tonnes/bags. & \texttt{risk/volumetric\_estimator.py} \\
         FR-04 & De-duplication & Merge multi-pass detections within $\epsilon = 8.0\,\text{m}$ via Bayesian fusion. & \texttt{risk/fleet\_crowdsourcing.py} \\
-        FR-05 & Pavement BoQ & Compute ASTM D6433 PCI, HDM-4 IRI, and 4-tier ERA 2026 BoQ per KP block. & \texttt{risk/pavement\_intelligence.py} \\
+        FR-05 & Pavement BoQ & Compute ASTM D6433 PCI, HDM-4 IRI, and 4-tier BoQ per KP block. & \texttt{risk/pavement\_intelligence.py} \\
         FR-06 & ML Forecasting & Predict 7d/30d/60d PCI with 23 mechanism features and $95\%$ conformal bounds. & \texttt{risk/ml\_deterioration\_predictor.py} \\
         FR-07 & Governance & Block synthetic fixtures from production disk; enforce \texttt{DATA\_PENDING} if $<3$ dates. & \texttt{risk/ml\_dataset\_builder.py} \\
         NFR-01 & Data Clarity & Enforce strictly 1 variable per table column across all web dashboard tables. & \texttt{web/templates/*.html} \\
@@ -512,7 +512,7 @@ Figure~\ref{fig:system_architecture} illustrates the four-layer architecture of 
         % Layer 2: Engineering & Risk
         \node[box, below=1.2cm of video] (sfs) {Monocular 3D SfS \& Volume (\texttt{volumetric})};
         \node[box, right=of sfs] (fleet) {Haversine Clustering \& Bayesian Fusion};
-        \node[box, right=of fleet] (pci) {ASTM PCI, HDM-4 IRI \& ERA 2026 BoQ};
+        \node[box, right=of fleet] (pci) {ASTM PCI, HDM-4 IRI \& 4-Tier BoQ};
 
         % Layer 3: ML & Persistence
         \node[box, below=1.2cm of sfs] (ml) {23-Feature ETL \& Ridge / Conformal ML};
@@ -724,7 +724,7 @@ Confidence gain is $\Delta c = P_{\text{fused}} - \max_i c_i$, distinguishing pr
     \end{algorithmic}
 \end{algorithm}
 
-\section{Pavement Intelligence: ASTM PCI, HDM-4 IRI, and ERA 2026 BoQ}
+\section{Pavement Intelligence: ASTM PCI, HDM-4 IRI, and Configurable 4-Tier BoQ}
 
 \subsection{ASTM D6433-20 Deduct Value and PCI Formulation}
 For a $100\,\mathrm{m} \times 7.0\,\mathrm{m}$ ($A_{\text{seg}} = 700\,\mathrm{m}^2$) highway block, pothole density per $100\,\mathrm{m}^2$ is $\rho = (N / A_{\text{seg}}) \cdot 100$. Power-law deduct curves fitted to ASTM D6433-20 nomographs compute individual deduct values:
@@ -748,17 +748,17 @@ Let $\TDV = \sum_{j} \mathrm{DV}_j$ and let $q = \sum_j \mathbb{I}(\mathrm{DV}_j
     \label{eq:astm_cdv}
 \end{equation}
 
-\subsection{World Bank HDM-4 IRI and ERA 2026 BoQ Tiers}
-Roughness $\IRI$ ($\mathrm{m/km}$) scales from nominal highway baseline $\IRI_0 = 1.8\,\mathrm{m/km}$ using severity-weighted bump contributions ($0.32, 0.16, 0.07$ for high/med/low potholes; $0.12, 0.05$ for cracks). Based on $(\PCI, \IRI)$, each KP block is classified into four ERA 2026 intervention tiers (Table~\ref{tab:era_tiers}): Full Reconstruction ($\PCI < 40$ or $\IRI \ge 7.0$ at $7,800\,\mathrm{ETB/m}^2$), Mill \& 50\,mm Overlay ($40 \le \PCI < 70$ or $\IRI \ge 4.0$ at $\sim 2,676\,\mathrm{ETB/m}^2$), Localized Patch \& Seal ($70 \le \PCI < 85$ at $2,850\,\mathrm{ETB/m}^2$), and Routine Preservation ($\PCI \ge 85$ at $18,500\,\mathrm{ETB/block}$).
+\subsection{World Bank HDM-4 IRI and System-Defined 4-Tier BoQ Classification}
+Roughness $\IRI$ ($\mathrm{m/km}$) scales from nominal highway baseline $\IRI_0 = 1.8\,\mathrm{m/km}$ using severity-weighted bump contributions ($0.32, 0.16, 0.07$ for high/med/low potholes; $0.12, 0.05$ for cracks). Based on $(\PCI, \IRI)$, RoadEye™ classifies each KP block into four configurable maintenance intervention tiers (Table~\ref{tab:era_tiers}) with default local unit rates adjustable in \texttt{/settings}: Full Reconstruction ($\PCI < 40$ or $\IRI \ge 7.0$ at $7,800\,\mathrm{ETB/m}^2$), Mill \& 50\,mm Overlay ($40 \le \PCI < 70$ or $\IRI \ge 4.0$ at $\sim 2,676\,\mathrm{ETB/m}^2$), Localized Patch \& Seal ($70 \le \PCI < 85$ at $2,850\,\mathrm{ETB/m}^2$), and Routine Preservation ($\PCI \ge 85$ at $18,500\,\mathrm{ETB/block}$).
 
 \begin{table}[htbp]
     \centering
-    \caption{ERA 2026 intervention classification matrix and unit rates.}
+    \caption{System-defined 4-tier maintenance intervention matrix and configurable default unit rates.}
     \label{tab:era_tiers}
     \small
     \begin{tabularx}{\textwidth}{p{3.4cm} p{3.2cm} p{2.4cm} X}
         \toprule
-        \textbf{Intervention Tier} & \textbf{Trigger Condition} & \textbf{Unit Rate} & \textbf{ERA BoQ Work Items} \\
+        \textbf{Intervention Tier} & \textbf{Trigger Condition} & \textbf{Default Unit Rate} & \textbf{Parameterized BoQ Work Items} \\
         \midrule
         Full Reconstruction & $\PCI < 40$ or $\IRI \ge 7.0$ & $7,800\text{ ETB/m}^2$ & Excavation, sub-base, crushed aggregate, 70\,mm HMA \\
         Mill \& 50\,mm Overlay & $40 \le \PCI < 70$ or $\IRI \ge 4.0$ & $\sim 2,676\text{ ETB/m}^2$ & \texttt{ERA-MIL-01}, \texttt{ERA-TC-02}, \texttt{ERA-AC-03}, \texttt{ERA-LAY-04} \\
@@ -835,7 +835,7 @@ To verify numerical consistency across subsystems, the following worked derivati
 \begin{enumerate}
     \item \textbf{Kinematics & TTC (Hazard \#92):} Observed at $d = 6.1\,\mathrm{m}$ and ego speed $v_{\text{ego}} = 39.2\,\mathrm{km/h} = 10.89\,\mathrm{m/s}$. With $L_{\text{bumper}} = 0.0\,\mathrm{m}$ (camera-referenced), $\TTC = 6.1 / 10.89 = 0.56\,\mathrm{s} < 1.0\,\mathrm{s}$, triggering \texttt{IMMEDIATE\_DANGER}.
     \item \textbf{3D Cavity Volumetrics (Hazard \#92):} Footprint area $A = 0.70\,\mathrm{m}^2$, estimated maximum depth $D_{\max} = 9.4\,\mathrm{cm}$, yielding paraboloid/ellipsoid cavity volume $V_{\text{Liters}} = 0.5 \times 0.70 \times 0.094 \times 1000 = 32.9\,\mathrm{L}$.
-    \item \textbf{ERA 2026 Mill & 50\,mm Overlay Unit Rate:} Summing Cold Milling (\texttt{ERA-MIL-01}: $420\,\mathrm{ETB/m}^2$), Tack Coat (\texttt{ERA-TC-02}: $66\,\mathrm{ETB/m}^2$ at $0.55\,\mathrm{L/m}^2$), 50\,mm HMA Supply (\texttt{ERA-AC-03}: $0.12\,\mathrm{t/m}^2 \times 14,500 = 1,740\,\mathrm{ETB/m}^2$), and Paving/Compaction (\texttt{ERA-LAY-04}: $450\,\mathrm{ETB/m}^2$) yields the composite rate $\approx 2,676\,\mathrm{ETB/m}^2$.
+    \item \textbf{Mill & 50\,mm Overlay Composite Unit Rate:} Summing Cold Milling (\texttt{ERA-MIL-01}: $420\,\mathrm{ETB/m}^2$), Tack Coat (\texttt{ERA-TC-02}: $66\,\mathrm{ETB/m}^2$ at $0.55\,\mathrm{L/m}^2$), 50\,mm HMA Supply (\texttt{ERA-AC-03}: $0.12\,\mathrm{t/m}^2 \times 14,500 = 1,740\,\mathrm{ETB/m}^2$), and Paving/Compaction (\texttt{ERA-LAY-04}: $450\,\mathrm{ETB/m}^2$) yields the default composite rate $\approx 2,676\,\mathrm{ETB/m}^2$.
 \end{enumerate}
 
 % === END chapters/04_design_implementation ===
@@ -983,7 +983,7 @@ This project designed, implemented, and verified \textbf{RoadEye™}, a generali
         2 & Automated ANPR Freight Profiling & \textbf{Achieved} & 2,415 plate readings classified ($57.1\%$ heavy freight). \\
         3 & Monocular 3D Depth \& Volume & \textbf{Achieved} & \texttt{Pothole3DDepthEstimator} computes $D_{\max}$, $A$, $V_{\text{Liters}}$, Tonnes. \\
         4 & Fleet Spatial De-Duplication & \textbf{Achieved} & 101 raw detections consolidated into 67 canonical hazards ($\epsilon = 8.0\,\mathrm{m}$). \\
-        5 & ASTM PCI, HDM-4 IRI, ERA BoQ & \textbf{Achieved} & 4-tier BoQ, 5-stage Kanban work orders, FIDIC Clause 11 DLP active. \\
+        5 & ASTM PCI, HDM-4 IRI, 4-Tier BoQ & \textbf{Achieved} & 4-tier configurable BoQ, 5-stage Kanban work orders, FIDIC Clause 11 DLP active. \\
         6 & Leakage-Resistant ML & \textbf{Architecture Verified; Field Pending} & 23 features, 60-day embargo, Ridge $\MAE = 0.64$, conformal $\hat{q}_{0.95}=1.83$; locked in \texttt{DATA\_PENDING} until $\ge 3$ field dates. \\
         7 & Web Workspace \& Test Suite & \textbf{Achieved} & 183/183 tests pass ($41.566\,\mathrm{s}$); single-variable tables live on \texttt{/incidents}, \texttt{/reports}, \texttt{/fleet}. \\
         \bottomrule
@@ -991,7 +991,7 @@ This project designed, implemented, and verified \textbf{RoadEye™}, a generali
 \end{table}
 
 \section{Technical and Practical Implications}
-For highway authorities such as the Ethiopian Roads Administration (ERA) and municipal road bureaus, RoadEye™ demonstrates that low-cost vehicle-mounted dashcams can replace hazardous manual visual surveys while producing standardized ASTM D6433 PCI scores, World Bank IRI estimates, and itemized ERA 2026 Bills of Quantities. Spatial de-duplication prevents double-counting in maintenance budgets, and FIDIC Clause 11 DLP tracking enables automated accountability when newly paved corridors fail prematurely under contractor warranty.
+For highway authorities such as the Ethiopian Roads Administration (ERA) and municipal road bureaus, RoadEye™ demonstrates that low-cost vehicle-mounted dashcams can replace hazardous manual visual surveys while producing standardized ASTM D6433 PCI scores, World Bank IRI estimates, and itemized Bills of Quantities using configurable local unit rates. Spatial de-duplication prevents double-counting in maintenance budgets, and FIDIC Clause 11 DLP tracking enables automated accountability when newly paved corridors fail prematurely under contractor warranty.
 
 From a machine learning engineering perspective, the independent audit and remediation carried out in this project highlight two critical lessons for infrastructure AI:
 \begin{enumerate}
@@ -1200,12 +1200,12 @@ Table~\ref{tab:api_endpoints} documents the primary page routes and JSON REST en
     \endhead
     GET & \texttt{/}, \texttt{/dashboard}, \texttt{/studio} & Landing page, executive dashboard, and AI video studio \\
     GET & \texttt{/incidents}, \texttt{/reports}, \texttt{/fleet} & Single-variable defect ledger, Kanban/table work orders, fleet fusion \\
-    GET & \texttt{/map}, \texttt{/pavement}, \texttt{/forecast} & Live GIS patrol map, ASTM PCI/ERA BoQ, ML forecast simulator \\
+    GET & \texttt{/map}, \texttt{/pavement}, \texttt{/forecast} & Live GIS patrol map, ASTM PCI/4-Tier BoQ, ML forecast simulator \\
     GET & \texttt{/warranty}, \texttt{/settings} & FIDIC Clause 11 contractor DLP registry and municipal unit rates \\
     GET & \texttt{/api/predictions/summary} & Active ML model metadata, \texttt{DATA\_PENDING} status, benchmark metrics \\
     GET & \texttt{/api/predictions/segments} & Per-segment 7d/30d/60d PCI forecasts with $95\%$ conformal bounds \\
     POST & \texttt{/api/predictions/retrain} & Trigger genuine-mode model retraining after new field surveys \\
-    GET & \texttt{/api/pavement/assessment} & Segment-level ASTM PCI, HDM-4 IRI, and ERA 2026 BoQ schedules \\
+    GET & \texttt{/api/pavement/assessment} & Segment-level ASTM PCI, HDM-4 IRI, and 4-tier BoQ schedules \\
     GET & \texttt{/api/fleet/deduplicated} & Haversine-clustered canonical hazards and Bayesian fusion stats \\
     \bottomrule
 \end{longtable}

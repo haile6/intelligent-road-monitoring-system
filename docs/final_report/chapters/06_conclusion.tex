@@ -16,7 +16,7 @@ This project designed, implemented, and verified \textbf{RoadEye™}, a generali
         2 & Automated ANPR Freight Profiling & \textbf{Achieved} & 2,415 plate readings classified ($57.1\%$ heavy freight). \\
         3 & Monocular 3D Depth \& Volume & \textbf{Achieved} & \texttt{Pothole3DDepthEstimator} computes $D_{\max}$, $A$, $V_{\text{Liters}}$, Tonnes. \\
         4 & Fleet Spatial De-Duplication & \textbf{Achieved} & 101 raw detections consolidated into 67 canonical hazards ($\epsilon = 8.0\,\mathrm{m}$). \\
-        5 & ASTM PCI, HDM-4 IRI, ERA BoQ & \textbf{Achieved} & 4-tier BoQ, 5-stage Kanban work orders, FIDIC Clause 11 DLP active. \\
+        5 & ASTM PCI, HDM-4 IRI, 4-Tier BoQ & \textbf{Achieved} & 4-tier configurable BoQ, 5-stage Kanban work orders, FIDIC Clause 11 DLP active. \\
         6 & Leakage-Resistant ML & \textbf{Architecture Verified; Field Pending} & 23 features, 60-day embargo, Ridge $\MAE = 0.64$, conformal $\hat{q}_{0.95}=1.83$; locked in \texttt{DATA\_PENDING} until $\ge 3$ field dates. \\
         7 & Web Workspace \& Test Suite & \textbf{Achieved} & 183/183 tests pass ($41.566\,\mathrm{s}$); single-variable tables live on \texttt{/incidents}, \texttt{/reports}, \texttt{/fleet}. \\
         \bottomrule
@@ -24,7 +24,7 @@ This project designed, implemented, and verified \textbf{RoadEye™}, a generali
 \end{table}
 
 \section{Technical and Practical Implications}
-For highway authorities such as the Ethiopian Roads Administration (ERA) and municipal road bureaus, RoadEye™ demonstrates that low-cost vehicle-mounted dashcams can replace hazardous manual visual surveys while producing standardized ASTM D6433 PCI scores, World Bank IRI estimates, and itemized ERA 2026 Bills of Quantities. Spatial de-duplication prevents double-counting in maintenance budgets, and FIDIC Clause 11 DLP tracking enables automated accountability when newly paved corridors fail prematurely under contractor warranty.
+For highway authorities such as the Ethiopian Roads Administration (ERA) and municipal road bureaus, RoadEye™ demonstrates that low-cost vehicle-mounted dashcams can replace hazardous manual visual surveys while producing standardized ASTM D6433 PCI scores, World Bank IRI estimates, and itemized Bills of Quantities using configurable local unit rates. Spatial de-duplication prevents double-counting in maintenance budgets, and FIDIC Clause 11 DLP tracking enables automated accountability when newly paved corridors fail prematurely under contractor warranty.
 
 From a machine learning engineering perspective, the independent audit and remediation carried out in this project highlight two critical lessons for infrastructure AI:
 \begin{enumerate}

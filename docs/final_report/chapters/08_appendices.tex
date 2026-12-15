@@ -115,12 +115,12 @@ Table~\ref{tab:api_endpoints} documents the primary page routes and JSON REST en
     \endhead
     GET & \texttt{/}, \texttt{/dashboard}, \texttt{/studio} & Landing page, executive dashboard, and AI video studio \\
     GET & \texttt{/incidents}, \texttt{/reports}, \texttt{/fleet} & Single-variable defect ledger, Kanban/table work orders, fleet fusion \\
-    GET & \texttt{/map}, \texttt{/pavement}, \texttt{/forecast} & Live GIS patrol map, ASTM PCI/ERA BoQ, ML forecast simulator \\
+    GET & \texttt{/map}, \texttt{/pavement}, \texttt{/forecast} & Live GIS patrol map, ASTM PCI/4-Tier BoQ, ML forecast simulator \\
     GET & \texttt{/warranty}, \texttt{/settings} & FIDIC Clause 11 contractor DLP registry and municipal unit rates \\
     GET & \texttt{/api/predictions/summary} & Active ML model metadata, \texttt{DATA\_PENDING} status, benchmark metrics \\
     GET & \texttt{/api/predictions/segments} & Per-segment 7d/30d/60d PCI forecasts with $95\%$ conformal bounds \\
     POST & \texttt{/api/predictions/retrain} & Trigger genuine-mode model retraining after new field surveys \\
-    GET & \texttt{/api/pavement/assessment} & Segment-level ASTM PCI, HDM-4 IRI, and ERA 2026 BoQ schedules \\
+    GET & \texttt{/api/pavement/assessment} & Segment-level ASTM PCI, HDM-4 IRI, and 4-tier BoQ schedules \\
     GET & \texttt{/api/fleet/deduplicated} & Haversine-clustered canonical hazards and Bayesian fusion stats \\
     \bottomrule
 \end{longtable}
