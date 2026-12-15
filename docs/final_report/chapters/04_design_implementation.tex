@@ -13,24 +13,25 @@ The RoadEye™ codebase is modularized into cohesive domain packages following s
 \end{itemize}
 
 \section{Database Schema and Data Governance}
-Persistence is managed in SQLite~3 (\texttt{database/road\_monitoring.db}) via \texttt{database/db\_manager.py}. Table~\ref{tab:db_schema} documents the seven operational tables, their primary keys, key columns, and verified row counts.
+Persistence is managed in SQLite~3 (\texttt{database/road\_monitoring.db}) via \texttt{database/db\_manager.py}. Table~\ref{tab:db_schema} documents the operational database tables, their primary keys, and core engineering attributes.
 
 \begin{table}[htbp]
     \centering
-    \caption{SQLite~3 database schema and verified record counts in \texttt{database/road\_monitoring.db}.}
+    \caption{SQLite~3 database schema in \texttt{database/road\_monitoring.db}.}
     \label{tab:db_schema}
     \small
     \begin{tabularx}{\textwidth}{p{3.8cm} p{1.6cm} X}
         \toprule
-        \textbf{Table Name} & \textbf{Row Count} & \textbf{Key Attributes \& Engineering Purpose} \\
+        \textbf{Table Name} & \textbf{Primary Key} & \textbf{Key Attributes \& Engineering Purpose} \\
         \midrule
-        \texttt{incidents} & 101 & \texttt{id}, \texttt{defect\_type}, \texttt{confidence}, \texttt{distance\_m}, \texttt{ttc\_s}, \texttt{speed\_kmh}, \texttt{latitude}, \texttt{longitude}, \texttt{depth\_max\_cm}, \texttt{surface\_area\_m2}, \texttt{cavity\_volume\_liters}, \texttt{max\_risk\_level}, \texttt{structural\_severity}, \texttt{workflow\_status}. \\
-        \texttt{plate\_readings} & 2,415 & \texttt{id}, \texttt{plate\_text}, \texttt{confidence}, \texttt{vehicle\_class}, \texttt{is\_heavy\_freight}, \texttt{frame\_number}, \texttt{timestamp\_s}. \\
-        \texttt{road\_contractors} & 36 & \texttt{id}, \texttt{contractor\_name}, \texttt{corridor\_name}, \texttt{kp\_start}, \texttt{kp\_end}, \texttt{lat\_min}, \texttt{lat\_max}, \texttt{dlp\_expiry\_date}, \texttt{contract\_value\_etb}, \texttt{warranty\_status}. \\
-        \texttt{weather\_observations} & 140 & \texttt{id}, \texttt{obs\_date}, \texttt{latitude}, \texttt{longitude}, \texttt{rain\_mm}, \texttt{temp\_c}, \texttt{humidity\_pct}, \texttt{source} (Open-Meteo ERA5). \\
-        \texttt{unified\_road\_observations} & 378 & \texttt{id}, \texttt{segment\_id}, \texttt{obs\_date}, \texttt{pci}, \texttt{iri}, \texttt{pothole\_count}, \texttt{crack\_count}, \texttt{data\_provenance}. \\
-        \texttt{system\_settings} & 32 & \texttt{key}, \texttt{value} (ERA 2026 BoQ unit rates, ASTM calibration exponents, alert thresholds). \\
-        \texttt{pipeline\_runs} & 6 & \texttt{id}, \texttt{video\_path}, \texttt{status}, \texttt{exit\_code}, \texttt{started\_at}, \texttt{finished\_at}. \\
+        \texttt{incidents} & \texttt{id} & \texttt{defect\_type}, \texttt{confidence}, \texttt{distance\_m}, \texttt{ttc\_s}, \texttt{speed\_kmh}, \texttt{latitude}, \texttt{longitude}, \texttt{depth\_max\_cm}, \texttt{surface\_area\_m2}, \texttt{cavity\_volume\_liters}, \texttt{max\_risk\_level}, \texttt{structural\_severity}, \texttt{workflow\_status}. \\
+        \texttt{plate\_readings} & \texttt{id} & \texttt{plate\_text}, \texttt{confidence}, \texttt{vehicle\_class}, \texttt{is\_heavy\_freight}, \texttt{frame\_number}, \texttt{timestamp\_s}. \\
+        \texttt{road\_contractors} & \texttt{id} & \texttt{contractor\_name}, \texttt{corridor\_name}, \texttt{kp\_start}, \texttt{kp\_end}, \texttt{lat\_min}, \texttt{lat\_max}, \texttt{dlp\_expiry\_date}, \texttt{contract\_value\_etb}, \texttt{warranty\_status}. \\
+        \texttt{weather\_observations} & \texttt{id} & \texttt{obs\_date}, \texttt{latitude}, \texttt{longitude}, \texttt{rain\_mm}, \texttt{temp\_c}, \texttt{humidity\_pct}, \texttt{source} (Open-Meteo ERA5). \\
+        \texttt{unified\_road\_observations} & \texttt{id} & \texttt{segment\_id}, \texttt{obs\_date}, \texttt{pci}, \texttt{iri}, \texttt{pothole\_count}, \texttt{crack\_count}, \texttt{data\_provenance}. \\
+        \texttt{system\_settings} & \texttt{key} & \texttt{value} (configurable maintenance unit rates, calibration exponents, alert thresholds). \\
+        \texttt{pipeline\_runs} & \texttt{id} & \texttt{video\_path}, \texttt{status}, \texttt{exit\_code}, \texttt{started\_at}, \texttt{finished\_at}. \\
+        \texttt{users} & \texttt{id} & \texttt{username} (unique), \texttt{password\_hash}, \texttt{full\_name}, \texttt{role}, \texttt{organization}, \texttt{is\_active}. \\
         \bottomrule
     \end{tabularx}
 \end{table}
