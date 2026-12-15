@@ -95,7 +95,7 @@ ROLE_PERMISSIONS = {
     },
 }
 
-_PUBLIC_PATHS = ("/", "/login", "/logout", "/manifest.json", "/sw.js", "/favicon.ico")
+_PUBLIC_PATHS = ("/", "/login", "/logout", "/download/report", "/manifest.json", "/sw.js", "/favicon.ico")
 
 
 @app.before_request
@@ -2792,6 +2792,15 @@ def logout_view():
     """Clear active role session and return to login portal."""
     session.clear()
     return redirect(url_for("login_view"))
+
+
+@app.route("/download/report")
+def download_final_report():
+    """Download the formatted RoadEye Final Project Report (.docx)."""
+    report_path = os.path.join(BASE_DIR, "docs", "final_report", "RoadEye_Final_Report.docx")
+    if not os.path.exists(report_path):
+        return "Report file not found", 404
+    return send_file(report_path, as_attachment=True, download_name="RoadEye_Final_Report.docx")
 
 
 @app.route("/assistant")
