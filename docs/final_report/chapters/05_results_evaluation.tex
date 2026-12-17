@@ -1,118 +1,191 @@
-\chapter{Results, Evaluation and Discussion}
+\chapter{Results, Evaluation and Discussion}\label{ch:5}
 
-\section{Dataset Summaries and Empirical Field Audit}
-Before evaluating predictive models, \texttt{MLDatasetBuilder.audit\_genuine\_dataset()} audited the operational SQLite database (\texttt{database/road\_monitoring.db}). Table~\ref{tab:dataset_audit} summarizes the exact verified counts across genuine field records and isolated synthetic benchmark fixtures.
+\section{Introduction}\label{sec:5.1}
+This chapter presents the experimental results, database observations, system evaluation, and critical discussion of the \textbf{RoadEye} platform. Results are organized across seven verified evaluation areas: (1) local dataset composition, (2) \texttt{YOLO11s} held-out road-damage detection, (3) ANPR traffic-composition observations, (4) GPS-based hazard consolidation, (5) pavement condition and rehabilitation cost estimates, (6) isolated synthetic machine-learning (ML) deterioration benchmarks, and (7) automated software verification. Throughout the chapter, measured test-split metrics, computed engineering proxies, and synthetic ML benchmarks are strictly separated.
 
-\begin{table}[htbp]
-    \centering
-    \caption{Verified dataset audit summary (\texttt{database/road\_monitoring.db} and benchmark fixtures).}
-    \label{tab:dataset_audit}
-    \small
-    \begin{tabularx}{\textwidth}{p{4.5cm} p{2.8cm} X}
-        \toprule
-        \textbf{Dataset / Audit Dimension} & \textbf{Measured Value} & \textbf{Provenance \& Engineering Note} \\
-        \midrule
-        Raw \texttt{incidents} records & 101 detections & Pilot dashcam detections from Debre Berhan corridor (Route A2) \\
-        Canonical de-duplicated hazards & 67 hazards & Output of Haversine ($\epsilon = 8.0\,\mathrm{m}$) + Bayesian fusion \\
-        \texttt{plate\_readings} (ANPR) & 2,415 reads & Automatic commercial freight classification ($57.1\%$ heavy) \\
-        \texttt{weather\_observations} & 140 daily rows & Open-Meteo ERA5 reanalysis for Debre Berhan ($9.68^\circ\text{N}, 39.53^\circ\text{E}$) \\
-        \texttt{road\_contractors} & 36 contracts & Contractor warranty boundaries and expiry dates \\
-        Genuine survey dates present & 2 dates & \texttt{2026-10-20} and \texttt{2026-11-16} (both dry \textit{Bega} season) \\
-        Wet-season (\textit{Kiremt}) surveys & 0 observations & Production ML status locked to \texttt{DATA\_PENDING} \\
-        Unclamped benchmark samples & 210 samples & \texttt{SYNTHETIC\_BENCHMARK\_TEST\_DATA} (168 tail rows dropped; $0.0\%$ clamped) \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-
-\section{Experimental Settings and Reproducibility Configuration}
-All machine learning benchmarks were executed on the isolated \texttt{SYNTHETIC\_BENCHMARK\_TEST\_DATA} fixture (tagged explicitly in memory, never persisted to disk) using chronological date partitioning ($70\%$ train, $15\%$ validation, $15\%$ held-out test) with \texttt{TEMPORAL\_EMBARGO\_DAYS = 60} and $23$-dimensional standardized mechanism features:
-\begin{itemize}
-    \item \textbf{Ridge Regression (L2):} Regularization $\alpha = 2.0$, \texttt{StandardScaler} fit solely on $\mathcal{D}_{\text{train}}$.
-    \item \textbf{Random Forest Regressor:} $N_{\text{trees}} = 40$, $\text{max\_depth} = 6$, fixed random seed for reproducibility.
-    \item \textbf{HistGradientBoosting Regressor:} $\text{max\_iter} = 50$, $\text{max\_bins} = 255$.
-    \item \textbf{Data-Driven Markov Chain:} 5 discrete PCI condition states with empirical transition matrix $\mathbf{P}$.
-\end{itemize}
-
-\section{Held-Out Benchmark Results and Baseline Comparison}
-Table~\ref{tab:benchmark_30d} reports out-of-sample performance on the held-out chronological test split ($\mathcal{D}_{\text{test}}$, $15\%$) for the 30-day PCI deterioration horizon.
+\section{Dataset and Experimental Results}\label{sec:5.2}
+The local Debre Berhan road-damage dataset (\texttt{data/custom\_dataset/}) comprises 725 manually collected road images and 1,008 CVAT-annotated bounding boxes across two classes: \texttt{alligator\_crack} (285 boxes, 28.27\%) and \texttt{pothole} (723 boxes, 71.73\%). Table~\ref{tab:ch5_dataset} details the train, validation, and held-out test partitions, and Figure~\ref{fig:ch5_dataset_chart} visualizes the class imbalance across splits.
 
 \begin{table}[htbp]
     \centering
-    \caption{30-day held-out test split benchmark (\texttt{SYNTHETIC\_BENCHMARK\_TEST\_DATA}, 70/15/15 chronological split).}
-    \label{tab:benchmark_30d}
+    \caption{Verified Debre Berhan road-damage dataset and class distribution.}
+    \label{tab:ch5_dataset}
     \small
-    \begin{tabularx}{\textwidth}{p{4.3cm} p{3.2cm} r r r r}
+    \begin{tabular}{@{}l r r r r@{}}
         \toprule
-        \textbf{Model Architecture} & \textbf{Configuration} & \textbf{MAE} & \textbf{RMSE} & \textbf{$R^2$} & \textbf{Latency} \\
+        \textbf{Subset} & \textbf{Images} & \textbf{Alligator Crack Boxes} & \textbf{Pothole Boxes} & \textbf{Total Boxes} \\
         \midrule
-        \textbf{Ridge Regression (L2)} & $\alpha = 2.0$, Standardized & \textbf{0.64} & \textbf{0.87} & \textbf{0.999} & $< 1.0\,\mathrm{ms}$ \\
-        Random Forest Regressor & $N=40$, depth $=6$ & 4.88 & 7.98 & 0.876 & $4.2\,\mathrm{ms}$ \\
-        HistGradientBoosting & iter $=50$, bins $=255$ & 4.62 & 10.72 & 0.777 & $3.5\,\mathrm{ms}$ \\
-        Data-Driven Markov Chain & 5 discrete states & 7.67 & 9.00 & 0.843 & $< 0.5\,\mathrm{ms}$ \\
-        Persistence Baseline & $\hat{y}_{t+30} = y_t$ & 1.37 & 2.17 & 0.991 & $< 0.1\,\mathrm{ms}$ \\
-        \bottomrule
-    \end{tabularx}
-\end{table}
-
-\textbf{Interpretation:} Because $\PCI$ changes gradually over 30 days, the naive Persistence Baseline already achieves $R^2 = 0.991$ ($\MAE = 1.37$). Non-linear tree ensembles (Random Forest $\MAE = 4.88$, HistGradientBoosting $\MAE = 4.62$) underperform Persistence on smooth continuous degradation due to axis-aligned step discretization and collinear weather covariates. Conversely, L2-regularized Ridge Regression achieves $\MAE = 0.64$ and $\RMSE = 0.87$, cutting Persistence error by more than $50\%$.
-
-\section{Direct Condition Change ($\Delta\text{PCI}$) Evaluation}
-To remove the dominant autoregressive effect of $\texttt{current\_pci}$, Table~\ref{tab:delta_pci} evaluates direct deterioration magnitude $\Delta\PCI = \PCI_t - \PCI_{t+30}$ against the zero-change Persistence Baseline ($\Delta\hat{\PCI} = 0$).
-
-\begin{table}[htbp]
-    \centering
-    \caption{Direct condition change ($\Delta\PCI$) evaluation on held-out test split.}
-    \label{tab:delta_pci}
-    \small
-    \begin{tabular}{l r r r}
-        \toprule
-        \textbf{Model Architecture} & \textbf{MAE ($\Delta\PCI$)} & \textbf{RMSE ($\Delta\PCI$)} & \textbf{$R^2$ ($\Delta\PCI$)} \\
+        Training (\texttt{train}) & 507 & 199 & 507 & 706 \\
+        Validation (\texttt{val}) & 109 & 43 & 111 & 154 \\
+        Held-Out Test (\texttt{test}) & 109 & 43 & 105 & 148 \\
         \midrule
-        \textbf{Ridge Regression (L2)} & \textbf{1.02} & \textbf{1.48} & \textbf{0.796} \\
-        HistGradientBoosting Regressor & 1.34 & 2.00 & 0.627 \\
-        Random Forest Regressor & 1.60 & 2.31 & 0.498 \\
-        Naive Persistence ($\Delta\PCI = 0$) & 2.45 & 3.25 & $-0.956$ \\
+        \textbf{Total} & \textbf{725} & \textbf{285} & \textbf{723} & \textbf{1,008} \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-When predicting condition change directly, all three ML models substantially outperform naive persistence ($R^2 = -0.956$), with Ridge Regression explaining $79.6\%$ of deterioration variance ($\MAE = 1.02\,\PCI$ points).
+\begin{figure}[htbp]
+    \centering
+    \begin{tikzpicture}[scale=0.9]
+        \draw[->] (0,0) -- (8.8,0) node[right, font=\footnotesize] {Split / Class};
+        \draw[->] (0,0) -- (0,4.5) node[above, font=\footnotesize] {Boxes};
+        % Train: 199 crack, 507 pothole (scale: 1 unit = 125 boxes)
+        \fill[blue!55] (0.7,0) rectangle (1.5,1.59) node[above, font=\scriptsize] {199};
+        \fill[orange!70] (1.6,0) rectangle (2.4,4.06) node[above, font=\scriptsize] {507};
+        \node[font=\footnotesize] at (1.55,-0.35) {Train};
+        % Val: 43 crack, 111 pothole
+        \fill[blue!55] (3.6,0) rectangle (4.4,0.34) node[above, font=\scriptsize] {43};
+        \fill[orange!70] (4.5,0) rectangle (5.3,0.89) node[above, font=\scriptsize] {111};
+        \node[font=\footnotesize] at (4.45,-0.35) {Val};
+        % Test: 43 crack, 105 pothole
+        \fill[blue!55] (6.5,0) rectangle (7.3,0.34) node[above, font=\scriptsize] {43};
+        \fill[orange!70] (7.4,0) rectangle (8.2,0.84) node[above, font=\scriptsize] {105};
+        \node[font=\footnotesize] at (7.35,-0.35) {Test};
+        % Legend
+        \fill[blue!55] (5.5,3.8) rectangle (5.8,4.05); \node[right, font=\scriptsize] at (5.85,3.92) {\texttt{alligator\_crack} (285)};
+        \fill[orange!70] (5.5,3.35) rectangle (5.8,3.6); \node[right, font=\scriptsize] at (5.85,3.47) {\texttt{pothole} (723)};
+    \end{tikzpicture}
+    \caption{Bounding-box class distribution across the training, validation, and held-out test splits.}
+    \label{fig:ch5_dataset_chart}
+\end{figure}
 
-\section{Spatial Generalization (5-Fold GroupKFold)}
-To test generalization to completely unseen road segments, \texttt{evaluate\_spatial\_generalization()} holds out entire corridor segments across $5$ GroupKFold splits (Table~\ref{tab:spatial_gkf}). Ridge Regression maintains $R^2 = 0.998$ ($\MAE = 0.51$), whereas Random Forest degrades to $R^2 = 0.782$ ($\MAE = 2.26$) and HistGradientBoosting degrades to $R^2 = 0.581$ ($\MAE = 3.97$), confirming that tree ensembles overfit segment-specific condition baselines.
+In addition to imagery, \texttt{database/road\_monitoring.db} records 140 daily Open-Meteo ERA5 weather observations and 378 unified road observations spanning two dry-season (\textit{Bega}) survey dates (20 October 2026 and 16 November 2026), with zero \textit{Kiremt} wet-season surveys. ERA5 soil moisture is external reanalysis data rather than an in-situ TDR sensor measurement.
+
+\section{Road Damage Detection Evaluation}\label{sec:5.3}
+The fine-tuned \texttt{YOLO11s} model (\texttt{models/road\_damage\_best.pt}) was evaluated on the 109-image held-out test split (148 annotated instances). Table~\ref{tab:ch5_yolo} summarizes the verified metrics. Per-class \texttt{pothole} metrics were not separately recorded in the available evaluation summary and are therefore omitted rather than estimated.
 
 \begin{table}[htbp]
     \centering
-    \caption{5-fold GroupKFold spatial generalization across unseen road segments.}
-    \label{tab:spatial_gkf}
+    \caption{Held-out test evaluation of \texttt{YOLO11s} on 109 images (148 instances).}
+    \label{tab:ch5_yolo}
     \small
-    \begin{tabular}{l r r}
+    \begin{tabular}{@{}l r r r r@{}}
         \toprule
-        \textbf{Model Architecture} & \textbf{Spatial Holdout MAE} & \textbf{Spatial Holdout $R^2$} \\
+        \textbf{Scope} & \textbf{Precision} & \textbf{Recall} & \textbf{mAP@0.5} & \textbf{mAP@0.5:0.95} \\
         \midrule
-        \textbf{Ridge Regression (L2)} & \textbf{0.51} & \textbf{0.998} \\
-        Random Forest Regressor & 2.26 & 0.782 \\
-        HistGradientBoosting Regressor & 3.97 & 0.581 \\
+        Overall (2 classes) & 0.660 & 0.504 & 0.527 & 0.207 \\
+        \texttt{alligator\_crack} class & 0.793 & 0.605 & 0.662 & 0.279 \\
+        \texttt{pothole} class & \multicolumn{4}{c}{\textit{[Not separately reported in evaluation output]}} \\
         \bottomrule
     \end{tabular}
 \end{table}
 
-\section{Permutation Feature Importance and Conformal Calibration}
-Permutation importance computed on $\mathcal{D}_{\text{val}}$ identifies the dominant physical drivers of deterioration: \texttt{current\_pci} ($0.566$), \texttt{cavity\_total\_volume\_liters} ($0.140$), \texttt{cavity\_pothole\_count} ($0.139$), \texttt{cavity\_avg\_depth\_cm} ($0.086$), \texttt{cavity\_max\_depth\_cm} ($0.063$), \texttt{historical\_pci\_drop\_velocity} ($0.005$), \texttt{moisture\_rain\_60d\_cum\_mm} ($0.001$), and \texttt{traffic\_truck\_vpd} ($0.001$). This confirms that deterioration is state-dependent rather than governed by static rainfall multipliers.
+Overall precision ($0.660$) exceeds recall ($0.504$), indicating that when \texttt{YOLO11s} flags a defect it is more often correct than not, whereas roughly half of ground-truth instances are missed under varying shadows and road textures. The gap between $\mathrm{mAP}@0.5 = 0.527$ and $\mathrm{mAP}@0.5:0.95 = 0.207$ shows that while the detector frequently locates distresses at loose overlap ($\mathrm{IoU} \ge 0.50$), tight bounding-box boundary alignment across irregular cracks and potholes remains challenging on a 725-image dataset. Because repository assets do not store confusion matrices, precision-recall curves, or exported prediction images, Figure~\ref{fig:ch5_det_examples} marks the placement for held-out visual examples.
 
-Split Conformal Prediction calibrated on $\mathcal{D}_{\text{val}}$ yields $\hat{q}_{0.95} = 1.83\,\PCI$ points, achieving $\ge 95\%$ empirical coverage on $\mathcal{D}_{\text{test}}$. Across multi-horizon benchmarks, expected uncertainty scales from $\pm 1.8\,\PCI$ (7-day) to $\pm 3.5\,\PCI$ (30-day) and $\pm 5.2\,\PCI$ (60-day).
+\begin{figure}[htbp]
+    \centering
+    \fbox{\parbox{0.88\textwidth}{\centering\vspace{0.9cm}\small\textbf{[Insert Figure 5.2: Representative \texttt{YOLO11s} Held-Out Test Predictions (Correct & Missed Cases)]}\\[4pt]\textit{[NEEDS VERIFICATION: Export prediction visuals from \texttt{model.val(split="test", plots=True)} on the 109 test images.]}\vspace{0.9cm}}}
+    \caption{Representative \texttt{YOLO11s} held-out detection examples and localization errors.}
+    \label{fig:ch5_det_examples}
+\end{figure}
 
-\section{Fleet De-Duplication and End-to-End Verification}
-\begin{itemize}
-    \item \textbf{Spatial De-Duplication:} Clustering the 101 raw Debre Berhan pilot detections within $\epsilon = 8.0\,\mathrm{m}$ reduced redundant alerts by $33.7\%$, producing \textbf{67 canonical hazards} (17 Immediate Danger, 26 Warning, 24 Safe).
-    \item \textbf{Automated Verification Suite:} Running the complete unit and integration test suite (\texttt{python -m unittest discover -s tests}) at commit \texttt{5f36e25} verified \textbf{183/183 tests passing} in $41.566\,\mathrm{s}$ (Appendix~D), including 23 ML pipeline audit tests, 20 end-to-end web/API tests, and 100\% single-variable-per-column UI verification across \texttt{/dashboard}, \texttt{/incidents}, \texttt{/reports}, and \texttt{/fleet}.
-\end{itemize}
+\section{Object Detection and ANPR Results}\label{sec:5.4}
+Vehicle detection (\texttt{YOLO11s}) and greedy IoU tracking operate alongside \texttt{YOLO11n} plate detection and optional EasyOCR in the processing pipeline; however, no separate labeled video benchmark was conducted to quantify real-world tracking MOTA or TTC collision-avoidance effectiveness. For ANPR, Table~\ref{tab:ch5_anpr} summarizes the verified database counts in \texttt{plate\_readings}.
 
-\section{Error Analysis, Robustness, and Scientific Limitations}
-While the software architecture and benchmark pipeline are fully verified, four physical and empirical limitations are explicitly disclosed:
-\begin{enumerate}
-    \item \textbf{Multi-Season Longitudinal Scarcity (\texttt{DATA\_PENDING}):} Genuine field surveys in SQLite currently cover only 2 dry-season \textit{Bega} dates; empirical \textit{Kiremt} wet-season degradation ratios remain unvalidated in the field.
-    \item \textbf{Absence of In-Situ Soil Moisture Sensors:} Subgrade moisture is proxied via Open-Meteo ERA5 rainfall accumulation and API decay rather than direct TDR probe telemetry.
-    \item \textbf{Traffic Axle-Load Proxy:} ANPR commercial plate counts estimate truck percentage ($57.1\%$) without dynamic Weigh-in-Motion (WIM) Equivalent Single Axle Loads (ESALs).
-    \item \textbf{Monocular Optical Constraints:} Perspective distance and Shape-from-Shading assume locally planar asphalt and daylight contrast; extreme night glare or transverse rutting requires stereo/laser profilometry (\texttt{UNAVAILABLE}).
-\end{enumerate}
+\begin{table}[htbp]
+    \centering
+    \caption{ANPR plate-reading observations and commercial-vehicle proxy summary.}
+    \label{tab:ch5_anpr}
+    \small
+    \begin{tabular}{@{}l r l@{}}
+        \toprule
+        \textbf{ANPR Observation Metric} & \textbf{Value} & \textbf{Interpretation & Limitation} \\
+        \midrule
+        Raw plate readings (\texttt{plate\_readings}) & 2,415 & Total frame-level plate detections (includes unreadable/repeated frames) \\
+        Distinct readable vehicle pairs & 7 & Unique \texttt{(vehicle\_id, plate\_text)} pairs after filtering unreadable text \\
+        Heavy/commercial classifications & 4 & Classified as Ethiopian codes \texttt{3-}, \texttt{4-}, or \texttt{TRUCK} \\
+        Heavy/commercial share & 57.1\% & Computed as $4 / 7 \times 100$; \textbf{not} 57.1\% of 2,415 raw reads \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+Crucially, the 57.1\% proportion reflects only the 7 distinct readable vehicle pairs ($4/7$), not all 2,415 raw frame detections. No labeled Ethiopian OCR ground-truth dataset exists in the repository, so character-level OCR accuracy, precision, and recall are unverified, and ANPR serves strictly as a traffic-composition proxy rather than a direct measurement of axle loads or Equivalent Standard Axle Loads (ESALs).
+
+\section{GPS-Based Incident Consolidation Results}\label{sec:5.5}
+Applying Haversine spatial clustering ($\varepsilon = 8.0\,\mathrm{m}$ default) with confidence-weighted centroids and noisy-OR confidence fusion reduced 101 raw incident observations in \texttt{incidents} to 67 canonical hazards:
+\begin{equation}
+\mathrm{Reduction}(\%) = \frac{101 - 67}{101} \times 100 = 33.66\%
+\end{equation}
+Figure~\ref{fig:ch5_consolidation} compares the raw and consolidated counts alongside a placeholder for the Folium GIS map export. While the 33.66\% reduction demonstrates effective record compression across repeated frame/pass observations, it is a clustering output rather than a ground-truth GPS accuracy audit and does not prove zero false merges or zero missed duplicates.
+
+\begin{figure}[htbp]
+    \centering
+    \begin{minipage}[c]{0.42\textwidth}
+        \centering
+        \begin{tikzpicture}[scale=0.85]
+            \draw[->] (0,0) -- (4.2,0);
+            \draw[->] (0,0) -- (0,3.6) node[above, font=\scriptsize] {Count};
+            \fill[red!55] (0.7,0) rectangle (1.6,3.03) node[above, font=\scriptsize] {101};
+            \fill[teal!60] (2.4,0) rectangle (3.3,2.01) node[above, font=\scriptsize] {67};
+            \node[font=\scriptsize] at (1.15,-0.35) {Raw Logs};
+            \node[font=\scriptsize] at (2.85,-0.35) {Canonical};
+        \end{tikzpicture}
+    \end{minipage}\hfill
+    \begin{minipage}[c]{0.54\textwidth}
+        \centering
+        \fbox{\parbox{0.95\textwidth}{\centering\vspace{0.85cm}\small\textbf{[Insert Figure 5.3b: Actual Folium GIS Map (\texttt{/map}) Showing 67 Consolidated Hazards]}\\[3pt]\textit{[NEEDS VERIFICATION: Capture live map screenshot from \texttt{python run\_web.py}.]}\vspace{0.85cm}}}
+    \end{minipage}
+    \caption{GPS-based hazard consolidation (101 raw to 67 canonical; 33.66\% reduction) and GIS map placeholder.}
+    \label{fig:ch5_consolidation}
+\end{figure}
+
+\section{Pavement Condition and Maintenance Assessment}\label{sec:5.6}
+Executing the pavement segmentation and budget pipeline (\texttt{risk/pavement\_intelligence.py}) on the Debre Berhan A2 pilot corridor produces the verified outputs in Table~\ref{tab:ch5_pavement}. Across 41 road blocks spanning $2.03\,\mathrm{km}$, the corridor exhibits an average ASTM-inspired PCI of $85.0$ (\textit{Good}) and an HDM-4-inspired IRI proxy of $5.43\,\mathrm{m/km}$ (\textit{Poor}), with 20 of 41 blocks flagged as critical hotspots and an indicative rehabilitation budget of $41,406,260\,\mathrm{ETB}$ ($323,486.39\,\mathrm{USD}$ at $128.0\,\mathrm{ETB/USD}$), requiring an estimated $1,495.7\,\mathrm{tonnes}$ of hot-mix asphalt and $6,408.4\,\mathrm{liters}$ of tack coat.
+
+\begin{table}[htbp]
+    \centering
+    \caption{Debre Berhan A2 pilot pavement proxy assessment and indicative BoQ summary.}
+    \label{tab:ch5_pavement}
+    \small
+    \begin{tabular}{@{}l r l@{}}
+        \toprule
+        \textbf{Corridor Assessment Indicator} & \textbf{Computed Output} & \textbf{Condition / Notes} \\
+        \midrule
+        Pilot corridor length / blocks & 2.03 km / 41 blocks & Block distribution: 27 Good, 10 Satisfactory, 2 Fair, 1 Very Poor, 1 Failed \\
+        Average PCI (ASTM-inspired proxy) & 85.0 & \textit{Good} (reflects localized visible surface distress density) \\
+        Average IRI (HDM-4-inspired proxy) & 5.43 m/km & \textit{Poor} (reflects roughness proxy across localized severe hotspots) \\
+        Critical hotspots & 20 / 41 blocks & 48.8\% of blocks flagged for targeted intervention \\
+        Indicative rehabilitation BoQ cost & 41,406,260 ETB & Configurable unit rates; 1,495.7 t HMA, 6,408.4 L tack coat \\
+        Contractor registry (\texttt{road\_contractors}) & 36 records & Supports DLP tracking; does not prove legal compliance \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+The apparent contrast between a \textit{Good} average PCI ($85.0$) and a \textit{Poor} IRI proxy ($5.43\,\mathrm{m/km}$) arises because PCI averages surface distress density across 41 blocks (27 of which are \textit{Good}), whereas localized severe defects in 20 hotspot blocks disproportionately elevate the roughness proxy and rehabilitation cost. Both PCI and IRI are uncalibrated proxies rather than certified ASTM D6433 or laser-profilometer measurements.
+
+\section{Predictive Maintenance Experimental Evaluation}\label{sec:5.7}
+Because genuine field surveys cover only two \textit{Bega} dates, production ML forecasting remains locked under \texttt{DATA\_PENDING}. All quantitative ML results in Table~\ref{tab:ch5_ml} come from executing \texttt{MLDeteriorationEngine} on the isolated \textbf{210-sample, 23-feature synthetic benchmark} across 21 synthetic segments (chronological 70/15/15 split with a 60-day embargo, plus 5-fold \texttt{GroupKFold}).
+
+\begin{table}[htbp]
+    \centering
+    \caption{Isolated synthetic ML benchmark results (210 samples; NOT real-world validation).}
+    \label{tab:ch5_ml}
+    \small
+    \begin{tabular}{@{}l r r r | r r | r r@{}}
+        \toprule
+        \multirow{2}{*}{\textbf{Model / Baseline}} & \multicolumn{3}{c|}{\textbf{30-Day PCI}} & \multicolumn{2}{c|}{\textbf{Direct $\Delta\mathrm{PCI}$}} & \multicolumn{2}{c}{\textbf{Spatial GroupKFold}} \\
+        & \textbf{MAE} & \textbf{RMSE} & \textbf{$R^2$} & \textbf{MAE} & \textbf{$R^2$} & \textbf{MAE} & \textbf{$R^2$} \\
+        \midrule
+        Ridge Regression & 0.48 & 0.68 & 0.999 & 1.02 & 0.796 & 0.51 & 0.998 \\
+        Random Forest & 3.11 & 5.49 & 0.927 & 1.26 & 0.498 & 2.26 & 0.782 \\
+        HistGradientBoosting & 4.64 & 11.20 & 0.698 & 1.41 & 0.548 & 3.97 & 0.581 \\
+        Persistence ($\hat{y}=y_t$) & 3.57 & 5.07 & 0.938 & 3.19 & -0.956 & 3.86 & 0.873 \\
+        Markov Baseline & 7.28 & 8.33 & 0.832 & --- & --- & --- & --- \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+On the synthetic benchmark, L2-regularized Ridge Regression outperforms tree ensembles and persistence/Markov baselines across temporal, direct-change ($\Delta\mathrm{PCI}$), and unseen-segment (\texttt{GroupKFold}) evaluations because smooth linear combinations generalize better than threshold-partitioned trees on 210 samples. However, the high $R^2$ values ($0.999$ / $0.998$) reflect the clean synthetic data-generating structure and \textbf{must not} be interpreted as real-world forecasting accuracy. Furthermore, Split Conformal Prediction at the 95\% nominal level yielded a half-width $\hat{q}_{0.95} = 0.78$ PCI points with an empirical test coverage of \textbf{84.4\%}, falling below the 95\% target due to distribution shift across the 60-day temporal embargo.
+
+\section{Software Testing and System Evaluation}\label{sec:5.8}
+Executing the full automated test suite (\texttt{python -m unittest discover -s tests -q}) across 15 modules in \texttt{tests/test\_*.py} on the current repository \texttt{HEAD} yielded **179 passed and 4 failed out of 183 tests**:
+\begin{equation}
+\mathrm{Pass\ Rate}(\%) = \frac{179}{183} \times 100 = 97.81\%
+\end{equation}
+While an earlier commit (\texttt{5f36e25}) recorded 183/183 passing tests, the four current failures occur exclusively in \texttt{tests/test\_contractor\_registry.py}, where unauthenticated requests to \texttt{/contractors} and \texttt{/api/contractors} now return HTTP 302/401 following the addition of role-based login protection. Passing automated tests confirms software logic and API/database behaviour under controlled fixtures, not real-world physical accuracy, road-safety impact, or user acceptance.
+
+\section{Overall Discussion}\label{sec:5.9}
+Taken together, the evaluation shows that RoadEye successfully integrates dashcam perception, greedy IoU tracking, monocular risk/volumetric proxies, Haversine hazard consolidation, pavement BoQ estimation, contractor DLP records, and leakage-aware ML governance into a working prototype. Quantitative evidence supports \texttt{YOLO11s} damage detection ($\mathrm{mAP}@0.5 = 0.527$ on 109 test images), spatial compression ($101 \rightarrow 67$ hazards, 33.66\% reduction), and software verification (179/183 passing tests). Conversely, perspective distance/TTC, SfS volumetrics, PCI/IRI proxies, and BoQ costs remain uncalibrated decision-support estimates, ANPR relies on only 7 readable vehicles, and ML forecasting remains blocked by \texttt{DATA\_PENDING} until \textit{Kiremt} and multi-season field surveys are collected. For Ethiopian road authorities, RoadEye offers a low-hardware screening workflow that complements—but does not replace—certified engineering surveys.
+
+\section{Chapter Summary}\label{sec:5.10}
+This chapter presented the verified dataset, \texttt{YOLO11s} held-out metrics, ANPR counts, Haversine consolidation, Debre Berhan pavement proxy outputs, synthetic ML benchmark results, and current software test status (179/183). Chapter~6 synthesizes these findings against the research objectives and outlines conclusions and future work.
