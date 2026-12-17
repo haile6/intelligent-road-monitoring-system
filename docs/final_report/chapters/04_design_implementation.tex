@@ -165,7 +165,7 @@ Inspecting \texttt{database/road\_monitoring.db} confirms eight application tabl
         \texttt{weather\_observations} & \texttt{date} (TEXT) & \texttt{latitude}, \texttt{longitude}, \texttt{precipitation\_mm}, \texttt{temperature\_mean\_c}, \texttt{relative\_humidity\_pct}, \texttt{soil\_moisture\_pct} \\
         \texttt{unified\_road\_observations} & \texttt{id} (INT) & \texttt{observation\_date}, \texttt{segment\_id}, rainfall, distress counts/depths, \texttt{pci}, \texttt{heavy\_truck\_pct}, \texttt{provenance\_label} \\
         \texttt{pipeline\_runs} & \texttt{id} (INT) & \texttt{phase\_name}, \texttt{command}, \texttt{status}, \texttt{logs}, \texttt{started\_at}, \texttt{finished\_at}, \texttt{exit\_code} \\
-        \texttt{system\_settings} & \texttt{key} (TEXT) & \texttt{value}, \texttt{description}, \texttt{updated\_at} (configurable rates & camera calibration) \\
+        \texttt{system\_settings} & \texttt{key} (TEXT) & \texttt{value}, \texttt{description}, \texttt{updated\_at} (configurable rates \& camera calibration) \\
         \texttt{users} & \texttt{id} (INT) & \texttt{username}, \texttt{password\_hash}, \texttt{full\_name}, \texttt{role} (\texttt{driver}/\texttt{contractor}/\texttt{authority}), \texttt{is\_active} \\
         \bottomrule
     \end{tabular}
@@ -328,7 +328,7 @@ This section details the mathematical foundations, pseudocode, module links, and
 \EndIf
 \State Partition dates chronologically (70\% train / 15\% val / 15\% test) enforcing 60-day embargo
 \State Fit scaler and regressors on train; compute conformal quantile $\hat{q}_{0.95}$ on val
-\State Evaluate \MAE, \RMSE, $R^2$, and empirical coverage on test; run 5-fold \texttt{GroupKFold}
+\State Evaluate $\mathrm{MAE}$, $\mathrm{RMSE}$, $R^2$, and empirical coverage on test; run 5-fold \texttt{GroupKFold}
 \State \Return evaluation report (in-memory only if synthetic)
 \end{algorithmic}
 \end{algorithm}
@@ -372,11 +372,11 @@ Table~\ref{tab:ch4_tech} lists the verified technologies used in RoadEye. In its
         \textbf{Layer} & \textbf{Technology} & \textbf{Verified Role in RoadEye} \\
         \midrule
         Core Runtime & Python & Orchestrates perception, risk, ETL, ML, and web services \\
-        Web & Templates & Flask, Jinja2 & Serves REST APIs (\texttt{/api/*}, \texttt{/api/v1/*}), RBAC, and HTML views \\
+        Web \& Templates & Flask, Jinja2 & Serves REST APIs (\texttt{/api/*}, \texttt{/api/v1/*}), RBAC, and HTML views \\
         Database & SQLite 3 & Stores 8 application tables in \texttt{database/road\_monitoring.db} \\
         Computer Vision & \texttt{YOLO11s}, \texttt{YOLO11n}, EasyOCR & Damage/vehicle detection, plate detection, and optional OCR \\
         Visualization & Folium, Plotly & Renders interactive GIS hazard maps and analytics charts \\
-        Weather & Assistant & Open-Meteo ERA5, TF-IDF & Reanalysis weather sync and local survey-grounded Q\&A \\
+        Weather \& Assistant & Open-Meteo ERA5, TF-IDF & Reanalysis weather sync and local survey-grounded Q\&A \\
         \bottomrule
     \end{tabular}
 \end{table}
