@@ -1,50 +1,68 @@
-\chapter{Conclusion and Recommendations}
+\chapter{Conclusion and Recommendations}\label{ch:6}
 
-\section{Summary of Objectives Achieved vs.\ Pending Field Validation}
-This project designed, implemented, and verified \textbf{RoadEye™}, a generalizable intelligent road monitoring and predictive pavement maintenance platform for Ethiopian highways and municipal road networks, evaluated using pilot field telemetry from the Debre Berhan corridor (Route A2). Table~\ref{tab:objectives_status} summarizes the achievement status of every project objective, maintaining a strict boundary between verified software/benchmark capabilities and pending empirical field validation.
+\section{Introduction}\label{sec:6.1}
+This chapter concludes the thesis by synthesizing the project's outcomes against the general and specific objectives defined in Chapter~1, summarizing the technical and practical contributions of \textbf{RoadEye: AI-Powered Road Monitoring, Infrastructure Management, and Advanced Collision Avoidance Platform}, acknowledging the empirical and engineering limitations identified in Chapter~5, and presenting targeted recommendations and realistic directions for future work.
+
+\section{Summary of the Project}\label{sec:6.2}
+Manual highway inspections in Ethiopia are slow, subjective, and expose survey teams to active traffic hazards, while isolated computer-vision prototypes rarely connect distress detection with geospatial consolidation, maintenance costing, contractor warranty tracking, and honest deterioration forecasting. To address this gap, RoadEye was designed and implemented as an integrated Python and Flask prototype piloted on the Debre Berhan section of the Route A2 highway corridor. The platform combines \texttt{YOLO11s} road-damage and vehicle detection, custom greedy IoU tracking, monocular perspective distance and Time-to-Collision (TTC) alerts, \texttt{YOLO11n} number-plate detection with optional EasyOCR, monocular Shape-from-Shading (SfS) pothole volumetrics, Haversine spatial consolidation, ASTM/HDM-4-inspired PCI and IRI proxies, configurable four-tier Bills of Quantities (BoQ), Defects Liability Period (DLP) contractor records, Open-Meteo ERA5 weather integration, and a leakage-aware machine-learning (ML) benchmark governed by \texttt{DATA\_PENDING}.
+
+\section{Achievement of Research Objectives}\label{sec:6.3}
+Table~\ref{tab:ch6_objectives} evaluates the seven specific objectives from Chapter~1 against the implemented modules and verified Chapter~5 evidence.
 
 \begin{table}[htbp]
     \centering
-    \caption{Summary of project objectives achieved and pending empirical milestones.}
-    \label{tab:objectives_status}
+    \caption{Assessment of Chapter~1 specific research objectives against verified evidence.}
+    \label{tab:ch6_objectives}
     \small
-    \begin{tabularx}{\textwidth}{p{1.4cm} p{4.2cm} p{2.8cm} X}
+    \begin{tabular}{@{}p{2.9cm} p{5.2cm} p{2.2cm} p{3.7cm}@{}}
         \toprule
-        \textbf{Obj.} & \textbf{Objective Area} & \textbf{Status} & \textbf{Verification Evidence} \\
+        \textbf{Chapter 1 Objective} & \textbf{Implementation \& Evidence} & \textbf{Status} & \textbf{Key Qualification} \\
         \midrule
-        1 & Perception, Distance \& Bilingual ADAS & \textbf{Achieved} & YOLOv8 + ByteTrack + perspective $\TTC$ + Amharic/English alerts verified. \\
-        2 & Automated ANPR Freight Profiling & \textbf{Achieved} & 2,415 plate readings classified ($57.1\%$ heavy freight). \\
-        3 & Monocular 3D Depth \& Volume & \textbf{Achieved} & \texttt{Pothole3DDepthEstimator} computes $D_{\max}$, $A$, $V_{\text{Liters}}$, Tonnes. \\
-        4 & Fleet Spatial De-Duplication & \textbf{Achieved} & 101 raw detections consolidated into 67 canonical hazards ($\epsilon = 8.0\,\mathrm{m}$). \\
-        5 & ASTM PCI, HDM-4 IRI, 4-Tier BoQ & \textbf{Achieved} & 4-tier configurable BoQ, 5-stage Kanban work orders, contractor warranty tracking active. \\
-        6 & Leakage-Resistant ML & \textbf{Architecture Verified; Field Pending} & 23 features, 60-day embargo, Ridge $\MAE = 0.64$, conformal $\hat{q}_{0.95}=1.83$; locked in \texttt{DATA\_PENDING} until $\ge 3$ field dates. \\
-        7 & Web Workspace \& Test Suite & \textbf{Achieved} & 183/183 tests pass ($41.566\,\mathrm{s}$); single-variable tables live on \texttt{/incidents}, \texttt{/reports}, \texttt{/fleet}. \\
+        1. Road Distress Detection \& Driver Warnings & \texttt{YOLO11s} ($\mathrm{mAP}@0.5 = 0.527$ on 109 test images), greedy IoU tracker, perspective distance/TTC, bilingual alerts. & Partially Achieved & Moderate recall ($0.504$); distance/TTC use uncalibrated priors. \\
+        2. Commercial Freight Profiling (ANPR) & \texttt{YOLO11n} + optional EasyOCR; 2,415 raw reads, 4/7 (57.1\%) readable vehicles classified heavy. & Partially Achieved & Small readable sample (7); no labeled OCR accuracy benchmark or axle-load sensing. \\
+        3. Monocular 3D Cavity Measurement & Elliptical area, shadow-adjusted $D_{\max}$, paraboloid volume ($V \approx 0.5\,A\,D_{\max}$), asphalt bags. & Partially Achieved & Uncalibrated monocular estimates; no physical 3D field ground truth. \\
+        4. Multi-Vehicle Spatial De-Duplication & Haversine clustering ($\varepsilon = 8.0\,\mathrm{m}$) and noisy-OR fusion reduced 101 logs to 67 hazards (33.66\%). & Achieved (Clustering) & Compression shown; zero false merges not verified by GPS audit. \\
+        5. Pavement Assessment \& Repair Costing & 41 blocks ($2.03\,\mathrm{km}$): PCI $85.0$, IRI proxy $5.43\,\mathrm{m/km}$, 20 hotspots, 41,406,260 ETB BoQ, 36 DLP records. & Partially Achieved & Proxy scores and configurable rates; not certified ASTM/profilometer data. \\
+        6. ML Deterioration Forecasting & 23 features, Ridge/RF/HGB, 70/15/15 split, 60-day embargo, \texttt{GroupKFold}, conformal bounds, \texttt{DATA\_PENDING}. & Experimental Only & Evaluated on 210 synthetic samples; production locked under \texttt{DATA\_PENDING}. \\
+        7. Web Application \& Automated Verification & Flask app (20 templates, RBAC, Folium GIS, Plotly, TF-IDF assistant); 179/183 tests pass (97.81\%). & Partially Achieved & 4 auth-redirect test failures in \texttt{test\_contractor\_registry.py}; no UAT. \\
         \bottomrule
-    \end{tabularx}
+    \end{tabular}
 \end{table}
 
-\section{Technical and Practical Implications}
-For highway authorities such as the Ethiopian Roads Administration (ERA) and municipal road bureaus, RoadEye™ demonstrates that low-cost vehicle-mounted dashcams can replace hazardous manual visual surveys while producing standardized ASTM D6433 PCI scores, World Bank IRI estimates, and itemized Bills of Quantities using configurable local unit rates. Spatial de-duplication prevents double-counting in maintenance budgets, and automated contractor warranty tracking enables clear accountability when newly paved corridors fail prematurely during their warranty period.
+\section{Major Findings and Contributions}\label{sec:6.4}
+RoadEye contributes a unified, end-to-end engineering workflow rather than isolated algorithms. Specifically, the project delivered: (1) a locally collected and CVAT-annotated Debre Berhan road-damage dataset (725 images, 1,008 boxes across \texttt{alligator\_crack} and \texttt{pothole}) with held-out \texttt{YOLO11s} baseline evaluation; (2) an integrated vision-to-BoQ pipeline linking dashcam detections, greedy IoU tracking, monocular volumetrics, and Haversine hazard consolidation (33.66\% record reduction) to 4-tier maintenance costing and 36 contractor DLP records; (3) ANPR traffic-composition profiling (2,415 raw reads; 4/7 readable vehicles heavy); and (4) a leakage-resistant ML governance pattern enforcing 60-day temporal embargoes, spatial \texttt{GroupKFold}, Split Conformal Prediction, and automatic \texttt{DATA\_PENDING} protection against premature deployment.
 
-From a machine learning engineering perspective, the independent audit and remediation carried out in this project highlight two critical lessons for infrastructure AI:
+\section{Limitations of the Study}\label{sec:6.5}
+An honest appraisal identifies thirteen limitations that constrain the current prototype:
 \begin{enumerate}
-    \item Regularized linear models (Ridge Regression) can substantially outperform tree ensembles on collinear environmental covariates and unseen spatial corridors.
-    \item Strict provenance guards (\texttt{DATA\_PENDING}), unclamped date-based targets, and temporal embargoes are essential to prevent synthetic test fixtures or lookahead leakage from corrupting real-world civil engineering decisions.
+    \item The local dataset is modest (725 images, 1,008 boxes) and imbalanced toward potholes (723 vs.\ 285 alligator-crack boxes).
+    \item \texttt{YOLO11s} achieved moderate held-out recall ($0.504$) and tight-IoU localization ($\mathrm{mAP}@0.5:0.95 = 0.207$), while per-class \texttt{pothole} test metrics were not separately recorded.
+    \item No labeled Ethiopian license-plate benchmark exists to quantify OCR precision or recall.
+    \item The 57.1\% heavy-vehicle ratio rests on only 7 distinct readable vehicles out of 2,415 raw reads.
+    \item Perspective distance and TTC estimates rely on uncalibrated camera priors and flat-road assumptions.
+    \item Monocular SfS pothole depth and paraboloid volume are uncalibrated image estimates rather than physical 3D measurements.
+    \item Computed PCI ($85.0$) and IRI ($5.43\,\mathrm{m/km}$) values are engineering proxies, not certified ASTM D6433 or laser-profilometer surveys.
+    \item Genuine field observations cover only two \textit{Bega} survey dates (20 October 2026 and 16 November 2026) along $2.03\,\mathrm{km}$ of Route A2.
+    \item No \textit{Kiremt} wet-season field surveys exist in the current database, and ERA5 soil moisture is reanalysis data rather than in-situ TDR sensing.
+    \item ML metrics (Ridge 30-day PCI $\mathrm{MAE}=0.48$, $R^2=0.999$; $\Delta\mathrm{PCI}$ $\mathrm{MAE}=1.02$, $R^2=0.796$; spatial $\mathrm{MAE}=0.51$, $R^2=0.998$; conformal coverage 84.4\% vs.\ 95\% nominal) come solely from 210 synthetic samples, leaving production forecasting in \texttt{DATA\_PENDING}.
+    \item No formal user-acceptance testing (UAT), stakeholder interviews, or independent field-safety trials were conducted.
+    \item Four of 183 automated tests currently fail in \texttt{tests/test\_contractor\_registry.py} due to unauthenticated requests against newly protected routes.
+    \item The eight-table SQLite database has zero enforced foreign-key constraints, relying on application-layer joins.
 \end{enumerate}
 
-\section{Responsible AI, Ethics, and Academic Integrity Disclosures}
-In compliance with Section~13 of the institutional project guidelines:
-\begin{itemize}
-    \item \textbf{Decision-Support Framing:} RoadEye™ is an informational engineering decision-support tool and is not presented as an autonomous safety-critical braking controller or a substitute for certified structural geotechnical testing prior to major highway reconstruction.
-    \item \textbf{Privacy & ANPR Governance:} License plate detections are used solely for aggregated commercial freight proportion analytics; public deployments should hash or redact raw plate strings in accordance with local data protection policies.
-    \item \textbf{AI Assistance Disclosure:} Generative AI coding and documentation assistants were utilized during UI refactoring, test scaffolding, and LaTeX formatting; all mathematical formulations, database counts, unit test executions (183/183), and benchmark metrics were independently executed and verified against the live repository.
-\end{itemize}
+\section{Recommendations}\label{sec:6.6}
+\textbf{A. Data Collection and Model Improvement:} Future iterations should expand the road-damage dataset across multiple Ethiopian corridors, lighting conditions, and seasons, balance \texttt{alligator\_crack} and \texttt{pothole} annotations, and archive complete per-class training/evaluation logs.
 
-\section{Limitations and Realistic Future Work}
-To transition RoadEye™ from \texttt{DATA\_PENDING} software verification to full empirical field deployment, the following four-stage roadmap is recommended:
-\begin{enumerate}
-    \item \textbf{Multi-Season Longitudinal Field Campaign:} Execute bi-weekly dashcam passes across Debre Berhan and additional Ethiopian highway corridors throughout consecutive \textit{Bega}, \textit{Belg}, and \textit{Kiremt} seasons ($\ge 4$ distinct survey epochs) using $< 3\,\mathrm{m}$ GNSS receivers and fixed 100\,m stationing markers, then trigger \texttt{POST /api/predictions/retrain}.
-    \item \textbf{Optical Depth Calibration:} Validate monocular $D_{\max}$ and $V_{\text{Liters}}$ estimates against physical depth-gauge ruler measurements across 50+ highland potholes to refine $k_d$ and $\kappa_{\text{risk}}$.
-    \item \textbf{Weigh-in-Motion (WIM) & Profilometry Fusion:} Fuse roadside WIM axle-load spectra (ESALs) and laser rutting profiles where available to eliminate proxy uncertainty.
-    \item \textbf{Edge NPU Deployment:} Quantize YOLOv8 weights (INT8/ONNX via \texttt{mlops/edge\_optimizer.py}) for real-time in-cabin inference on embedded ARM/Jetson dashcam hardware.
-\end{enumerate}
+\textbf{B. Pavement Engineering Validation:} Road authorities should validate PCI proxies against manual ASTM D6433 distress surveys, compare IRI proxies against calibrated roughness profilometry, benchmark SfS cavity volumes against physical measurements, and audit BoQ unit rates against official ERA schedules.
+
+\textbf{C. Traffic and Collision-Risk Evaluation:} A labeled Ethiopian number-plate test set should be curated to measure OCR accuracy, camera intrinsics should be calibrated in \texttt{/calibration}, and distance/TTC/tracking should be evaluated against laser or radar ground truth.
+
+\textbf{D. Predictive Maintenance:} Multi-season longitudinal surveys—especially during \textit{Kiremt} and \textit{Belg}—must be collected before lifting \texttt{DATA\_PENDING}, validating real deterioration skill and recalibrating Split Conformal intervals to achieve nominal 95\% coverage.
+
+\textbf{E. Software and Deployment:} Developers should update the four legacy auth fixtures in \texttt{tests/test\_contractor\_registry.py} to restore a 183/183 pass rate, enforce SQLite/PostgreSQL foreign-key integrity, harden backup and security controls, and conduct formal UAT with road engineers and contractors.
+
+\section{Future Work}\label{sec:6.7}
+Building on the verified prototype, realistic future work includes: (1) multi-corridor deployment across federal and municipal road networks; (2) mobile and edge-device optimization for in-cabin dashcams; (3) full camera calibration and upgraded motion/appearance tracking; (4) integration with verified field sensors (WIM, TDR, or profilometers) where feasible; (5) production ML training and budget optimization once genuine multi-season surveys accumulate; and (6) direct workflow integration with Ethiopian road-authority maintenance management systems.
+
+\section{Final Conclusion}\label{sec:6.8}
+RoadEye demonstrates that low-cost monocular dashcam imagery, GPS telemetry, geospatial clustering, engineering-inspired pavement proxies, and web-based maintenance workflows can be integrated into a coherent decision-support platform tailored to Ethiopian highway corridors. While quantitative evaluation confirms \texttt{YOLO11s} distress detection, 33.66\% spatial hazard consolidation, and 97.81\% automated software test passage, the system remains a research prototype whose geometric, pavement, and cost outputs are indicative estimates and whose deterioration forecasting is appropriately safeguarded under \texttt{DATA\_PENDING}. With multi-season field data collection, physical sensor calibration, and formal stakeholder validation, RoadEye provides a practical foundation for data-driven pavement asset management in Ethiopia.
