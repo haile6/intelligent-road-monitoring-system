@@ -9,16 +9,36 @@ Automated road monitoring and predictive pavement maintenance draw upon computer
 One-stage object detectors, such as You Only Look Once (YOLO), reformulate localization and classification as a single forward pass over image grids, offering a computationally efficient alternative to two-stage region-proposal architectures (Redmon et al., 2016). Building on modern Ultralytics architectures (Jocher \& Qiu, 2024), RoadEye uses a fine-tuned \texttt{YOLO11s} model (\texttt{models/road\_damage\_best.pt}) to detect \texttt{alligator\_crack} and \texttt{pothole} distresses from monocular dashcam frames (\texttt{detection/road\_damage\_detector.py}).
 
 \subsection{Vehicle Detection, Tracking, Distance Estimation, and Time-to-Collision}
-Frame-level object detection produces repeated alerts as a vehicle advances. Object trackers associate detections across frames using spatial overlap (Intersection-over-Union, IoU) or motion-state filters such as ByteTrack (Zhang et al., 2022). RoadEye pairs a pretrained \texttt{YOLO11s} vehicle detector (\texttt{models/yolo11s.pt}) with a custom greedy IoU-matching tracker (\texttt{detection/tracker.py}) using a configurable IoU threshold, rather than ByteTrack or DeepSORT. Under a planar-road, square-pixel pinhole assumption ($f_y = f_x = f$), \texttt{PerspectiveDistanceEstimator} (\texttt{risk/distance\_estimator.py}) converts the bounding-box bottom-edge pixel row $y_{\text{bottom}}$ into an angular offset below the optical axis, $a = \arctan((y_{\text{bottom}} - c_y) / f)$ with vertical image center $c_y$ and focal length $f = W / (2\tan(\mathrm{FOV}_h / 2))$ computed from horizontal field of view $\mathrm{FOV}_h$, and approximates ground distance as $d = H_c / \tan(\theta_{\text{tilt}} + a)$ for $\theta_{\text{tilt}} + a \ge 0.5^\circ$, where $H_c$ is camera height and $\theta_{\text{tilt}}$ is downward pitch. Time-to-Collision is computed in \texttt{risk/ttc\_calculator.py} as $\mathrm{TTC} = \max(d_{\text{front}} - d_{\text{bumper}},\, 0) / v_{\text{rel}}$, where $d_{\text{bumper}}$ is the camera-to-front-bumper offset and $v_{\text{rel}} = v_{\text{ego}} - v_{\text{lead}} > 0.3\,\mathrm{m/s}$ represents positive closing velocity. For stationary road hazards, $v_{\text{rel}} = v_{\text{ego}}$. When $v_{\text{rel}} \leq 0.3\,\mathrm{m/s}$, no TTC estimate is issued because the closing velocity is insufficient for a reliable warning calculation. Because $H_c$, $\theta_{\text{tilt}}$, and $\mathrm{FOV}_h$ rely on uncalibrated default priors and a flat-road assumption, $d$ and $\mathrm{TTC}$ are approximate warning estimates rather than calibrated collision predictions.
+Frame-level object detection produces repeated alerts as a vehicle advances. Object trackers associate detections across frames using spatial overlap (Intersection-over-Union, IoU) or motion-state filters such as ByteTrack (Zhang et al., 2022). RoadEye pairs a pretrained \texttt{YOLO11s} vehicle detector (\texttt{models/yolo11s.pt}) with a custom greedy IoU-matching tracker (\texttt{detection/tracker.py}) using a configurable IoU threshold, rather than ByteTrack or DeepSORT. Under a planar-road, square-pixel pinhole assumption ($f_y = f_x = f$), \texttt{PerspectiveDistanceEstimator} (\texttt{risk/distance\_estimator.py}) computes focal length $f$ from horizontal field of view $\mathrm{FOV}_h$ and converts the bounding-box bottom-edge pixel row $y_{\text{bottom}}$ into an angular offset $a$ below the optical axis:
+\begin{equation}
+a = \arctan\!\left(\frac{y_{\text{bottom}} - c_y}{f}\right), \qquad f = \frac{W}{2\tan(\mathrm{FOV}_h / 2)}
+\end{equation}
+where $c_y$ is the vertical image center and $W$ is the image width. Ground distance $d$ is then approximated as:
+\begin{equation}
+d = \frac{H_c}{\tan(\theta_{\text{tilt}} + a)} \qquad (\theta_{\text{tilt}} + a \ge 0.5^\circ)
+\end{equation}
+where $H_c$ is camera height and $\theta_{\text{tilt}}$ is downward pitch. Time-to-Collision is computed in \texttt{risk/ttc\_calculator.py} as:
+\begin{equation}
+\mathrm{TTC} = \frac{\max(d_{\text{front}} - d_{\text{bumper}},\, 0)}{v_{\text{rel}}}
+\end{equation}
+where $d_{\text{bumper}}$ is the camera-to-front-bumper offset and $v_{\text{rel}} = v_{\text{ego}} - v_{\text{lead}} > 0.3\,\mathrm{m/s}$ represents positive closing velocity. For stationary road hazards, $v_{\text{rel}} = v_{\text{ego}}$. When $v_{\text{rel}} \leq 0.3\,\mathrm{m/s}$, no TTC estimate is issued because the closing velocity is insufficient for a reliable warning calculation. Because $H_c$, $\theta_{\text{tilt}}$, and $\mathrm{FOV}_h$ rely on uncalibrated default priors and a flat-road assumption, $d$ and $\mathrm{TTC}$ are approximate warning estimates rather than calibrated collision predictions.
 
 \subsection{Automatic Number Plate Recognition (ANPR) and OCR}
-ANPR pipelines localize license plates and apply Optical Character Recognition (OCR) to extract plate text. RoadEye combines a fine-tuned \texttt{YOLO11n} plate detector (\texttt{models/license\_plate\_detector.pt}) with optional EasyOCR text extraction (\texttt{test\_plate\_ocr.py}) to classify Ethiopian commercial vehicle codes (\texttt{3-}, \texttt{4-}, \texttt{TRUCK}) in \texttt{database/db\_manager.py}. While useful as a traffic-composition indicator, ANPR cannot directly measure axle loads or Equivalent Standard Axle Loads (ESALs), which require in-pavement Weigh-in-Motion (WIM) hardware.
+ANPR pipelines localize license plates and apply Optical Character Recognition (OCR) to extract plate text. RoadEye combines a fine-tuned \texttt{YOLO11n} plate detector (\texttt{models/license\_plate\_\-detector.pt}) with optional EasyOCR text extraction (\texttt{test\_plate\_ocr.py}) to classify Ethiopian commercial vehicle codes (\texttt{3-}, \texttt{4-}, \texttt{TRUCK}) in \texttt{database/db\_manager.py}. While useful as a traffic-composition indicator, ANPR cannot directly measure axle loads or Equivalent Standard Axle Loads (ESALs), which require in-pavement Weigh-in-Motion (WIM) hardware.
 
 \subsection{Monocular Pothole Surface, Depth, and Volume Estimation}
-Unlike LiDAR or stereo rigs, single-camera imagery lacks direct depth parallax. Monocular Shape-from-Shading (SfS) and geometric heuristics infer relative surface relief from 2D boundaries and shading contrast (Zhang et al., 1999). RoadEye (\texttt{risk/volumetric\_estimator.py}) estimates elliptical surface area $A = \pi r_1 r_2$, shadow-modulated maximum depth $D_{\max}$, and default paraboloid cavity volume ($V \approx 0.5 \, A \, D_{\max}$) to approximate asphalt repair quantities. These outputs are image-based estimates rather than calibrated 3D measurements.
+Unlike LiDAR or stereo rigs, single-camera imagery lacks direct depth parallax. Monocular Shape-from-Shading (SfS) and geometric heuristics infer relative surface relief from 2D boundaries and shading contrast (Zhang et al., 1999). RoadEye (\texttt{risk/volumetric\_estimator.py}) estimates elliptical surface area $A = \pi r_1 r_2$, shadow-modulated maximum depth $D_{\max}$, and default paraboloid cavity volume:
+\begin{equation}
+V \approx 0.5 \, A \, D_{\max}
+\end{equation}
+to approximate asphalt repair quantities. These outputs are image-based estimates rather than calibrated 3D measurements.
 
 \subsection{GPS-Based Spatial Matching and Duplicate Hazard Consolidation}
-Repeated patrol passes and Global Navigation Satellite System (GNSS) positioning error generate multiple records for the same physical defect. RoadEye (\texttt{risk/fleet\_crowdsourcing.py}) applies great-circle Haversine clustering within a configurable spatial matching threshold, refines locations via confidence-weighted centroid averaging, and combines confidences via a noisy-OR fusion rule ($P_{\text{fused}} = 1 - \prod_i (1 - c_i)$). Because consecutive frames from a single vehicle pass are correlated, this fusion serves as an operational aggregation heuristic rather than an exact independent Bayesian posterior.
+Repeated patrol passes and Global Navigation Satellite System (GNSS) positioning error generate multiple records for the same physical defect. RoadEye (\texttt{risk/fleet\_crowdsourcing.py}) applies great-circle Haversine clustering within a configurable spatial matching threshold, refines locations via confidence-weighted centroid averaging, and combines confidences via a noisy-OR fusion rule:
+\begin{equation}
+P_{\text{fused}} = 1 - \prod_{i=1}^{n} (1 - c_i)
+\end{equation}
+where $c_i$ is the confidence score of observation $i$ and $n$ is the number of matched observations. Because consecutive frames from a single vehicle pass are correlated, this fusion serves as an operational aggregation heuristic rather than an exact independent Bayesian posterior.
 
 \subsection{Pavement Condition Index, Roughness Index, and Maintenance Costing}
 Pavement management relies on the Pavement Condition Index (PCI, $0\text{--}100$ scale; ASTM International, 2020) and the International Roughness Index (IRI, $\mathrm{m/km}$; Sayers et al., 1986; Odoki \& Kerali, 2006). RoadEye (\texttt{risk/pavement\_intelligence.py}) implements ASTM-inspired power-law deduct approximations and an HDM-4-inspired IRI proxy mapped to four configurable maintenance tiers, Bills of Quantities (BoQ) with configurable local unit rates, work orders, and contractor warranty tracking. Because RoadEye does not use a laser profilometer or full ASTM lookup nomographs, its PCI outputs are ASTM-inspired approximations (not certified ASTM D6433 measurements) and its IRI values are estimated proxies (not directly measured).
@@ -43,7 +63,7 @@ Table~\ref{tab:lit_comparison} compares existing road monitoring paradigms and R
     \caption{Comparison of existing road monitoring approaches and RoadEye.}
     \label{tab:lit_comparison}
     \small
-    \begin{tabularx}{\textwidth}{p{2.7cm} p{2.8cm} p{2.3cm} p{3.2cm} X}
+    \begin{tabular}{@{}p{2.6cm} p{2.7cm} p{2.2cm} p{3.2cm} p{3.8cm}@{}}
         \toprule
         \textbf{Approach} & \textbf{Output / Measurement Type} & \textbf{Hardware Requirements} & \textbf{Technical Limitations} & \textbf{Suitability for Ethiopian Road Conditions} \\
         \midrule
@@ -54,7 +74,7 @@ Table~\ref{tab:lit_comparison} compares existing road monitoring paradigms and R
         LTPP ML Models (Piryonesi \& El-Diraby, 2021a) & Historical panel PCI/IRI forecasts & Multi-year survey database & Requires extensive multi-season history; lacks conformal intervals and small-data guards. & Cannot be reliably deployed until multi-season Ethiopian field records accumulate. \\
         \textbf{RoadEye} & \textbf{2D damage detections, approximate geometric estimates, PCI/IRI proxies, BoQ, ML} & \textbf{Monocular dashcam + GPS} & \textbf{Distance, depth, PCI, and IRI are uncalibrated approximations; ML in \texttt{DATA\_PENDING}.} & \textbf{Designed for standard dashcam fleets; requires multi-season field calibration.} \\
         \bottomrule
-    \end{tabularx}
+    \end{tabular}
 \end{table}
 
 \section{Alternative Approaches and Method Selection}\label{sec:2.5}
