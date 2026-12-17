@@ -130,7 +130,7 @@ Figure~\ref{fig:ch5_consolidation} compares the raw and consolidated counts alon
 \end{figure}
 
 \section{Pavement Condition and Maintenance Assessment}\label{sec:5.6}
-Executing the pavement segmentation and budget pipeline (\texttt{risk/pavement\_intelligence.py}) on the Debre Berhan A2 pilot corridor produces the verified outputs in Table~\ref{tab:ch5_pavement}. Across 41 road blocks spanning $2.03\,\mathrm{km}$, the corridor exhibits an average ASTM-inspired PCI of $85.0$ (\textit{Good}) and an HDM-4-inspired IRI proxy of $5.43\,\mathrm{m/km}$ (\textit{Poor}), with 20 of 41 blocks flagged as critical hotspots and an indicative rehabilitation budget of $41,406,260\,\mathrm{ETB}$ ($323,486.39\,\mathrm{USD}$ at $128.0\,\mathrm{ETB/USD}$), requiring an estimated $1,495.7\,\mathrm{tonnes}$ of hot-mix asphalt and $6,408.4\,\mathrm{liters}$ of tack coat.
+Executing the pavement segmentation and budget pipeline (\texttt{risk/pavement\_intelligence.py}) on the Debre Berhan A2 pilot corridor produces the verified outputs in Table~\ref{tab:ch5_pavement}. Across 41 road blocks spanning $2.03\,\mathrm{km}$ (40 nominal $50\,\mathrm{m}$ blocks plus a shorter final segment of approximately $30\,\mathrm{m}$), the corridor exhibits an average ASTM-inspired PCI of $85.0$ (\textit{Good}) and an HDM-4-inspired IRI proxy of $5.43\,\mathrm{m/km}$ (\textit{Poor}), with 20 of 41 blocks flagged as critical hotspots and an indicative rehabilitation budget of $41,406,260\,\mathrm{ETB}$ ($323,486.39\,\mathrm{USD}$ at $128.0\,\mathrm{ETB/USD}$), requiring an estimated $1,495.7\,\mathrm{tonnes}$ of hot-mix asphalt and $6,408.4\,\mathrm{liters}$ of tack coat.
 
 \begin{table}[htbp]
     \centering
@@ -161,16 +161,16 @@ Because genuine field surveys cover only two \textit{Bega} dates, production ML 
     \caption{Isolated synthetic ML benchmark results (210 samples; NOT real-world validation).}
     \label{tab:ch5_ml}
     \small
-    \begin{tabular}{@{}l r r r | r r | r r@{}}
+    \begin{tabular}{@{}l r r r | r r r | r r@{}}
         \toprule
-        \multirow{2}{*}{\textbf{Model / Baseline}} & \multicolumn{3}{c|}{\textbf{30-Day PCI}} & \multicolumn{2}{c|}{\textbf{Direct $\Delta\mathrm{PCI}$}} & \multicolumn{2}{c}{\textbf{Spatial GroupKFold}} \\
-        & \textbf{MAE} & \textbf{RMSE} & \textbf{$R^2$} & \textbf{MAE} & \textbf{$R^2$} & \textbf{MAE} & \textbf{$R^2$} \\
+        \multirow{2}{*}{\textbf{Model / Baseline}} & \multicolumn{3}{c|}{\textbf{30-Day PCI}} & \multicolumn{3}{c|}{\textbf{Direct $\Delta\mathrm{PCI}$}} & \multicolumn{2}{c}{\textbf{Spatial GroupKFold}} \\
+        & \textbf{MAE} & \textbf{RMSE} & \textbf{$R^2$} & \textbf{MAE} & \textbf{RMSE} & \textbf{$R^2$} & \textbf{MAE} & \textbf{$R^2$} \\
         \midrule
-        Ridge Regression & 0.48 & 0.68 & 0.999 & 1.02 & 0.796 & 0.51 & 0.998 \\
-        Random Forest & 3.11 & 5.49 & 0.927 & 1.26 & 0.498 & 2.26 & 0.782 \\
-        HistGradientBoosting & 4.64 & 11.20 & 0.698 & 1.41 & 0.548 & 3.97 & 0.581 \\
-        Persistence ($\hat{y}=y_t$) & 3.57 & 5.07 & 0.938 & 3.19 & -0.956 & 3.86 & 0.873 \\
-        Markov Baseline & 7.28 & 8.33 & 0.832 & --- & --- & --- & --- \\
+        Ridge Regression & 0.48 & 0.68 & 0.999 & 1.02 & 1.48 & 0.796 & 0.51 & 0.998 \\
+        Random Forest & 3.11 & 5.49 & 0.927 & 1.26 & 2.31 & 0.498 & 2.26 & 0.782 \\
+        HistGradientBoosting & 4.64 & 11.20 & 0.698 & 1.41 & 2.20 & 0.548 & 3.97 & 0.581 \\
+        Persistence ($\hat{y}=y_t$) & 3.57 & 5.07 & 0.938 & 3.19 & 4.57 & -0.956 & 3.86 & 0.873 \\
+        Markov Baseline & 7.28 & 8.33 & 0.832 & --- & --- & --- & --- & --- \\
         \bottomrule
     \end{tabular}
 \end{table}
