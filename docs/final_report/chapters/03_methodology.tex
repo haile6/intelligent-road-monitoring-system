@@ -104,7 +104,7 @@ Table~\ref{tab:data_provenance} documents every dataset and operational data sou
     \small
     \begin{tabular}{@{}p{2.7cm} p{2.4cm} p{1.8cm} p{3.1cm} p{4.0cm}@{}}
         \toprule
-        \textbf{Dataset / Table} & \textbf{Source} & \textbf{Quantity} & \textbf{Coverage / Dates} & \textbf{Purpose & Limitations} \\
+        \textbf{Dataset / Table} & \textbf{Source} & \textbf{Quantity} & \textbf{Coverage / Dates} & \textbf{Purpose \& Limitations} \\
         \midrule
         Custom Damage Dataset & Local camera + CVAT & 725 images (1,008 boxes) & Debre Berhan A2 corridor & Train/val/test \texttt{YOLO11s}; limited sample size \\
         \texttt{incidents} & Dashcam + GPS pipeline & 101 raw (67 canonical) & Debre Berhan pilot & Hazard logging; uncalibrated depth/distance \\
@@ -235,7 +235,7 @@ Implemented quantitative baselines comprise: (1) raw incident logs (101) versus 
 \section{RoadEye System Architecture and Processing Pipeline}\label{sec:3.8}
 
 \subsection{Overall System Architecture}\label{sec:3.8.1}
-Figure~\ref{fig:system_architecture} illustrates the verified four-layer architecture connecting dashcam/GPS ingestion, computer vision (`detection/`), engineering/ML engines (`risk/`, `gps/`), SQLite persistence (`database/`), and the Flask web workspace (`web/app.py`).
+Figure~\ref{fig:system_architecture} illustrates the verified four-layer architecture connecting dashcam/GPS ingestion, computer vision (\texttt{detection/}), engineering/ML engines (\texttt{risk/}, \texttt{gps/}), SQLite persistence (\texttt{database/}), and the Flask web workspace (\texttt{web/app.py}).
 
 \begin{figure}[htbp]
     \centering
