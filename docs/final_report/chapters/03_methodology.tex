@@ -205,13 +205,13 @@ Detection is evaluated using Precision ($P = \frac{\mathrm{TP}}{\mathrm{TP}+\mat
 Spatial consolidation is assessed by raw detection count, canonical hazard count, and percentage record reduction under the $8.0\,\mathrm{m}$ Haversine threshold, recognizing that record compression alone does not verify zero false merges without ground-truth GPS audits.
 
 \subsection{ANPR Evaluation Approach}\label{sec:3.7.3}
-ANPR outputs are summarized by total plate readings (2,415) and the proportion of distinct readable vehicles classified as commercial/heavy (`4 / 7 = 57.1%`). No labeled Ethiopian OCR accuracy benchmark was conducted.
+ANPR outputs are summarized by total plate readings (2,415) and the proportion of distinct readable vehicles classified as commercial/heavy (4 / 7 = 57.1\%). No labeled Ethiopian OCR accuracy benchmark was conducted.
 
 \subsection{Machine Learning Evaluation Metrics}\label{sec:3.7.4}
 Forecasting models are evaluated on synthetic data using $\mathrm{MAE} = \frac{1}{n}\sum |y_i - \hat{y}_i|$, $\mathrm{RMSE} = \sqrt{\frac{1}{n}\sum (y_i - \hat{y}_i)^2}$, $R^2 = 1 - \frac{\sum (y_i - \hat{y}_i)^2}{\sum (y_i - \bar{y})^2}$, direct change $\Delta\mathrm{PCI} = \mathrm{PCI}_t - \mathrm{PCI}_{t+H}$, and Split Conformal half-width $\hat{q}_{0.95}$ with empirical test coverage.
 
 \subsection{Software Testing Metrics}\label{sec:3.7.5}
-System reliability is checked across 15 test modules (\texttt{tests/test\_*.py}, 183 tests total) by pass/fail counts on CPU; Chapter~5 reports the current `179/183` result alongside the earlier `183/183` record on commit `5f36e25`.
+System reliability is checked across 15 test modules (\texttt{tests/test\_*.py}, 183 tests total) by pass/fail counts on CPU; Chapter~5 reports the current 179/183 result alongside the earlier 183/183 record on commit \texttt{5f36e25}.
 
 \subsection{Baseline Methods}\label{sec:3.7.6}
 Implemented baselines are: (1) raw hazard detections versus spatially consolidated hazards; and (2) Random Forest, HistGradientBoosting, Persistence ($\hat{y}_{t+H} = y_t$), and Markov Chain baselines compared against Ridge Regression in synthetic experiments.
