@@ -54,31 +54,60 @@ Figure~\ref{fig:ch4_usecase} models the three implemented user roles stored in t
 \begin{figure}[htbp]
     \centering
     \begin{tikzpicture}[
-        actor/.style={rectangle, draw=black, fill=gray!10, rounded corners=2pt, text width=2.2cm, align=center, minimum height=0.75cm, font=\footnotesize\bfseries},
-        uc/.style={ellipse, draw=blue!60!black, fill=blue!5, text width=3.2cm, align=center, minimum height=0.7cm, font=\footnotesize},
-        line/.style={-, thick, draw=gray!70!black}
+        uc/.style={ellipse, draw=blue!60!black, fill=blue!5, text width=3.8cm, align=center, minimum height=0.75cm, font=\footnotesize},
+        line/.style={-, thick, draw=gray!75!black}
     ]
-        \node[actor] (drv) {Driver};
-        \node[actor, below=1.4cm of drv] (con) {Contractor};
-        \node[actor, below=1.4cm of con] (auth) {Road Authority};
+        % System Boundary
+        \node[uc] (u1) at (4.5, 4.8) {Run Live Studio \& View ADAS Alerts};
+        \node[uc] (u2) at (4.5, 3.6) {Inspect GIS Hazard Map};
+        \node[uc] (u3) at (4.5, 2.4) {Manage Assigned Work Orders};
+        \node[uc] (u4) at (4.5, 1.2) {View Contractor DLP Notices};
+        \node[uc] (u5) at (4.5, 0.0) {View Pavement PCI/IRI \& BoQ};
+        \node[uc] (u6) at (4.5, -1.2) {Audit ML Forecast, Drift \& Assistant};
 
-        \node[uc, right=1.8cm of drv, yshift=0.4cm] (u1) {Run Live Studio \& View ADAS Alerts};
-        \node[uc, right=1.8cm of drv, yshift=-0.5cm] (u2) {Inspect GIS Hazard Map};
-        \node[uc, right=1.8cm of con, yshift=0.3cm] (u3) {Manage Assigned Work Orders};
-        \node[uc, right=1.8cm of con, yshift=-0.6cm] (u4) {View Contractor DLP Notices};
-        \node[uc, right=1.8cm of auth, yshift=0.5cm] (u5) {View Pavement PCI/IRI \& BoQ};
-        \node[uc, right=1.8cm of auth, yshift=-0.4cm] (u6) {Audit ML Forecast, Drift \& Assistant};
+        \begin{scope}[on background layer]
+            \node[rectangle, draw=black, thick, fill=gray!3, rounded corners=3pt, fit=(u1)(u6), inner sep=12pt, label={[font=\footnotesize\bfseries]above:RoadEye Platform}] (sys) {};
+        \end{scope}
 
-        \draw[line] (drv) -- (u1);
-        \draw[line] (drv) -- (u2);
-        \draw[line] (con) -- (u3);
-        \draw[line] (con) -- (u4);
-        \draw[line] (auth) -- (u2);
-        \draw[line] (auth) -- (u4);
-        \draw[line] (auth) -- (u5);
-        \draw[line] (auth) -- (u6);
+        % Stick-figure helper macro coordinates: Driver (0, 4.2), Contractor (0, 1.8), Road Authority (0, -0.6)
+        % Actor 1: Driver
+        \draw[thick] (0, 4.65) circle (0.18);
+        \draw[thick] (0, 4.47) -- (0, 4.02);
+        \draw[thick] (-0.25, 4.30) -- (0.25, 4.30);
+        \draw[thick] (0, 4.02) -- (-0.20, 3.72);
+        \draw[thick] (0, 4.02) -- (0.20, 3.72);
+        \node[font=\footnotesize\bfseries] at (0, 3.45) {Driver};
+        \coordinate (drv) at (0.3, 4.2);
+
+        % Actor 2: Contractor
+        \draw[thick] (0, 2.25) circle (0.18);
+        \draw[thick] (0, 2.07) -- (0, 1.62);
+        \draw[thick] (-0.25, 1.90) -- (0.25, 1.90);
+        \draw[thick] (0, 1.62) -- (-0.20, 1.32);
+        \draw[thick] (0, 1.62) -- (0.20, 1.32);
+        \node[font=\footnotesize\bfseries] at (0, 1.05) {Contractor};
+        \coordinate (con) at (0.3, 1.8);
+
+        % Actor 3: Road Authority
+        \draw[thick] (0, -0.15) circle (0.18);
+        \draw[thick] (0, -0.33) -- (0, -0.78);
+        \draw[thick] (-0.25, -0.50) -- (0.25, -0.50);
+        \draw[thick] (0, -0.78) -- (-0.20, -1.08);
+        \draw[thick] (0, -0.78) -- (0.20, -1.08);
+        \node[font=\footnotesize\bfseries] at (0, -1.35) {Road Authority};
+        \coordinate (auth) at (0.3, -0.6);
+
+        % Associations
+        \draw[line] (drv) -- (u1.west);
+        \draw[line] (drv) -- (u2.west);
+        \draw[line] (con) -- (u3.west);
+        \draw[line] (con) -- (u4.west);
+        \draw[line] (auth) -- (u2.west);
+        \draw[line] (auth) -- (u4.west);
+        \draw[line] (auth) -- (u5.west);
+        \draw[line] (auth) -- (u6.west);
     \end{tikzpicture}
-    \caption{Use-case diagram reflecting the three implemented roles in RoadEye.}
+    \caption{UML Use-Case diagram reflecting the three implemented roles in RoadEye.}
     \label{fig:ch4_usecase}
 \end{figure}
 
