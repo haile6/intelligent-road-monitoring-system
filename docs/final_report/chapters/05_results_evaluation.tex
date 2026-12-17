@@ -178,7 +178,7 @@ Because genuine field surveys cover only two \textit{Bega} dates, production ML 
 On the synthetic benchmark, L2-regularized Ridge Regression outperforms tree ensembles and persistence/Markov baselines across temporal, direct-change ($\Delta\mathrm{PCI}$), and unseen-segment (\texttt{GroupKFold}) evaluations because smooth linear combinations generalize better than threshold-partitioned trees on 210 samples. However, the high $R^2$ values ($0.999$ / $0.998$) reflect the clean synthetic data-generating structure and \textbf{must not} be interpreted as real-world forecasting accuracy. Furthermore, Split Conformal Prediction at the 95\% nominal level yielded a half-width $\hat{q}_{0.95} = 0.78$ PCI points with an empirical test coverage of \textbf{84.4\%}, falling below the 95\% target due to distribution shift across the 60-day temporal embargo.
 
 \section{Software Testing and System Evaluation}\label{sec:5.8}
-Executing the full automated test suite (\texttt{python -m unittest discover -s tests -q}) across 15 modules in \texttt{tests/test\_*.py} on the current repository \texttt{HEAD} yielded **179 passed and 4 failed out of 183 tests**:
+Executing the full automated test suite (\texttt{python -m unittest discover -s tests -q}) across 15 modules in \texttt{tests/test\_*.py} on the current repository \texttt{HEAD} yielded \textbf{179 passed and 4 failed out of 183 tests}:
 \begin{equation}
 \mathrm{Pass\ Rate}(\%) = \frac{179}{183} \times 100 = 97.81\%
 \end{equation}
