@@ -89,7 +89,7 @@ Table~\ref{tab:nonfunctional_reqs} summarizes the non-functional requirements an
 \end{table}
 
 \subsection{System Constraints and Assumptions}\label{sec:3.4.3}
-RoadEye operates under explicit hardware, calibration, and data constraints: (1) sensing is restricted to monocular RGB dashcam video and GPS/GPX telemetry, with no Weigh-in-Motion (WIM) hardware, Time-Domain Reflectometry (TDR) soil-moisture probes, stereo cameras, LiDAR, or laser profilometers; (2) camera-based distance and volumetric calculations assume a planar road, square pixels ($f_y = f_x$), and configurable default mounting priors unless calibrated; (3) genuine pavement surveys cover only two dry-season (\textit{Bega}) dates (20 October 2026 and 16 November 2026) with no \textit{Kiremt} wet-season surveys yet; and (4) historical weather updates require internet access to the Open-Meteo ERA5 API.
+RoadEye operates under explicit hardware, calibration, and data constraints: (1) sensing is restricted to monocular RGB dashcam video and GPS/GPX telemetry, with no Weigh-in-Motion (WIM) hardware, Time-Domain Reflectometry (TDR) soil-moisture probes, stereo cameras, LiDAR, or laser profilometers; (2) camera-based distance and volumetric calculations assume a planar road, square pixels ($f_y = f_x$), and configurable default mounting priors unless calibrated; (3) the 378 unified road observations carry simulated/generated test-video timestamps on two dry-season (\textit{Bega}) dates (20 October 2026 and 16 November 2026) rather than genuine multi-day field surveys, with no \textit{Kiremt} wet-season surveys; and (4) historical weather updates require internet access to the Open-Meteo ERA5 API.
 
 \section{Data Sources, Provenance and Governance}\label{sec:3.5}
 
@@ -109,7 +109,7 @@ Table~\ref{tab:data_provenance} summarizes every dataset and database source ver
         \texttt{incidents} & Derived dashcam + GPS logs & 101 raw (67 canonical) & Debre Berhan pilot & Hazard ledger; uncalibrated depth/distance \\
         \texttt{plate\_readings} & Derived ANPR + EasyOCR & 2,415 reads (7 distinct) & Debre Berhan pilot & Traffic proxy (4/7 = 57.1\% heavy); not axle load \\
         \texttt{weather\_observations} & External Open-Meteo ERA5 & 140 daily rows & Debre Berhan coordinates & Reanalysis weather covariates; not in-situ TDR \\
-        \texttt{unified\_road\_observations} & Derived ETL join & 378 rows & 20 Oct \& 16 Nov 2026 (\textit{Bega}) & ML feature audit; zero \textit{Kiremt} surveys \\
+        \texttt{unified\_road\_observations} & Simulated test-video ETL & 378 rows & 20 Oct \& 16 Nov 2026 (\textit{Bega}) & ML feature audit; simulated test dates, not real field surveys \\
         \texttt{road\_contractors} & Registry records & 36 records & Pilot corridor contracts & DLP warranty tracking; requires authority audit \\
         Synthetic ML Benchmark & Synthetic generator & 210 samples & In-memory synthetic & Pipeline verification only; never persisted \\
         \bottomrule
