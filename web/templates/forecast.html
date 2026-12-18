@@ -8,122 +8,131 @@
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 
 <style>
-/* Modern Interactive Simulator Styling */
-.sim-hero-panel {
-    background: #FFFFFF !important;
-    border: 1px solid #E2E8F0 !important;
-    border-radius: 10px;
-    padding: 20px;
-    margin-bottom: 20px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-}
+    /*     Interactive Simulator Styling */
+    .sim-hero-panel {
+        background: #FFFFFF !important;
+        border: 1px solid #E2E8F0 !important;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
 
-[data-theme="dark"] .sim-hero-panel {
-    background: #111C2B !important;
-    border-color: #223247 !important;
-}
+    [data-theme="dark"] .sim-hero-panel {
+        background: #111C2B !important;
+        border-color: #223247 !important;
+    }
 
-.range-slider-row {
-    margin-bottom: 0px;
-}
-.range-slider-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    margin-bottom: 8px;
-    font-size: 13px;
-    font-weight: 600;
-}
+    .range-slider-row {
+        margin-bottom: 0px;
+    }
 
-.outcome-card {
-    border-radius: 10px;
-    padding: 18px 20px;
-    height: 100%;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    transition: transform 0.2s ease, box-shadow 0.2s ease;
-    background: #FFFFFF !important;
-    border: 1px solid #E2E8F0 !important;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-}
-.outcome-card:hover {
-    transform: translateY(-2px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
-}
+    .range-slider-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 8px;
+        font-size: 13px;
+        font-weight: 600;
+    }
 
-[data-theme="dark"] .outcome-card {
-    background: #111C2B !important;
-    border-color: #223247 !important;
-}
+    .outcome-card {
+        border-radius: 10px;
+        padding: 18px 20px;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+        background: #FFFFFF !important;
+        border: 1px solid #E2E8F0 !important;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
 
-.btn-dispatch-white {
-    background: #FFFFFF !important;
-    color: #059669 !important;
-    border: 1.5px solid #10B981 !important;
-    border-radius: 8px;
-    padding: 7px 12px;
-    font-weight: 600;
-    transition: all 0.2s ease;
-}
-.btn-dispatch-white:hover {
-    background: #F0FDF4 !important;
-    color: #047857 !important;
-    border-color: #059669 !important;
-}
-[data-theme="dark"] .btn-dispatch-white {
-    background: #16253A !important;
-    color: #34D399 !important;
-    border-color: #059669 !important;
-}
-[data-theme="dark"] .btn-dispatch-white:hover {
-    background: #1E3A5F !important;
-}
+    .outcome-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+    }
 
-.panel-card {
-    background: #FFFFFF !important;
-    border: 1px solid #E2E8F0 !important;
-    border-radius: 10px;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
-}
-[data-theme="dark"] .panel-card {
-    background: #111C2B !important;
-    border-color: #223247 !important;
-}
+    [data-theme="dark"] .outcome-card {
+        background: #111C2B !important;
+        border-color: #223247 !important;
+    }
 
-.sim-nav-tabs .nav-link {
-    font-size: 13px;
-    font-weight: 600;
-    color: var(--text-secondary);
-    border: none;
-    border-bottom: 2px solid transparent;
-    padding: 10px 18px;
-    background: transparent;
-}
-.sim-nav-tabs .nav-link:hover {
-    color: var(--text-primary);
-}
-.sim-nav-tabs .nav-link.active {
-    color: var(--accent-primary);
-    border-bottom: 2px solid var(--accent-primary);
-}
+    .btn-dispatch-white {
+        background: #FFFFFF !important;
+        color: #059669 !important;
+        border: 1.5px solid #10B981 !important;
+        border-radius: 8px;
+        padding: 7px 12px;
+        font-weight: 600;
+        transition: all 0.2s ease;
+    }
 
-.filter-pill {
-    padding: 4px 10px;
-    border-radius: 14px;
-    font-size: 11.5px;
-    font-weight: 600;
-    cursor: pointer;
-    border: 1px solid var(--border-default);
-    background: var(--bg-surface);
-    color: var(--text-secondary);
-    transition: all 0.15s ease;
-}
-.filter-pill.active {
-    background: var(--accent-primary);
-    color: #04121e;
-    border-color: var(--accent-primary);
-}
+    .btn-dispatch-white:hover {
+        background: #F0FDF4 !important;
+        color: #047857 !important;
+        border-color: #059669 !important;
+    }
+
+    [data-theme="dark"] .btn-dispatch-white {
+        background: #16253A !important;
+        color: #34D399 !important;
+        border-color: #059669 !important;
+    }
+
+    [data-theme="dark"] .btn-dispatch-white:hover {
+        background: #1E3A5F !important;
+    }
+
+    .panel-card {
+        background: #FFFFFF !important;
+        border: 1px solid #E2E8F0 !important;
+        border-radius: 10px;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+    }
+
+    [data-theme="dark"] .panel-card {
+        background: #111C2B !important;
+        border-color: #223247 !important;
+    }
+
+    .sim-nav-tabs .nav-link {
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--text-secondary);
+        border: none;
+        border-bottom: 2px solid transparent;
+        padding: 10px 18px;
+        background: transparent;
+    }
+
+    .sim-nav-tabs .nav-link:hover {
+        color: var(--text-primary);
+    }
+
+    .sim-nav-tabs .nav-link.active {
+        color: var(--accent-primary);
+        border-bottom: 2px solid var(--accent-primary);
+    }
+
+    .filter-pill {
+        padding: 4px 10px;
+        border-radius: 14px;
+        font-size: 11.5px;
+        font-weight: 600;
+        cursor: pointer;
+        border: 1px solid var(--border-default);
+        background: var(--bg-surface);
+        color: var(--text-secondary);
+        transition: all 0.15s ease;
+    }
+
+    .filter-pill.active {
+        background: var(--accent-primary);
+        color: #04121e;
+        border-color: var(--accent-primary);
+    }
 </style>
 {% endblock %}
 
@@ -143,12 +152,14 @@
 
         <div class="page-actions-bar">
             <!-- Reset Button -->
-            <button class="btn btn-sm btn-ghost d-flex align-items-center gap-1" onclick="applyPreset('BEGA')" title="Reset to Live Telemetry">
+            <button class="btn btn-sm btn-ghost d-flex align-items-center gap-1" onclick="applyPreset('BEGA')"
+                title="Reset to Live Telemetry">
                 <i data-lucide="rotate-ccw" style="width:13px; height:13px;"></i>
                 <span>Reset</span>
             </button>
             <!-- ERA Calibration Shortcut -->
-            <a href="/settings" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1.5" title="Configure ERA Calibration">
+            <a href="/settings" class="btn btn-sm btn-outline-secondary d-flex align-items-center gap-1.5"
+                title="Configure ERA Calibration">
                 <i data-lucide="sliders" style="width:13px; height:13px; color:#10b981;"></i>
                 <span>ERA Parameters</span>
             </a>
@@ -156,22 +167,27 @@
     </div>
 
     <!-- Navigation Tabs: Simple End-User vs Technical Ledger -->
-    <ul class="nav nav-tabs sim-nav-tabs mb-3" id="forecastViewTabs" role="tablist" style="border-bottom: 1px solid var(--border-default);">
+    <ul class="nav nav-tabs sim-nav-tabs mb-3" id="forecastViewTabs" role="tablist"
+        style="border-bottom: 1px solid var(--border-default);">
         <li class="nav-item" role="presentation">
-            <button class="nav-link active d-flex align-items-center gap-2" id="sim-tab" data-bs-toggle="tab" data-bs-target="#sim-pane" type="button" role="tab">
+            <button class="nav-link active d-flex align-items-center gap-2" id="sim-tab" data-bs-toggle="tab"
+                data-bs-target="#sim-pane" type="button" role="tab">
                 <i data-lucide="sliders" style="width:15px; height:15px;"></i>
                 <span>Interactive Simulator</span>
             </button>
         </li>
         <li class="nav-item" role="presentation">
-            <button class="nav-link d-flex align-items-center gap-2" id="ledger-tab" data-bs-toggle="tab" data-bs-target="#ledger-pane" type="button" role="tab">
+            <button class="nav-link d-flex align-items-center gap-2" id="ledger-tab" data-bs-toggle="tab"
+                data-bs-target="#ledger-pane" type="button" role="tab">
                 <i data-lucide="layers" style="width:15px; height:15px;"></i>
                 <span>Defect Ledger</span>
-                <span class="badge bg-secondary font-mono" id="hazardCountBadge" style="font-size:10px;">{{ forecast_data.canonical_hazards_count }}</span>
+                <span class="badge bg-secondary font-mono" id="hazardCountBadge" style="font-size:10px;">{{
+                    forecast_data.canonical_hazards_count }}</span>
             </button>
         </li>
         <li class="nav-item" role="presentation">
-            <button class="nav-link d-flex align-items-center gap-2" id="audit-tab" data-bs-toggle="tab" data-bs-target="#audit-pane" type="button" role="tab">
+            <button class="nav-link d-flex align-items-center gap-2" id="audit-tab" data-bs-toggle="tab"
+                data-bs-target="#audit-pane" type="button" role="tab">
                 <i data-lucide="cpu" style="width:15px; height:15px;"></i>
                 <span>Model Information</span>
             </button>
@@ -192,17 +208,26 @@
             <div class="row g-3 mb-3">
                 <div class="col-12">
                     <div class="sim-hero-panel">
-                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2 pb-2 border-bottom" style="border-color: var(--border-subtle) !important;">
-                            <div class="fw-bold d-flex align-items-center gap-2" style="font-size: 14px; color: var(--text-primary);">
-                                <i data-lucide="sliders-horizontal" style="color:var(--accent-primary); width:16px; height:16px;"></i>
+                        <div class="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2 pb-2 border-bottom"
+                            style="border-color: var(--border-subtle) !important;">
+                            <div class="fw-bold d-flex align-items-center gap-2"
+                                style="font-size: 14px; color: var(--text-primary);">
+                                <i data-lucide="sliders-horizontal"
+                                    style="color:var(--accent-primary); width:16px; height:16px;"></i>
                                 <span>What-If Scenario Controls</span>
                             </div>
                             <div class="d-flex align-items-center gap-2 flex-wrap">
-                                <button type="button" class="btn btn-sm btn-outline-secondary font-mono py-1 px-2.5 d-flex align-items-center gap-1.5" onclick="openMlVariablesModal()" style="font-size: 11.5px;" title="View ML Input Variables Table">
-                                    <i data-lucide="table" style="width:13px; height:13px; color:var(--accent-primary);"></i>
+                                <button type="button"
+                                    class="btn btn-sm btn-outline-secondary font-mono py-1 px-2.5 d-flex align-items-center gap-1.5"
+                                    onclick="openMlVariablesModal()" style="font-size: 11.5px;"
+                                    title="View ML Input Variables Table">
+                                    <i data-lucide="table"
+                                        style="width:13px; height:13px; color:var(--accent-primary);"></i>
                                     <span>ML Variables</span>
                                 </button>
-                                <select id="scenarioPresetSelect" class="form-select form-select-sm font-mono" onchange="applyPreset(this.value)" style="background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-default); font-size: 12px; font-weight: 600; border-radius: 6px; padding: 4px 28px 4px 10px; cursor: pointer; min-width: 175px;">
+                                <select id="scenarioPresetSelect" class="form-select form-select-sm font-mono"
+                                    onchange="applyPreset(this.value)"
+                                    style="background: var(--bg-elevated); color: var(--text-primary); border: 1px solid var(--border-default); font-size: 12px; font-weight: 600; border-radius: 6px; padding: 4px 28px 4px 10px; cursor: pointer; min-width: 175px;">
                                     <option value="BEGA" selected>Bega (Dry Season)</option>
                                     <option value="BELG">Belg (Mild Rain)</option>
                                     <option value="KIREMT">Kiremt (Monsoon)</option>
@@ -218,12 +243,15 @@
                                 <div class="range-slider-row">
                                     <div class="range-slider-header">
                                         <span class="text-secondary d-flex align-items-center gap-1.5">
-                                            <i data-lucide="cloud-drizzle" style="width:14px; height:14px; color:#38bdf8;"></i>
+                                            <i data-lucide="cloud-drizzle"
+                                                style="width:14px; height:14px; color:#38bdf8;"></i>
                                             <span>Rainfall:</span>
                                         </span>
-                                        <span class="font-mono text-accent fw-bold fs-6" id="lbl-rain">{{ live_inputs.rain_mm_mo|int }} mm/mo</span>
+                                        <span class="font-mono text-accent fw-bold fs-6" id="lbl-rain">{{
+                                            live_inputs.rain_mm_mo|int }} mm/mo</span>
                                     </div>
-                                    <input type="range" class="form-range" id="slider-rain" min="0" max="350" step="5" value="{{ live_inputs.rain_mm_mo|int }}" oninput="onRainChange(this.value)">
+                                    <input type="range" class="form-range" id="slider-rain" min="0" max="350" step="5"
+                                        value="{{ live_inputs.rain_mm_mo|int }}" oninput="onRainChange(this.value)">
                                 </div>
                             </div>
 
@@ -232,12 +260,16 @@
                                 <div class="range-slider-row">
                                     <div class="range-slider-header">
                                         <span class="text-secondary d-flex align-items-center gap-1.5">
-                                            <i data-lucide="thermometer" style="width:14px; height:14px; color:#ef4444;"></i>
+                                            <i data-lucide="thermometer"
+                                                style="width:14px; height:14px; color:#ef4444;"></i>
                                             <span>Temperature:</span>
                                         </span>
-                                        <span class="font-mono fw-bold fs-6" id="lbl-temp" style="color: var(--text-primary) !important;">{{ live_inputs.temp_c }} °C</span>
+                                        <span class="font-mono fw-bold fs-6" id="lbl-temp"
+                                            style="color: var(--text-primary) !important;">{{ live_inputs.temp_c }}
+                                            °C</span>
                                     </div>
-                                    <input type="range" class="form-range" id="slider-temp" min="5" max="35" step="0.5" value="{{ live_inputs.temp_c }}" oninput="onTempChange(this.value)">
+                                    <input type="range" class="form-range" id="slider-temp" min="5" max="35" step="0.5"
+                                        value="{{ live_inputs.temp_c }}" oninput="onTempChange(this.value)">
                                 </div>
                             </div>
 
@@ -246,12 +278,15 @@
                                 <div class="range-slider-row mb-0">
                                     <div class="range-slider-header">
                                         <span class="text-secondary d-flex align-items-center gap-1.5">
-                                            <i data-lucide="calendar" style="width:14px; height:14px; color:#f59e0b;"></i>
+                                            <i data-lucide="calendar"
+                                                style="width:14px; height:14px; color:#f59e0b;"></i>
                                             <span>Delay Horizon:</span>
                                         </span>
-                                        <span class="font-mono text-warning fw-bold fs-6" id="lbl-days">60 Days (2.0 Mo)</span>
+                                        <span class="font-mono text-warning fw-bold fs-6" id="lbl-days">60 Days (2.0
+                                            Mo)</span>
                                     </div>
-                                    <input type="range" class="form-range" id="slider-days" min="15" max="180" step="15" value="60" oninput="onDaysChange(this.value)">
+                                    <input type="range" class="form-range" id="slider-days" min="15" max="180" step="15"
+                                        value="60" oninput="onDaysChange(this.value)">
                                 </div>
                             </div>
                         </div>
@@ -266,14 +301,16 @@
                     <div class="outcome-card">
                         <div>
                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                <span class="fw-bold" style="font-size: 13.5px; color: var(--text-primary); letter-spacing: 0.3px;">
+                                <span class="fw-bold"
+                                    style="font-size: 13.5px; color: var(--text-primary); letter-spacing: 0.3px;">
                                     Cost Today
                                 </span>
                                 <i data-lucide="check-circle-2" style="color:#10b981; width:18px; height:18px;"></i>
                             </div>
                             <div class="text-secondary small mb-1">Preventative Maintenance Budget:</div>
                             <div class="fw-bold font-mono text-success" style="font-size: 26px;" id="val-cost-today">
-                                {{ "{:,.0f}".format(ml_sim_init.cost_today_etb) }} <small class="fs-6 fw-normal text-secondary">ETB</small>
+                                {{ "{:,.0f}".format(ml_sim_init.cost_today_etb) }} <small
+                                    class="fs-6 fw-normal text-secondary">ETB</small>
                             </div>
                         </div>
                     </div>
@@ -284,21 +321,26 @@
                     <div class="outcome-card">
                         <div>
                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                <span class="fw-bold" style="font-size: 13.5px; color: var(--text-primary); letter-spacing: 0.3px;">
+                                <span class="fw-bold"
+                                    style="font-size: 13.5px; color: var(--text-primary); letter-spacing: 0.3px;">
                                     If Delayed
                                 </span>
                                 <span class="badge bg-white text-dark border font-mono" style="font-size: 11px;">
                                     ML PCI: <b id="lbl-pred-pci">{{ ml_sim_init.predicted_pci }}</b>
                                 </span>
                             </div>
-                            <div class="text-secondary small mb-1">ML Projected Cost at <span id="lbl-delayed-horizon-text">60 Days</span>:</div>
+                            <div class="text-secondary small mb-1">ML Projected Cost at <span
+                                    id="lbl-delayed-horizon-text">60 Days</span>:</div>
                             <div class="fw-bold font-mono text-danger" style="font-size: 26px;" id="val-cost-delayed">
-                                {{ "{:,.0f}".format(ml_sim_init.projected_cost_etb) }} <small class="fs-6 fw-normal text-secondary">ETB</small>
+                                {{ "{:,.0f}".format(ml_sim_init.projected_cost_etb) }} <small
+                                    class="fs-6 fw-normal text-secondary">ETB</small>
                             </div>
                         </div>
-                        <div class="mt-3 pt-2 d-flex justify-content-between align-items-center" style="border-top: 1px solid var(--border-subtle);">
+                        <div class="mt-3 pt-2 d-flex justify-content-between align-items-center"
+                            style="border-top: 1px solid var(--border-subtle);">
                             <span class="text-secondary small">Cost Escalation:</span>
-                            <span class="fw-bold font-mono text-danger" id="lbl-escalation-ratio" style="font-size: 13.5px;">
+                            <span class="fw-bold font-mono text-danger" id="lbl-escalation-ratio"
+                                style="font-size: 13.5px;">
                                 {{ ml_sim_init.escalation_ratio }}× Escalation
                             </span>
                         </div>
@@ -310,18 +352,22 @@
                     <div class="outcome-card">
                         <div>
                             <div class="d-flex justify-content-between align-items-center mb-2">
-                                <span class="fw-bold" style="font-size: 13.5px; color: var(--text-primary); letter-spacing: 0.3px;">
+                                <span class="fw-bold"
+                                    style="font-size: 13.5px; color: var(--text-primary); letter-spacing: 0.3px;">
                                     Net Savings
                                 </span>
                                 <i data-lucide="trending-up" style="color:#f59e0b; width:18px; height:18px;"></i>
                             </div>
                             <div class="text-secondary small mb-1">Savings by Acting Immediately:</div>
                             <div class="fw-bold font-mono text-warning" style="font-size: 26px;" id="val-cost-penalty">
-                                +{{ "{:,.0f}".format(ml_sim_init.net_savings_etb) }} <small class="fs-6 fw-normal text-secondary">ETB</small>
+                                +{{ "{:,.0f}".format(ml_sim_init.net_savings_etb) }} <small
+                                    class="fs-6 fw-normal text-secondary">ETB</small>
                             </div>
                         </div>
                         <div class="mt-3 pt-2" style="border-top: 1px solid var(--border-subtle);">
-                            <button type="button" class="btn btn-sm btn-dispatch-white w-100 d-flex align-items-center justify-content-center gap-2" onclick="dispatchEmergencyCrew()">
+                            <button type="button"
+                                class="btn btn-sm btn-dispatch-white w-100 d-flex align-items-center justify-content-center gap-2"
+                                onclick="dispatchEmergencyCrew()">
                                 <i data-lucide="check" style="width:15px; height:15px;"></i>
                                 <span>Dispatch Work Order</span>
                             </button>
@@ -338,7 +384,8 @@
                         <span>Corridor Degradation Trajectory</span>
                     </div>
                     <div class="d-flex align-items-center gap-2">
-                        <span class="badge font-mono" id="lbl-ml-model-badge" style="background:rgba(56, 189, 248, 0.15); color:#38bdf8;">
+                        <span class="badge font-mono" id="lbl-ml-model-badge"
+                            style="background:rgba(56, 189, 248, 0.15); color:#38bdf8;">
                             ML Model: {{ ml_sim_init.ml_model_used }}
                         </span>
                     </div>
@@ -358,7 +405,8 @@
         <!-- ======================================================== -->
         <div class="tab-pane fade" id="ledger-pane" role="tabpanel">
             <div class="panel-card mb-4">
-                <div class="panel-header py-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+                <div
+                    class="panel-header py-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
                     <div>
                         <div class="panel-title">
                             <i data-lucide="layers" style="color:var(--accent-primary);"></i>
@@ -372,14 +420,20 @@
                     <div class="d-flex align-items-center gap-2">
                         <!-- Filter Chips -->
                         <div class="d-flex gap-1">
-                            <button type="button" class="filter-pill active" onclick="filterDefects('ALL', this)">All</button>
-                            <button type="button" class="filter-pill" onclick="filterDefects('CRITICAL', this)">Critical</button>
-                            <button type="button" class="filter-pill" onclick="filterDefects('POTHOLE', this)">Pothole</button>
-                            <button type="button" class="filter-pill" onclick="filterDefects('CRACK', this)">Crack</button>
+                            <button type="button" class="filter-pill active"
+                                onclick="filterDefects('ALL', this)">All</button>
+                            <button type="button" class="filter-pill"
+                                onclick="filterDefects('CRITICAL', this)">Critical</button>
+                            <button type="button" class="filter-pill"
+                                onclick="filterDefects('POTHOLE', this)">Pothole</button>
+                            <button type="button" class="filter-pill"
+                                onclick="filterDefects('CRACK', this)">Crack</button>
                         </div>
                         <div class="search-input-wrap">
-                            <i data-lucide="search" style="width: 14px; height: 14px; color: var(--text-muted); position: absolute; left: 10px;"></i>
-                            <input type="text" class="form-control form-control-sm ps-4" id="forecastSearchInput" placeholder="Filter records..." style="width: 180px; font-size: 11.5px;">
+                            <i data-lucide="search"
+                                style="width: 14px; height: 14px; color: var(--text-muted); position: absolute; left: 10px;"></i>
+                            <input type="text" class="form-control form-control-sm ps-4" id="forecastSearchInput"
+                                placeholder="Filter records..." style="width: 180px; font-size: 11.5px;">
                         </div>
                     </div>
                 </div>
@@ -402,46 +456,51 @@
                         </thead>
                         <tbody id="forecastTbody">
                             {% if forecast_data.defect_trajectories and forecast_data.defect_trajectories|length > 0 %}
-                                {% for d in forecast_data.defect_trajectories %}
-                                <tr class="forecast-entry-row" data-type="{{ d.damage_type }}" data-risk="{{ d.current_severity }}" data-search="#{{ d.incident_id }} {{ d.damage_type }} {{ d.projected_state }}">
-                                    <td class="font-mono fw-bold text-accent">#{{ d.incident_id }}</td>
-                                    <td>
-                                        {% if 'pothole' in d.damage_type %}
-                                        <span class="badge-status badge-defect-pothole">Pothole</span>
-                                        {% else %}
-                                        <span class="badge-status badge-defect-crack">Crack</span>
-                                        {% endif %}
-                                    </td>
-                                    <td class="font-mono text-center">{{ d.current_dimensions.width_cm }} cm</td>
-                                    <td class="font-mono text-center">{{ d.current_dimensions.depth_cm }} cm</td>
-                                    <td class="font-mono text-center">{{ d.current_dimensions.volume_liters }} L</td>
-                                    <td>
-                                        <div class="fw-semibold" style="font-size: 11.5px; color: var(--text-primary);">{{ d.projected_state }}</div>
-                                    </td>
-                                    <td class="font-mono text-success fw-bold">
-                                        {{ "{:,.0f}".format(d.cost_today_etb) }} ETB
-                                    </td>
-                                    <td class="font-mono text-danger fw-bold">
-                                        {{ "{:,.0f}".format(d.cost_inaction_etb) }} ETB
-                                    </td>
-                                    <td class="font-mono">
-                                        <span class="badge-status badge-status-danger font-mono">
-                                            +{{ "{:,.0f}".format(d.cost_of_inaction_etb if d.cost_of_inaction_etb is defined else d.savings_etb) }} ETB
-                                        </span>
-                                    </td>
-                                    <td style="text-align: right;">
-                                        <button class="btn btn-sm btn-outline-primary py-0.5 px-2" onclick="inspectTrajectory({{ loop.index0 }})">
-                                            Inspect
-                                        </button>
-                                    </td>
-                                </tr>
-                                {% endfor %}
+                            {% for d in forecast_data.defect_trajectories %}
+                            <tr class="forecast-entry-row" data-type="{{ d.damage_type }}"
+                                data-risk="{{ d.current_severity }}"
+                                data-search="#{{ d.incident_id }} {{ d.damage_type }} {{ d.projected_state }}">
+                                <td class="font-mono fw-bold text-accent">#{{ d.incident_id }}</td>
+                                <td>
+                                    {% if 'pothole' in d.damage_type %}
+                                    <span class="badge-status badge-defect-pothole">Pothole</span>
+                                    {% else %}
+                                    <span class="badge-status badge-defect-crack">Crack</span>
+                                    {% endif %}
+                                </td>
+                                <td class="font-mono text-center">{{ d.current_dimensions.width_cm }} cm</td>
+                                <td class="font-mono text-center">{{ d.current_dimensions.depth_cm }} cm</td>
+                                <td class="font-mono text-center">{{ d.current_dimensions.volume_liters }} L</td>
+                                <td>
+                                    <div class="fw-semibold" style="font-size: 11.5px; color: var(--text-primary);">{{
+                                        d.projected_state }}</div>
+                                </td>
+                                <td class="font-mono text-success fw-bold">
+                                    {{ "{:,.0f}".format(d.cost_today_etb) }} ETB
+                                </td>
+                                <td class="font-mono text-danger fw-bold">
+                                    {{ "{:,.0f}".format(d.cost_inaction_etb) }} ETB
+                                </td>
+                                <td class="font-mono">
+                                    <span class="badge-status badge-status-danger font-mono">
+                                        +{{ "{:,.0f}".format(d.cost_of_inaction_etb if d.cost_of_inaction_etb is defined
+                                        else d.savings_etb) }} ETB
+                                    </span>
+                                </td>
+                                <td style="text-align: right;">
+                                    <button class="btn btn-sm btn-outline-primary py-0.5 px-2"
+                                        onclick="inspectTrajectory({{ loop.index0 }})">
+                                        Inspect
+                                    </button>
+                                </td>
+                            </tr>
+                            {% endfor %}
                             {% else %}
-                                <tr>
-                                    <td colspan="10" class="text-center py-4 text-muted font-mono">
-                                        No defects recorded for this corridor.
-                                    </td>
-                                </tr>
+                            <tr>
+                                <td colspan="10" class="text-center py-4 text-muted font-mono">
+                                    No defects recorded for this corridor.
+                                </td>
+                            </tr>
                             {% endif %}
                         </tbody>
                     </table>
@@ -461,7 +520,8 @@
             {% set mkv_m = b30.get('markov_model_baseline', {'r2': 0.832, 'mae': 7.28, 'rmse': 8.33}) %}
 
             <div class="panel-card mb-4">
-                <div class="panel-header py-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
+                <div
+                    class="panel-header py-3 d-flex flex-column flex-md-row justify-content-between align-items-md-center gap-2">
                     <div>
                         <div class="panel-title">
                             <i data-lucide="cpu" style="color:var(--accent-primary);"></i>
@@ -490,13 +550,15 @@
                         </thead>
                         <tbody>
                             <tr>
-                                <td class="ps-3 fw-bold" style="color: var(--text-primary);">HistGradientBoosting Regressor</td>
+                                <td class="ps-3 fw-bold" style="color: var(--text-primary);">HistGradientBoosting
+                                    Regressor</td>
                                 <td class="text-secondary">Non-Linear Gradient Boosted Trees</td>
                                 <td class="text-center fw-bold">{{ "%.3f"|format(hgb_m.r2) }}</td>
                                 <td class="text-center">{{ "%.2f"|format(hgb_m.mae) }}</td>
                                 <td class="text-center">{{ "%.2f"|format(hgb_m.rmse) }}</td>
                                 <td class="text-end pe-3">
-                                    <span class="badge bg-white text-primary border border-primary-subtle">Active What-If Simulator</span>
+                                    <span class="badge bg-white text-primary border border-primary-subtle">Active
+                                        What-If Simulator</span>
                                 </td>
                             </tr>
                             <tr>
@@ -510,7 +572,8 @@
                                 </td>
                             </tr>
                             <tr>
-                                <td class="ps-3 fw-bold" style="color: var(--text-primary);">Random Forest Regressor</td>
+                                <td class="ps-3 fw-bold" style="color: var(--text-primary);">Random Forest Regressor
+                                </td>
                                 <td class="text-secondary">Bootstrap Decision Tree Ensemble</td>
                                 <td class="text-center fw-bold">{{ "%.3f"|format(rf_m.r2) }}</td>
                                 <td class="text-center">{{ "%.2f"|format(rf_m.mae) }}</td>
@@ -543,271 +606,271 @@
 <!-- INTERACTIVE SIMULATOR CLIENT-SIDE JAVASCRIPT                 -->
 <!-- ============================================================ -->
 <script>
-const serverData = {{ forecast_data|tojson }};
-const trajectories = serverData.defect_trajectories || [];
+    const serverData = {{ forecast_data| tojson }};
+    const trajectories = serverData.defect_trajectories || [];
 
-// Simulation State
-const mlSimInit = {{ ml_sim_init|tojson }};
-const liveInputsInit = {{ live_inputs|tojson }};
+    // Simulation State
+    const mlSimInit = {{ ml_sim_init| tojson }};
+    const liveInputsInit = {{ live_inputs| tojson }};
 
-let simState = {
-    rain_mm: parseFloat(liveInputsInit.rain_mm_mo) || 15.0,
-    temp_c: parseFloat(liveInputsInit.temp_c) || 16.5,
-    days: 60,
-    truck_pct: parseFloat(liveInputsInit.truck_telemetry?.truck_pct) || 24.0
-};
+    let simState = {
+        rain_mm: parseFloat(liveInputsInit.rain_mm_mo) || 15.0,
+        temp_c: parseFloat(liveInputsInit.temp_c) || 16.5,
+        days: 60,
+        truck_pct: parseFloat(liveInputsInit.truck_telemetry?.truck_pct) || 24.0
+    };
 
-let liveChart = null;
-let mlFetchTimer = null;
-let latestMlResult = mlSimInit;
+    let liveChart = null;
+    let mlFetchTimer = null;
+    let latestMlResult = mlSimInit;
 
-document.addEventListener('DOMContentLoaded', function() {
-    applyMlResultToUI(mlSimInit);
-    initLedgerFilters();
-    if (window.lucide) lucide.createIcons();
-});
+    document.addEventListener('DOMContentLoaded', function () {
+        applyMlResultToUI(mlSimInit);
+        initLedgerFilters();
+        if (window.lucide) lucide.createIcons();
+    });
 
-// Quick Presets Handler
-function applyPreset(preset) {
-    const sel = document.getElementById('scenarioPresetSelect');
-    if (sel && sel.value !== preset) {
-        sel.value = preset;
+    // Quick Presets Handler
+    function applyPreset(preset) {
+        const sel = document.getElementById('scenarioPresetSelect');
+        if (sel && sel.value !== preset) {
+            sel.value = preset;
+        }
+
+        if (preset === 'BEGA') {
+            setSliderValues(15, 16.5, 60);
+        } else if (preset === 'BELG') {
+            setSliderValues(95, 18.0, 60);
+        } else if (preset === 'KIREMT') {
+            setSliderValues(280, 14.5, 90);
+        } else if (preset === 'WORST') {
+            setSliderValues(320, 14.0, 180);
+        }
     }
 
-    if (preset === 'BEGA') {
-        setSliderValues(15, 16.5, 60);
-    } else if (preset === 'BELG') {
-        setSliderValues(95, 18.0, 60);
-    } else if (preset === 'KIREMT') {
-        setSliderValues(280, 14.5, 90);
-    } else if (preset === 'WORST') {
-        setSliderValues(320, 14.0, 180);
+    function setSliderValues(rain, temp, days) {
+        simState.rain_mm = rain;
+        simState.temp_c = temp;
+        simState.days = days;
+
+        const rSlider = document.getElementById('slider-rain');
+        const tSlider = document.getElementById('slider-temp');
+        const dSlider = document.getElementById('slider-days');
+        if (rSlider) rSlider.value = rain;
+        if (tSlider) tSlider.value = temp;
+        if (dSlider) dSlider.value = days;
+        recompute();
     }
-}
 
-function setSliderValues(rain, temp, days) {
-    simState.rain_mm = rain;
-    simState.temp_c = temp;
-    simState.days = days;
-
-    const rSlider = document.getElementById('slider-rain');
-    const tSlider = document.getElementById('slider-temp');
-    const dSlider = document.getElementById('slider-days');
-    if (rSlider) rSlider.value = rain;
-    if (tSlider) tSlider.value = temp;
-    if (dSlider) dSlider.value = days;
-    recompute();
-}
-
-function markCustomPreset() {
-    const sel = document.getElementById('scenarioPresetSelect');
-    if (sel) {
-        const opt = document.getElementById('opt-custom');
-        if (opt) opt.disabled = false;
-        sel.value = 'CUSTOM';
+    function markCustomPreset() {
+        const sel = document.getElementById('scenarioPresetSelect');
+        if (sel) {
+            const opt = document.getElementById('opt-custom');
+            if (opt) opt.disabled = false;
+            sel.value = 'CUSTOM';
+        }
     }
-}
 
-function onRainChange(val) {
-    simState.rain_mm = parseFloat(val);
-    markCustomPreset();
-    recompute();
-}
-function onTempChange(val) {
-    simState.temp_c = parseFloat(val);
-    markCustomPreset();
-    recompute();
-}
-function onDaysChange(val) {
-    simState.days = parseInt(val);
-    markCustomPreset();
-    recompute();
-}
+    function onRainChange(val) {
+        simState.rain_mm = parseFloat(val);
+        markCustomPreset();
+        recompute();
+    }
+    function onTempChange(val) {
+        simState.temp_c = parseFloat(val);
+        markCustomPreset();
+        recompute();
+    }
+    function onDaysChange(val) {
+        simState.days = parseInt(val);
+        markCustomPreset();
+        recompute();
+    }
 
-// Master ML-Backed Recomputation Engine
-function recompute() {
-    const rain = simState.rain_mm;
-    const temp = simState.temp_c;
-    const days = simState.days;
-    const t_months = days / 30.0;
+    // Master ML-Backed Recomputation Engine
+    function recompute() {
+        const rain = simState.rain_mm;
+        const temp = simState.temp_c;
+        const days = simState.days;
+        const t_months = days / 30.0;
 
-    // Update Slider Labels Immediately
-    const lRain = document.getElementById('lbl-rain');
-    if (lRain) lRain.innerText = rain.toFixed(0) + ' mm/mo';
-    const lDailyRain = document.getElementById('lbl-daily-rain');
-    if (lDailyRain) lDailyRain.innerText = (rain / 30.0).toFixed(2) + ' mm/d';
-    const lTemp = document.getElementById('lbl-temp');
-    if (lTemp) lTemp.innerText = temp.toFixed(1) + ' °C';
-    const lDays = document.getElementById('lbl-days');
-    if (lDays) lDays.innerText = days + ' Days (' + t_months.toFixed(1) + ' Mo)';
-    const lDelayed = document.getElementById('lbl-delayed-horizon-text');
-    if (lDelayed) lDelayed.innerText = days + ' Days';
+        // Update Slider Labels Immediately
+        const lRain = document.getElementById('lbl-rain');
+        if (lRain) lRain.innerText = rain.toFixed(0) + ' mm/mo';
+        const lDailyRain = document.getElementById('lbl-daily-rain');
+        if (lDailyRain) lDailyRain.innerText = (rain / 30.0).toFixed(2) + ' mm/d';
+        const lTemp = document.getElementById('lbl-temp');
+        if (lTemp) lTemp.innerText = temp.toFixed(1) + ' °C';
+        const lDays = document.getElementById('lbl-days');
+        if (lDays) lDays.innerText = days + ' Days (' + t_months.toFixed(1) + ' Mo)';
+        const lDelayed = document.getElementById('lbl-delayed-horizon-text');
+        if (lDelayed) lDelayed.innerText = days + ' Days';
 
-    // Debounced Backend ML Simulation Request
-    clearTimeout(mlFetchTimer);
-    mlFetchTimer = setTimeout(() => {
-        fetch('/api/forecast/ml_simulate', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                rain_mm_mo: rain,
-                temp_c: temp,
-                days_horizon: days
+        // Debounced Backend ML Simulation Request
+        clearTimeout(mlFetchTimer);
+        mlFetchTimer = setTimeout(() => {
+            fetch('/api/forecast/ml_simulate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    rain_mm_mo: rain,
+                    temp_c: temp,
+                    days_horizon: days
+                })
             })
-        })
-        .then(r => r.json())
-        .then(res => {
-            if (res && res.success) {
-                applyMlResultToUI(res);
-            }
-        })
-        .catch(err => console.warn('ML simulation update error:', err));
-    }, 100);
-}
-
-function applyMlResultToUI(res) {
-    latestMlResult = res;
-    const costToday = Math.round(res.cost_today_etb || 0);
-    const costDelayed = Math.round(res.projected_cost_etb || 0);
-    const netSavings = Math.round(res.net_savings_etb || 0);
-    const escalationRatio = parseFloat(res.escalation_ratio || 1.0);
-
-    const elCostToday = document.getElementById('val-cost-today');
-    if (elCostToday) elCostToday.innerHTML = costToday.toLocaleString() + ' <small class="fs-6 fw-normal text-secondary">ETB</small>';
-    const elCostDelayed = document.getElementById('val-cost-delayed');
-    if (elCostDelayed) elCostDelayed.innerHTML = costDelayed.toLocaleString() + ' <small class="fs-6 fw-normal text-secondary">ETB</small>';
-    const elCostPenalty = document.getElementById('val-cost-penalty');
-    if (elCostPenalty) elCostPenalty.innerHTML = '+' + netSavings.toLocaleString() + ' <small class="fs-6 fw-normal text-secondary">ETB</small>';
-    const elEsc = document.getElementById('lbl-escalation-ratio');
-    if (elEsc) elEsc.innerText = escalationRatio.toFixed(2) + '× Escalation';
-    const elPredPci = document.getElementById('lbl-pred-pci');
-    if (elPredPci && res.predicted_pci !== undefined) elPredPci.innerText = res.predicted_pci;
-    const elModelBadge = document.getElementById('lbl-ml-model-badge');
-    if (elModelBadge && res.ml_model_used) elModelBadge.innerText = 'ML Model: ' + res.ml_model_used;
-    const elAutoTruck = document.getElementById('lbl-auto-truck');
-    if (elAutoTruck && res.truck_telemetry?.truck_pct !== undefined) {
-        elAutoTruck.innerText = res.truck_telemetry.truck_pct + '%';
+                .then(r => r.json())
+                .then(res => {
+                    if (res && res.success) {
+                        applyMlResultToUI(res);
+                    }
+                })
+                .catch(err => console.warn('ML simulation update error:', err));
+        }, 100);
     }
 
-    if (res.trajectory) {
-        updateDegradationChart(res.trajectory);
+    function applyMlResultToUI(res) {
+        latestMlResult = res;
+        const costToday = Math.round(res.cost_today_etb || 0);
+        const costDelayed = Math.round(res.projected_cost_etb || 0);
+        const netSavings = Math.round(res.net_savings_etb || 0);
+        const escalationRatio = parseFloat(res.escalation_ratio || 1.0);
+
+        const elCostToday = document.getElementById('val-cost-today');
+        if (elCostToday) elCostToday.innerHTML = costToday.toLocaleString() + ' <small class="fs-6 fw-normal text-secondary">ETB</small>';
+        const elCostDelayed = document.getElementById('val-cost-delayed');
+        if (elCostDelayed) elCostDelayed.innerHTML = costDelayed.toLocaleString() + ' <small class="fs-6 fw-normal text-secondary">ETB</small>';
+        const elCostPenalty = document.getElementById('val-cost-penalty');
+        if (elCostPenalty) elCostPenalty.innerHTML = '+' + netSavings.toLocaleString() + ' <small class="fs-6 fw-normal text-secondary">ETB</small>';
+        const elEsc = document.getElementById('lbl-escalation-ratio');
+        if (elEsc) elEsc.innerText = escalationRatio.toFixed(2) + '× Escalation';
+        const elPredPci = document.getElementById('lbl-pred-pci');
+        if (elPredPci && res.predicted_pci !== undefined) elPredPci.innerText = res.predicted_pci;
+        const elModelBadge = document.getElementById('lbl-ml-model-badge');
+        if (elModelBadge && res.ml_model_used) elModelBadge.innerText = 'ML Model: ' + res.ml_model_used;
+        const elAutoTruck = document.getElementById('lbl-auto-truck');
+        if (elAutoTruck && res.truck_telemetry?.truck_pct !== undefined) {
+            elAutoTruck.innerText = res.truck_telemetry.truck_pct + '%';
+        }
+
+        if (res.trajectory) {
+            updateDegradationChart(res.trajectory);
+        }
     }
-}
 
-// Chart.js ML Degradation Trajectory
-function updateDegradationChart(trajectory) {
-    const ctx = document.getElementById('liveInteractiveChart');
-    if (!ctx || typeof Chart === 'undefined') return;
+    // Chart.js ML Degradation Trajectory
+    function updateDegradationChart(trajectory) {
+        const ctx = document.getElementById('liveInteractiveChart');
+        if (!ctx || typeof Chart === 'undefined') return;
 
-    const labels = trajectory.labels || ['Day 0 (Today)', '30 Days', '60 Days', '90 Days', '180 Days'];
-    const inactionPoints = trajectory.inaction_pci || [];
-    const maintainedPoints = trajectory.maintained_pci || [];
+        const labels = trajectory.labels || ['Day 0 (Today)', '30 Days', '60 Days', '90 Days', '180 Days'];
+        const inactionPoints = trajectory.inaction_pci || [];
+        const maintainedPoints = trajectory.maintained_pci || [];
 
-    if (liveChart) {
-        liveChart.data.labels = labels;
-        liveChart.data.datasets[0].data = inactionPoints;
-        liveChart.data.datasets[1].data = maintainedPoints;
-        liveChart.update('none');
-    } else {
-        liveChart = new Chart(ctx, {
-            type: 'line',
-            data: {
-                labels: labels,
-                datasets: [
-                    {
-                        label: 'Inaction Degradation Trajectory',
-                        data: inactionPoints,
-                        borderColor: '#ef4444',
-                        backgroundColor: 'rgba(239, 68, 68, 0.12)',
-                        borderWidth: 3,
-                        fill: true,
-                        tension: 0.35,
-                        pointBackgroundColor: '#ef4444',
-                        pointRadius: 5
-                    },
-                    {
-                        label: 'Timely Maintained',
-                        data: maintainedPoints,
-                        borderColor: '#10b981',
-                        backgroundColor: 'transparent',
-                        borderWidth: 2.5,
-                        borderDash: [5, 5],
-                        pointBackgroundColor: '#10b981',
-                        pointRadius: 4
-                    }
-                ]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    y: {
-                        min: 20,
-                        max: 100,
-                        title: { display: true, text: 'Road Health Index (PCI 0-100)', color: '#64748b', font: { size: 11, weight: '600' } },
-                        grid: { color: 'rgba(100, 116, 139, 0.12)' },
-                        ticks: { color: '#64748b' }
-                    },
-                    x: {
-                        grid: { color: 'rgba(100, 116, 139, 0.12)' },
-                        ticks: { color: '#64748b' }
-                    }
+        if (liveChart) {
+            liveChart.data.labels = labels;
+            liveChart.data.datasets[0].data = inactionPoints;
+            liveChart.data.datasets[1].data = maintainedPoints;
+            liveChart.update('none');
+        } else {
+            liveChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Inaction Degradation Trajectory',
+                            data: inactionPoints,
+                            borderColor: '#ef4444',
+                            backgroundColor: 'rgba(239, 68, 68, 0.12)',
+                            borderWidth: 3,
+                            fill: true,
+                            tension: 0.35,
+                            pointBackgroundColor: '#ef4444',
+                            pointRadius: 5
+                        },
+                        {
+                            label: 'Timely Maintained',
+                            data: maintainedPoints,
+                            borderColor: '#10b981',
+                            backgroundColor: 'transparent',
+                            borderWidth: 2.5,
+                            borderDash: [5, 5],
+                            pointBackgroundColor: '#10b981',
+                            pointRadius: 4
+                        }
+                    ]
                 },
-                plugins: {
-                    legend: {
-                        position: 'top',
-                        labels: { color: '#1e293b', font: { size: 12, family: 'Inter', weight: '600' } }
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            min: 20,
+                            max: 100,
+                            title: { display: true, text: 'Road Health Index (PCI 0-100)', color: '#64748b', font: { size: 11, weight: '600' } },
+                            grid: { color: 'rgba(100, 116, 139, 0.12)' },
+                            ticks: { color: '#64748b' }
+                        },
+                        x: {
+                            grid: { color: 'rgba(100, 116, 139, 0.12)' },
+                            ticks: { color: '#64748b' }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top',
+                            labels: { color: '#1e293b', font: { size: 12, family: 'Inter', weight: '600' } }
+                        }
                     }
                 }
+            });
+        }
+    }
+
+    // Emergency Crew Dispatch Action
+    function dispatchEmergencyCrew() {
+        showToast('Work Order dispatched to Crew Alpha. Projected Net Savings: ' + document.getElementById('val-cost-penalty').innerText, 'success');
+    }
+
+    // Defect Ledger Filters
+    function initLedgerFilters() {
+        const searchInput = document.getElementById('forecastSearchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', function () {
+                const q = this.value.toLowerCase().trim();
+                document.querySelectorAll('#forecastTbody tr.forecast-entry-row').forEach(r => {
+                    const searchStr = (r.getAttribute('data-search') || '').toLowerCase();
+                    r.style.display = (!q || searchStr.includes(q)) ? '' : 'none';
+                });
+            });
+        }
+    }
+
+    function filterDefects(type, btn) {
+        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+
+        document.querySelectorAll('#forecastTbody tr.forecast-entry-row').forEach(r => {
+            const dType = (r.getAttribute('data-type') || '').toUpperCase();
+            const dRisk = (r.getAttribute('data-risk') || '').toUpperCase();
+
+            if (type === 'ALL') {
+                r.style.display = '';
+            } else if (type === 'CRITICAL') {
+                r.style.display = (dRisk.includes('CRITICAL') || dRisk.includes('IMMEDIATE') || dRisk.includes('HIGH')) ? '' : 'none';
+            } else if (type === 'POTHOLE') {
+                r.style.display = dType.includes('POTHOLE') ? '' : 'none';
+            } else if (type === 'CRACK') {
+                r.style.display = dType.includes('CRACK') ? '' : 'none';
             }
         });
     }
-}
 
-// Emergency Crew Dispatch Action
-function dispatchEmergencyCrew() {
-    showToast('Work Order dispatched to Crew Alpha. Projected Net Savings: ' + document.getElementById('val-cost-penalty').innerText, 'success');
-}
+    function inspectTrajectory(idx) {
+        const d = trajectories[idx];
+        if (!d) return;
 
-// Defect Ledger Filters
-function initLedgerFilters() {
-    const searchInput = document.getElementById('forecastSearchInput');
-    if (searchInput) {
-        searchInput.addEventListener('input', function() {
-            const q = this.value.toLowerCase().trim();
-            document.querySelectorAll('#forecastTbody tr.forecast-entry-row').forEach(r => {
-                const searchStr = (r.getAttribute('data-search') || '').toLowerCase();
-                r.style.display = (!q || searchStr.includes(q)) ? '' : 'none';
-            });
-        });
-    }
-}
-
-function filterDefects(type, btn) {
-    document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-
-    document.querySelectorAll('#forecastTbody tr.forecast-entry-row').forEach(r => {
-        const dType = (r.getAttribute('data-type') || '').toUpperCase();
-        const dRisk = (r.getAttribute('data-risk') || '').toUpperCase();
-
-        if (type === 'ALL') {
-            r.style.display = '';
-        } else if (type === 'CRITICAL') {
-            r.style.display = (dRisk.includes('CRITICAL') || dRisk.includes('IMMEDIATE') || dRisk.includes('HIGH')) ? '' : 'none';
-        } else if (type === 'POTHOLE') {
-            r.style.display = dType.includes('POTHOLE') ? '' : 'none';
-        } else if (type === 'CRACK') {
-            r.style.display = dType.includes('CRACK') ? '' : 'none';
-        }
-    });
-}
-
-function inspectTrajectory(idx) {
-    const d = trajectories[idx];
-    if (!d) return;
-
-    const contentHtml = `
+        const contentHtml = `
         <div class="panel-card p-3 mb-3" style="background:var(--bg-main); border:1px solid var(--border-default);">
             <div class="d-flex justify-content-between align-items-center mb-1">
                 <span class="badge-status badge-defect-pothole">HAZARD #${d.incident_id}</span>
@@ -885,56 +948,57 @@ function inspectTrajectory(idx) {
         </div>
     `;
 
-    openDetailDrawer(
-        `Hazard #${d.incident_id} Assessment`,
-        contentHtml,
-        'Close',
-        function() { closeDetailDrawer(); }
-    );
-}
+        openDetailDrawer(
+            `Hazard #${d.incident_id} Assessment`,
+            contentHtml,
+            'Close',
+            function () { closeDetailDrawer(); }
+        );
+    }
 
-// Open Clickable ML Variables Table Modal
-function openMlVariablesModal() {
-    const r = latestMlResult || mlSimInit || {};
-    const f = r.features_used || {};
-    const t = r.truck_telemetry || liveInputsInit.truck_telemetry || {};
+    // Open Clickable ML Variables Table Modal
+    function openMlVariablesModal() {
+        const r = latestMlResult || mlSimInit || {};
+        const f = r.features_used || {};
+        const t = r.truck_telemetry || liveInputsInit.truck_telemetry || {};
 
-    const rows = [
-        { name: 'Current PCI', val: (f.current_pci ?? liveInputsInit.current_pci) + ' / 100', src: 'ASTM D6433 & YOLOv8 Detection' },
-        { name: 'Roughness (IRI)', val: (f.current_iri ?? liveInputsInit.current_iri) + ' m/km', src: 'Corridor Longitudinal Telemetry' },
-        { name: 'Latitude', val: (f.latitude ?? liveInputsInit.lat) + ' °N', src: 'GPS Corridor Track' },
-        { name: 'Longitude', val: (f.longitude ?? liveInputsInit.lon) + ' °E', src: 'GPS Corridor Track' },
-        { name: 'Monthly Rainfall', val: (f.rain_mm_mo ?? simState.rain_mm) + ' mm/mo', src: 'Scenario / Weather Archive' },
-        { name: 'Daily Rainfall', val: (f.daily_rainfall_mm ?? (simState.rain_mm / 30).toFixed(2)) + ' mm/day', src: 'Derived Atmospheric Flux' },
-        { name: 'Ambient Temperature', val: (f.temperature_c ?? simState.temp_c) + ' °C', src: 'Ethiopian Met / Scenario' },
-        { name: 'Heavy Freight (Trucks)', val: (t.truck_pct ?? f.truck_pct) + '% (' + (t.heavy_vehicles || 0) + '/' + (t.total_readable_vehicles || 0) + ' plates)', src: t.source || 'ANPR Plate Detection' },
-        { name: 'Avg. Potholes / 100m', val: liveInputsInit.potholes_count ?? 1, src: 'YOLOv8 + 3D SfS Detection' },
-        { name: 'Avg. Cracks / 100m', val: liveInputsInit.cracks_count ?? 0, src: 'YOLOv8 Surface Crack Detection' },
-        { name: 'Active ML Model', val: r.ml_model_used || 'HistGradientBoosting Regressor', src: 'Scikit-Learn Pipeline' },
-        { name: 'Predicted Future PCI', val: (r.predicted_pci ?? '--') + ' (' + (r.days_horizon || simState.days) + ' Days)', src: 'ML Multi-Horizon Inference' }
-    ];
+        const rows = [
+            { name: 'Current PCI', val: (f.current_pci ?? liveInputsInit.current_pci) + ' / 100', src: 'ASTM D6433 & YOLOv8 Detection' },
+            { name: 'Roughness (IRI)', val: (f.current_iri ?? liveInputsInit.current_iri) + ' m/km', src: 'Corridor Longitudinal Telemetry' },
+            { name: 'Latitude', val: (f.latitude ?? liveInputsInit.lat) + ' °N', src: 'GPS Corridor Track' },
+            { name: 'Longitude', val: (f.longitude ?? liveInputsInit.lon) + ' °E', src: 'GPS Corridor Track' },
+            { name: 'Monthly Rainfall', val: (f.rain_mm_mo ?? simState.rain_mm) + ' mm/mo', src: 'Scenario / Weather Archive' },
+            { name: 'Daily Rainfall', val: (f.daily_rainfall_mm ?? (simState.rain_mm / 30).toFixed(2)) + ' mm/day', src: 'Derived Atmospheric Flux' },
+            { name: 'Ambient Temperature', val: (f.temperature_c ?? simState.temp_c) + ' °C', src: 'Ethiopian Met / Scenario' },
+            { name: 'Heavy Freight (Trucks)', val: (t.truck_pct ?? f.truck_pct) + '% (' + (t.heavy_vehicles || 0) + '/' + (t.total_readable_vehicles || 0) + ' plates)', src: t.source || 'ANPR Plate Detection' },
+            { name: 'Avg. Potholes / 100m', val: liveInputsInit.potholes_count ?? 1, src: 'YOLOv8 + 3D SfS Detection' },
+            { name: 'Avg. Cracks / 100m', val: liveInputsInit.cracks_count ?? 0, src: 'YOLOv8 Surface Crack Detection' },
+            { name: 'Active ML Model', val: r.ml_model_used || 'HistGradientBoosting Regressor', src: 'Scikit-Learn Pipeline' },
+            { name: 'Predicted Future PCI', val: (r.predicted_pci ?? '--') + ' (' + (r.days_horizon || simState.days) + ' Days)', src: 'ML Multi-Horizon Inference' }
+        ];
 
-    const tbody = document.getElementById('mlVariablesTbody');
-    if (tbody) {
-        tbody.innerHTML = rows.map(row => `
+        const tbody = document.getElementById('mlVariablesTbody');
+        if (tbody) {
+            tbody.innerHTML = rows.map(row => `
             <tr>
                 <td class="fw-semibold">${row.name}</td>
                 <td class="font-mono fw-bold text-primary">${row.val}</td>
                 <td class="text-secondary small">${row.src}</td>
             </tr>
         `).join('');
-    }
+        }
 
-    const modal = new bootstrap.Modal(document.getElementById('mlVariablesModal'));
-    modal.show();
-    if (window.lucide) lucide.createIcons();
-}
+        const modal = new bootstrap.Modal(document.getElementById('mlVariablesModal'));
+        modal.show();
+        if (window.lucide) lucide.createIcons();
+    }
 </script>
 
 <!-- Modal: Clickable ML Input Variables Table -->
 <div class="modal fade" id="mlVariablesModal" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-lg modal-dialog-centered">
-        <div class="modal-content" style="background: var(--bg-surface, #FFFFFF); color: var(--text-primary, #0F172A); border: 1px solid var(--border-default, #CBD5E1);">
+        <div class="modal-content"
+            style="background: var(--bg-surface, #FFFFFF); color: var(--text-primary, #0F172A); border: 1px solid var(--border-default, #CBD5E1);">
             <div class="modal-header py-2.5 px-3" style="border-bottom: 1px solid var(--border-default, #CBD5E1);">
                 <div class="d-flex align-items-center gap-2">
                     <i data-lucide="table" style="width:16px; height:16px; color:var(--accent-primary);"></i>
