@@ -49,7 +49,7 @@ The local Debre Berhan road-damage dataset (\texttt{data/custom\_dataset/}) comp
     \label{fig:ch5_dataset_chart}
 \end{figure}
 
-In addition to imagery, \texttt{database/road\_monitoring.db} records 140 daily Open-Meteo ERA5 weather observations and 378 unified road observations generated from simulated and test dashcam videos assigned to two dry-season (\textit{Bega}) dates (20 October 2026 and 16 November 2026) rather than genuine multi-day field surveys, with zero \textit{Kiremt} wet-season surveys. ERA5 soil moisture is external reanalysis data rather than an in-situ TDR sensor measurement.
+In addition to imagery, \texttt{database/road\_monitoring.db} stores 140 daily Open-Meteo ERA5 weather observations and seeded/test-video observation logs used for pipeline testing. No genuine multi-season (e.g., \textit{Kiremt} vs.\ \textit{Bega}) field surveys are available in the database, and ERA5 soil moisture is external reanalysis data rather than an in-situ TDR sensor measurement.
 
 \section{Road Damage Detection Evaluation}\label{sec:5.3}
 The fine-tuned \texttt{YOLO11s} model (\texttt{models/road\_damage\_best.pt}) was evaluated on the 109-image held-out test split (148 annotated instances). Table~\ref{tab:ch5_yolo} summarizes the verified metrics. Per-class \texttt{pothole} metrics were not separately recorded in the available evaluation summary and are therefore omitted rather than estimated.
@@ -154,7 +154,7 @@ Executing the pavement segmentation and budget pipeline (\texttt{risk/pavement\_
 The apparent contrast between a \textit{Good} average PCI ($85.0$) and a \textit{Poor} IRI proxy ($5.43\,\mathrm{m/km}$) arises because PCI averages surface distress density across 41 blocks (27 of which are \textit{Good}), whereas localized severe defects in 20 hotspot blocks disproportionately elevate the roughness proxy and rehabilitation cost. Both PCI and IRI are uncalibrated proxies rather than certified ASTM D6433 or laser-profilometer measurements.
 
 \section{Predictive Maintenance Experimental Evaluation}\label{sec:5.7}
-Because the recorded observation dates (20 October 2026 and 16 November 2026) derive from simulated/generated test videos rather than genuine multi-season field surveys, production ML forecasting remains locked under \texttt{DATA\_PENDING}. All quantitative ML results in Table~\ref{tab:ch5_ml} come from executing \texttt{MLDeteriorationEngine} on the isolated \textbf{210-sample, 23-feature synthetic benchmark} across 21 synthetic segments (chronological 70/15/15 split with a 60-day embargo, plus 5-fold \texttt{GroupKFold}).
+Because no genuine multi-season field surveys are available in the database (recorded observation logs come from simulated/test videos and seeded ETL runs), production ML forecasting remains locked under \texttt{DATA\_PENDING}. All quantitative ML results in Table~\ref{tab:ch5_ml} come from executing \texttt{MLDeteriorationEngine} on the isolated \textbf{210-sample, 23-feature synthetic benchmark} across 21 synthetic segments (chronological 70/15/15 split with a 60-day embargo, plus 5-fold \texttt{GroupKFold}).
 
 \begin{table}[htbp]
     \centering
