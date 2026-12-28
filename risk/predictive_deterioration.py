@@ -277,7 +277,7 @@ class CostOfInactionForecaster:
     sightings, and computes transparent engineering repair costs under ERA Bill of Quantities.
     """
 
-    ETB_TO_USD_RATE = 128.0
+    ETB_TO_USD_RATE = 160.0
 
     @classmethod
     def estimate_defect_growth_trajectory(cls, 

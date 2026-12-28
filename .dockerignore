@@ -12,5 +12,6 @@ env/
 .env
 .gemini/
 outputs/*.mp4
+!outputs/final_integrated_video.mp4
 outputs/*.avi
 *.tmp

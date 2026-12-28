@@ -336,19 +336,19 @@ class AsphaltBudgetEstimator:
     Bitumen Emulsion liters), and Bill of Quantities (BoQ) in ETB and USD.
     """
 
-    # Exchange Rate: 1 USD ≈ 128 ETB (Commercial Bank of Ethiopia / National Bank)
-    ETB_TO_USD_RATE = 128.0
+    # Exchange Rate: 1 USD ≈ 160 ETB
+    ETB_TO_USD_RATE = 160.0
 
     # ERA Schedule of Unit Rates (ETB)
-    RATE_POTHOLE_COLD_PATCH_PER_M2 = 2850.0      # Cold-mix asphalt patching & compaction
-    RATE_CRACK_SEALING_PER_M = 480.0             # Hot-poured elastomeric polymer sealant
-    RATE_MILLING_50MM_PER_M2 = 420.0             # Cold planar milling 50mm depth
-    RATE_TACK_COAT_PER_LITER = 120.0             # Bitumen emulsion tack coat per Liter (K1-60)
-    RATE_HOT_MIX_PER_TONNE = 14500.0             # Hot Mix Asphalt Wearing Course (AC 60/70) per Tonne
-    RATE_PAVING_COMPACTION_PER_M2 = 450.0        # Asphalt paving, screeding & compaction labor/plant
-    RATE_TACK_COAT_PER_M2 = 180.0                # Legacy alias retained for backward compatibility
-    RATE_ASPHALT_OVERLAY_50MM_PER_M2 = 2650.0    # Legacy alias retained for backward compatibility
-    RATE_FULL_RECONSTRUCTION_PER_M2 = 7800.0     # Sub-base, DBM binder 60mm & wearing 50mm
+    RATE_POTHOLE_COLD_PATCH_PER_M2 = 950.0       # Cold-mix asphalt patching & compaction
+    RATE_CRACK_SEALING_PER_M = 180.0             # Hot-poured elastomeric polymer sealant
+    RATE_MILLING_50MM_PER_M2 = 160.0             # Cold planar milling 50mm depth
+    RATE_TACK_COAT_PER_LITER = 45.0              # Bitumen emulsion tack coat per Liter (K1-60)
+    RATE_HOT_MIX_PER_TONNE = 4800.0              # Hot Mix Asphalt Wearing Course (AC 60/70) per Tonne
+    RATE_PAVING_COMPACTION_PER_M2 = 180.0        # Asphalt paving, screeding & compaction labor/plant
+    RATE_TACK_COAT_PER_M2 = 65.0                 # Legacy alias retained for backward compatibility
+    RATE_ASPHALT_OVERLAY_50MM_PER_M2 = 950.0     # Legacy alias retained for backward compatibility
+    RATE_FULL_RECONSTRUCTION_PER_M2 = 2600.0     # Sub-base, DBM binder 60mm & wearing 50mm
 
     # Material Constants
     DENSITY_HMA_TONNES_PER_M3 = 2.40             # Compacted Hot Mix Asphalt density
@@ -441,7 +441,7 @@ class AsphaltBudgetEstimator:
         trigger_reason = ""
         trigger_reason_am = ""
 
-        if pci_score < 40.0 or iri_score >= 7.0:
+        if pci_score < 40.0:
             intervention_level = "FULL_RECONSTRUCTION"
             treatment_en = "Full-Depth Carriageway Reconstruction (Crushed Rock Base + DBM + 50mm AC)"
             treatment_am = "ሙሉ የመንገድ መሰረት መልሶ ግንባታ (ሰብ-ቤዝ + ባይንደር + 50ሚሜ አስፋልት)"
@@ -475,7 +475,7 @@ class AsphaltBudgetEstimator:
             tack_coat_liters = total_surface_area_m2 * cls.TACK_COAT_APPLICATION_RATE_L_M2 * 2
             cold_patch_tonnes = 0.0
 
-        elif pci_score < 70.0 or iri_score >= 4.0:
+        elif pci_score < 70.0:
             intervention_level = "MILL_AND_OVERLAY"
             treatment_en = "Cold Planar Milling (50mm) + Tack Coat + 50mm Asphalt Concrete Overlay"
             treatment_am = "ሚሊንግ (50ሚሜ) + ታክ ኮት + 50ሚሜ የአስፋልት ኮንክሪት ሽፋን"
@@ -577,11 +577,11 @@ class AsphaltBudgetEstimator:
             trigger_reason = "Satisfactory Pavement (PCI ≥ 85)"
             trigger_reason_am = "ጥሩ የመንገድ ሁኔታ (መደበኛ ፍተሻ)"
 
-            # Baseline monitoring fee per 250m
-            baseline_fee = 18500.0
+            # Undamaged blocks require no repair cost (only damaged segments are budgeted)
+            baseline_fee = 0.0
             boq_items.append({
                 "item_code": "ERA-MON-00",
-                "description": "Routine Corridor Inspection, Drainage Flushing & Edge Sweep",
+                "description": "Routine Monitoring Only (No Repair Required)",
                 "unit": "segment",
                 "quantity": 1.0,
                 "unit_rate_etb": baseline_fee,

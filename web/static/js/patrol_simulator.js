@@ -237,7 +237,8 @@ class PatrolSimulator {
             });
         }
 
-        const intervalMs = Math.max(12, Math.floor(1000 / (this.options.frameRateFps * this.options.speedMultiplier)));
+        this.stepsPerTick = Math.max(1, Math.round(this.options.speedMultiplier));
+        const intervalMs = Math.max(20, Math.floor(1000 / this.options.frameRateFps));
         clearInterval(this.timer);
         this.timer = setInterval(() => this._tick(), intervalMs);
     }
@@ -269,6 +270,13 @@ class PatrolSimulator {
         this.options.proximityThresholdMeters = parseFloat(meters) || 100.0;
         if (this.radarRangeCircle) {
             this.radarRangeCircle.setRadius(this.options.proximityThresholdMeters);
+        }
+        if (this.currentPt) {
+            this._checkProximityHazards(this.currentPt);
+        }
+        const badgeCount = document.getElementById('patrolHazardsCount');
+        if (badgeCount) {
+            badgeCount.textContent = this.detectedHazardIds.size;
         }
         console.log(`[PatrolSimulator] Radar proximity threshold updated to: ${this.options.proximityThresholdMeters}m`);
     }
@@ -450,10 +458,14 @@ class PatrolSimulator {
             return;
         }
 
-        this.currentIndex++;
+        const steps = this.stepsPerTick || 1;
+        const targetIdx = Math.min(this.interpolatedPath.length - 1, this.currentIndex + steps);
+        for (let i = this.currentIndex + 1; i <= targetIdx; i++) {
+            this._checkProximityHazards(this.interpolatedPath[i]);
+        }
+        this.currentIndex = targetIdx;
         const currentPt = this.interpolatedPath[this.currentIndex];
         this._updateStep(currentPt);
-        this._checkProximityHazards(currentPt);
     }
 
     /**

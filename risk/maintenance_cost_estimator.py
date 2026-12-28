@@ -26,11 +26,11 @@ class MaintenanceUnitRatesERA:
     Route A2 · Addis Ababa - Debre Berhan Highway corridor.
     """
     # Materials (ETB per unit)
-    HOT_MIX_ASPHALT_PER_KG = 24.50         # Dense Bituminous Macadam / Asphaltic Concrete (~2,350 kg/m3)
-    COLD_PATCH_ASPHALT_PER_KG = 18.00      # Cold Pre-mixed Bituminous Patching
-    BITUMEN_EMULSION_TACK_PER_LITER = 85.0 # Cationic Rapid Setting (CRS-1) Bitumen Emulsion
-    CRUSHED_AGGREGATE_BASE_PER_M3 = 1450.0 # Class 1 Crushed Stone Sub-Base Material
-    CRACK_SEALANT_PER_METER = 48.0         # Hot-poured elastomeric polymer crack sealant
+    HOT_MIX_ASPHALT_PER_KG = 8.50          # Dense Bituminous Macadam / Asphaltic Concrete (~2,350 kg/m3)
+    COLD_PATCH_ASPHALT_PER_KG = 6.50       # Cold Pre-mixed Bituminous Patching
+    BITUMEN_EMULSION_TACK_PER_LITER = 45.0 # Cationic Rapid Setting (CRS-1) Bitumen Emulsion
+    CRUSHED_AGGREGATE_BASE_PER_M3 = 550.0  # Class 1 Crushed Stone Sub-Base Material
+    CRACK_SEALANT_PER_METER = 20.0         # Hot-poured elastomeric polymer crack sealant
 
     # Labor (ETB per person-hour)
     SKILLED_ASPHALT_TECHNICIAN_PER_HR = 185.0
@@ -47,7 +47,7 @@ class MaintenanceUnitRatesERA:
     FLAGGER_CREW_PER_LOCATION = 1500.0
 
     # Currency exchange benchmark
-    ETB_TO_USD_RATE = 128.0
+    ETB_TO_USD_RATE = 160.0
 
 
 class MaintenanceCostEstimator:

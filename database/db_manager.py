@@ -1076,14 +1076,14 @@ def delete_contractor(cid):
 # ==============================================================================
 
 DEFAULT_MATERIAL_RATES = {
-    "cold_patch_bag_price_etb": 850.0,
-    "labor_compaction_rate_m2_etb": 450.0,
-    "tack_coat_per_liter_etb": 120.0,
-    "hot_mix_ton_etb": 14500.0,
-    "reconstruction_rate_m2_etb": 7800.0,
-    "milling_rate_m2_etb": 420.0,
-    "overlay_rate_m2_etb": 2650.0,
-    "etb_to_usd_rate": 128.0
+    "cold_patch_bag_price_etb": 350.0,
+    "labor_compaction_rate_m2_etb": 180.0,
+    "tack_coat_per_liter_etb": 45.0,
+    "hot_mix_ton_etb": 4800.0,
+    "reconstruction_rate_m2_etb": 2600.0,
+    "milling_rate_m2_etb": 160.0,
+    "overlay_rate_m2_etb": 950.0,
+    "etb_to_usd_rate": 160.0
 }
 
 

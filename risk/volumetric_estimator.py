@@ -158,8 +158,8 @@ class PotholeVolumetricCalculator:
     TACK_APPLICATION_RATE_L_M2 = 0.65    # Liters per m2 of internal cavity surface
 
     # ERA Schedule of Rates
-    RATE_COLD_PATCH_PER_KG_ETB = 68.0    # Approx ~2,850 ETB / m2 at 42kg/m2 patch
-    ETB_TO_USD_RATE = 128.0
+    RATE_COLD_PATCH_PER_KG_ETB = 24.0
+    ETB_TO_USD_RATE = 160.0
 
     @classmethod
     def calculate_cavity_volume(cls, 
@@ -226,15 +226,15 @@ class PotholeVolumetricCalculator:
         tack_coat_liters = round(wetted_area_m2 * cls.TACK_APPLICATION_RATE_L_M2, 2)
 
         # Dynamic Municipal Authority Material & Labor Rates
-        bag_price_etb = 850.0
-        labor_m2_etb = 450.0
+        bag_price_etb = 350.0
+        labor_m2_etb = 180.0
         usd_rate = cls.ETB_TO_USD_RATE
         try:
             from database import db_manager
             mrates = db_manager.get_material_rates()
-            bag_price_etb = float(mrates.get("cold_patch_bag_price_etb", 850.0))
-            labor_m2_etb = float(mrates.get("labor_compaction_rate_m2_etb", 450.0))
-            usd_rate = float(mrates.get("etb_to_usd_rate", 128.0))
+            bag_price_etb = float(mrates.get("cold_patch_bag_price_etb", 350.0))
+            labor_m2_etb = float(mrates.get("labor_compaction_rate_m2_etb", 180.0))
+            usd_rate = float(mrates.get("etb_to_usd_rate", 160.0))
         except Exception:
             pass
 
