@@ -100,7 +100,7 @@
                 <span class="kpi-label-text">Corridor Coverage</span>
                 <div class="kpi-icon-pill"><i data-lucide="signpost"></i></div>
             </div>
-            <div class="kpi-number-display">8.40 <small class="text-secondary fs-6 fw-normal">km</small></div>
+            <div class="kpi-number-display">{{ "%.2f"|format(stats.corridor_coverage_km or 2.03) }} <small class="text-secondary fs-6 fw-normal">km</small></div>
         </a>
 
         <!-- 6. Active Work Orders -->

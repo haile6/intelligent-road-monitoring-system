@@ -700,7 +700,7 @@ def get_dashboard_stats():
         "active_work_orders": active_work_orders,
         "active_warranties": active_warranties,
         "total_contractors": total_contractors,
-        "corridor_coverage_km": 8.40,
+        "corridor_coverage_km": 2.03,
         "total_plates": total_plates,
         "unique_vehicles": unique_vehicles,
         "successful_plates": successful_plates,
