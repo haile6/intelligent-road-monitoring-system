@@ -829,8 +829,8 @@ tr.segment-detail-row > td {
     <!-- ============================================================ -->
     <div class="row g-3 mb-3">
 
-        <!-- Column A: Leaflet Segmented Map (70% on Desktop) -->
-        <div class="col-12 col-xl-8">
+        <!-- Column A: Leaflet Segmented Map (Full Width; Intervention Standards opened on click) -->
+        <div class="col-12">
             <div class="card h-100 shadow-sm border" style="background: var(--roadeye-surface); border-color: var(--roadeye-border) !important;">
                 <div class="card-header py-2 px-3 d-flex flex-wrap justify-content-between align-items-center gap-2" style="background: var(--roadeye-surface-elevated); border-color: var(--roadeye-border) !important;">
                     <div>
@@ -841,14 +841,18 @@ tr.segment-detail-row > td {
                         <div class="text-secondary small font-mono" style="font-size: 0.72rem;">Route A2 – Debre Berhan | {{ assessment.total_segments }} Blocks</div>
                     </div>
 
-                    <!-- Heatmap Metric Toggle & Basemap Switcher -->
-                    <div class="d-flex align-items-center gap-2">
+                    <!-- Heatmap Metric Toggle, Basemap Switcher & Intervention Standards Modal Trigger -->
+                    <div class="d-flex flex-wrap align-items-center gap-2">
                         <div class="btn-group btn-group-sm">
                             <button type="button" class="btn btn-outline-primary active py-0.5 px-2.5 font-mono" id="btnModePci" onclick="switchHeatmapMetric('PCI')" style="font-size: 0.75rem;">PCI</button>
                             <button type="button" class="btn btn-outline-primary py-0.5 px-2.5 font-mono" id="btnModeIri" onclick="switchHeatmapMetric('IRI')" style="font-size: 0.75rem;">IRI</button>
                         </div>
                         <button type="button" class="btn btn-sm btn-outline-secondary py-0.5 px-2 font-mono" id="toggleBasemapBtn" onclick="toggleBasemapStyle()" style="font-size: 0.75rem;">
                             <span id="basemapLabel">Dark Tiles</span>
+                        </button>
+                        <button type="button" class="btn btn-sm btn-outline-info py-0.5 px-2.5 font-mono d-inline-flex align-items-center gap-1" data-bs-toggle="modal" data-bs-target="#interventionStandardsModal" style="font-size: 0.75rem;">
+                            <i data-lucide="shield-check" style="width:13px; height:13px;"></i>
+                            <span>Intervention Standards</span>
                         </button>
                     </div>
                 </div>
@@ -870,18 +874,20 @@ tr.segment-detail-row > td {
             </div>
         </div>
 
-        <!-- Column B: Intervention Standards (4 Compact Cards) -->
-        <div class="col-12 col-xl-4">
-            <div class="card h-100 shadow-sm border" style="background: var(--roadeye-surface); border-color: var(--roadeye-border) !important;">
-                <div class="card-header py-2 px-3 d-flex justify-content-between align-items-center" style="background: var(--roadeye-surface-elevated); border-color: var(--roadeye-border) !important;">
+    </div>
+
+    <!-- Intervention Standards Modal (Hidden until clicked) -->
+    <div class="modal fade" id="interventionStandardsModal" tabindex="-1" aria-labelledby="interventionStandardsModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content border shadow-lg" style="background: var(--roadeye-surface); border-color: var(--roadeye-border) !important;">
+                <div class="modal-header py-2.5 px-3" style="background: var(--roadeye-surface-elevated); border-color: var(--roadeye-border) !important;">
                     <div class="d-flex align-items-center gap-2">
                         <i data-lucide="shield-check" style="width:16px; height:16px; color: var(--roadeye-cyan);"></i>
-                        <h6 class="mb-0 fw-bold text-white" style="font-size: 0.88rem;">Intervention Standards</h6>
+                        <h6 class="modal-title mb-0 fw-bold" id="interventionStandardsModalLabel" style="font-size: 0.92rem; color: var(--text-primary, inherit);">Intervention Standards</h6>
                     </div>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
-
-                <div class="card-body p-3 d-flex flex-column justify-content-center gap-3">
-                    
+                <div class="modal-body p-3 d-flex flex-column gap-2">
                     <!-- 1. Full Reconstruction -->
                     <div class="intervention-standard-card accent-reconstruct">
                         <div class="d-flex justify-content-between align-items-center gap-2">
@@ -925,11 +931,9 @@ tr.segment-detail-row > td {
                             <div class="standard-rate rate-green font-mono">0 ETB/block</div>
                         </div>
                     </div>
-
                 </div>
             </div>
         </div>
-
     </div>
 
     <!-- ============================================================ -->
